@@ -69,10 +69,10 @@ const SHORTLINKS = [
     slug: 'ha-router',
     aliases: [],
     title: 'OpenWrt Hardware & Router',
-    description: 'Empfohlene Netzwerk-Hardware für VLANs, Firewall & ha-openwrt',
+    description: 'OpenWrt-kompatible Netzwerk-Hardware für VLANs, Firewall & ha-openwrt',
     category: 'Netzwerk',
     icon: 'bx-wifi',
-    target: 'https://openwrt.org/toh/start',
+    target: 'https://toh.openwrt.org/',
   },
   {
     slug: 'ha-shelly',

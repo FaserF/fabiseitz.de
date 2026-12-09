@@ -9,7 +9,7 @@ const SHORTLINKS = {
   'audible': 'https://www.amazon.de/hz/audible/mlp',
   'sponsor': 'https://github.com/sponsors/FaserF',
   'ha-hardware': 'https://www.home-assistant.io/green/',
-  'ha-router': 'https://openwrt.org/toh/start',
+  'ha-router': 'https://toh.openwrt.org/',
   'ha-shelly': 'https://www.home-assistant.io/integrations/shelly/',
   'ha-tasmota': 'https://www.home-assistant.io/integrations/tasmota/',
   'ha-zigbee': 'https://www.home-assistant.io/connectzbt1/',
