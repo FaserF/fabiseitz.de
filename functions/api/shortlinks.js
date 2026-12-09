@@ -72,7 +72,7 @@ const SHORTLINKS = [
     description: 'Empfohlene Netzwerk-Hardware für VLANs, Firewall & ha-openwrt',
     category: 'Netzwerk',
     icon: 'bx-wifi',
-    target: 'https://www.home-assistant.io/integrations/luci/',
+    target: 'https://openwrt.org/toh/start',
   },
   {
     slug: 'ha-shelly',
