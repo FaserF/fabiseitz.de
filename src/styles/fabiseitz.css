@@ -1,7 +1,11 @@
 /* fabiseitz.de — Flagship Glassmorphic Layer on top of @faserf/tokens & @faserf/astro-ui v2.1.0 */
 
-:root {
-  /* Map legacy CSS vars onto unified @faserf/tokens v2.1.0 so existing sections upgrade automatically */
+html,
+html[data-theme="dark"],
+html[data-theme="light"],
+html[data-theme="oled"],
+html[data-faserf-theme="minimal"] {
+  /* Force legacy styles.css vars onto unified @faserf/tokens v2.3.0 in ALL modes */
   --first-color: var(--faserf-accent);
   --second-color: var(--faserf-text-primary);
   --color-primary: var(--faserf-accent);
@@ -10,11 +14,18 @@
   --color-primary-alpha: var(--faserf-accent-alpha);
   --color-bg-primary: var(--faserf-surface-1);
   --color-bg-secondary: var(--faserf-surface-2);
+  --color-bg-tertiary: var(--faserf-surface-3);
   --color-bg-card: var(--faserf-glass-bg);
   --color-text-primary: var(--faserf-text-primary);
   --color-text-secondary: var(--faserf-text-secondary);
+  --color-text-tertiary: var(--faserf-text-secondary);
   --color-border: var(--faserf-glass-border);
+  --color-border-light: var(--faserf-glass-border);
+  --glass-bg: var(--faserf-glass-bg);
+  --glass-border: var(--faserf-glass-border);
+  --glass-shadow: var(--faserf-shadow-soft);
   --body-font: var(--faserf-font-sans);
+  --font-family-primary: var(--faserf-font-sans);
   --header-height: var(--faserf-nav-height);
 }
 

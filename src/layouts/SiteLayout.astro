@@ -88,7 +88,15 @@ const footerLinks = [
     <meta name="apple-mobile-web-app-title" content="Fabi Seitz" />
     <meta name="application-name" content="Fabi Seitz" />
     {loadTurnstile && (
-      <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+      <script is:inline>
+        if (!["127.0.0.1", "localhost"].includes(window.location.hostname) && window.location.protocol !== "file:") {
+          const s = document.createElement("script");
+          s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+          s.async = true;
+          s.defer = true;
+          document.head.appendChild(s);
+        }
+      </script>
     )}
     <script is:inline src="/assets/js/i18n.js" defer></script>
     {scripts.map((src) => (
