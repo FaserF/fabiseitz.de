@@ -1,0 +1,25 @@
+# FaserF Fleet Repository Configuration
+# Schema version: 1.2
+type: astro
+deprecated: false
+
+pages:
+  enabled: false
+
+sponsors:
+  enabled: true
+  github: FaserF
+  paypal: FaserF
+
+readme:
+  managed: true
+  owner: FaserF
+  repo_name: fabiseitz.de
+  title: "fabiseitz.de"
+  tagline: "Personal website of Fabian Seitz (FaserF) — built with Astro, @faserf/astro-ui, and a dynamic Home Assistant Integrations & Add-ons catalog (/ha)."
+  docs_url: "https://fabiseitz.de/ha"
+  banner:
+    mode: capsule
+  quick_links: true
+  show_support: true
+  show_agent_commands: true

@@ -6,6 +6,7 @@
     },
     "nav": {
         "home": "Start",
+        "ha": "Home Assistant",
         "about": "Über mich",
         "skills": "Fähigkeiten",
         "work": "Projekte",
@@ -780,5 +781,27 @@
                 "desc": "Domains, Hosting, CI/CD-Infrastruktur, Sicherheits- und Entwickler-Tools sowie AI-Assistenz für schnelleren und stabileren Code."
             }
         }
+    },
+    "haPage": {
+        "badge": "Home Assistant Ökosystem",
+        "title": "Home Assistant Integrationen & Add-ons",
+        "description": "Alle aktiven Custom Integrations und Supervisor Add-ons von FaserF — mit Ein-Klick-Installation, interaktiver Astro Starlight Dokumentation und Live-Filter.",
+        "stats": {
+            "total": "Projekte",
+            "integrations": "Integrationen",
+            "addons": "Add-ons",
+            "categories": "Kategorien"
+        },
+        "addRepoBtn": "Add-ons-Repository zu HA hinzufügen",
+        "updatedLabel": "Katalog aktualisiert:",
+        "searchPlaceholder": "Integrationen & Add-ons durchsuchen...",
+        "filterAll": "Alle",
+        "filterIntegrations": "Integrationen",
+        "filterAddons": "Add-ons",
+        "allCategories": "Alle Kategorien",
+        "installIntegration": "In HACS hinzufügen",
+        "installAddon": "Repo hinzufügen",
+        "docsBtn": "Doku",
+        "noResults": "Keine passenden Integrationen oder Add-ons gefunden."
     }
 }

@@ -32,6 +32,11 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm ci
 
+      - name: Generate Home Assistant catalog
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/generate-ha-catalog.mjs
+
       - name: Build Astro 7.5.2 site
         run: npm run build
 

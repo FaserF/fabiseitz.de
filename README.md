@@ -1,5 +1,31 @@
+<!-- readme:header-start -->
+<!-- ha-marketplace:exclude-start -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=ff5d01&height=200&section=header&text=fabiseitz.de&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=Personal%20website%20of%20Fabian%20Seitz%20%28FaserF%29%20%E2%80%94%20built%20with%20Astro%2C%20%40faserf/astro-ui%2C%20and%20a%20d...&descAlignY=68&descSize=18" alt="fabiseitz.de Banner" width="100%">
+</p>
+<!-- ha-marketplace:exclude-end -->
+
 # fabiseitz.de
 
+<!-- ha-marketplace:exclude-start -->
+[![CI](https://github.com/FaserF/fabiseitz/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/fabiseitz/actions/workflows/ci.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/FaserF/fabiseitz?style=flat-square)](https://github.com/FaserF/fabiseitz/releases)
+[![License](https://img.shields.io/github/license/FaserF/fabiseitz.svg?style=flat-square)](LICENSE)
+[![Hermes Agent](https://img.shields.io/badge/managed_by-Hermes_Fleet_AI-blue.svg)](https://github.com/apps/faserf-hermes-agent)
+[![Documentation](https://img.shields.io/badge/docs-All_HA_Projects-blue.svg?style=flat-square)](https://fabiseitz.de/ha)
+<!-- ha-marketplace:exclude-end -->
+
+Personal website of Fabian Seitz (FaserF) — built with Astro, @faserf/astro-ui, and a dynamic Home Assistant Integrations & Add-ons catalog (/ha).
+
+## 🧭 Quick Links
+
+| | | | |
+| :--- | :--- | :--- | :--- |
+| [📖 Docs](https://fabiseitz.de/ha) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/fabiseitz/issues) |
+| [🛡️ Security](SECURITY.md) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
+<!-- readme:header-end -->
+
+<!-- readme:custom-start -->
 Personal website and portfolio of Fabian Seitz (FaserF) - IT Administrator, Developer & Automation Expert.
 
 ## 🌐 Live Website
@@ -339,3 +365,48 @@ MIT License - see LICENSE file for details
 ---
 
 Made with ❤️ by Fabian Seitz
+<!-- readme:custom-end -->
+
+<!-- readme:install-start -->
+## 📦 Installation
+
+```bash
+git clone https://github.com/FaserF/fabiseitz.git
+cd fabiseitz.de
+npm ci
+npm run build
+```
+<!-- readme:install-end -->
+
+<!-- readme:support-start -->
+## ❤️ Support This Project
+
+> I maintain this project in my **free time** — bug hunting, new features, and testing on real hardware. Every donation helps keep open-source projects independent and 100% free.
+
+<div align="center">
+
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor%20on-GitHub-%23EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/FaserF)&nbsp;&nbsp;
+[![PayPal](https://img.shields.io/badge/Donate%20via-PayPal-%2300457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/FaserF)
+
+</div>
+
+More sponsorship options: [https://fabiseitz.de/sponsor.html](https://fabiseitz.de/sponsor.html)
+<!-- readme:support-end -->
+
+<!-- readme:footer-start -->
+## 🤖 Autonomous Agent Commands
+
+Interact with `faserf-hermes-agent[bot]` in issues and pull requests:
+
+- `@faserf-hermes-agent review` — Request an on-demand automated code review.
+- `@faserf-hermes-agent resolve` — Request autonomous investigation and bugfix PR generation.
+- `@faserf-hermes-agent help` — Display supported commands and capabilities.
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome via the [issues page](https://github.com/FaserF/fabiseitz/issues).
+
+## 📄 License
+
+Distributed under the [MIT License](LICENSE).
+<!-- readme:footer-end -->

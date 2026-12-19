@@ -2,6 +2,8 @@
 # fabiseitz.de Shortlinks & Redirects (Cloudflare Pages)
 # Fast 302 Edge Redirects for fabiseitz.de/go/*
 # ----------------------------------------------------
+/ha               /ha.html  200
+/ha/              /ha.html  200
 /go/tr            https://refnocode.trade.re/bcnklq6w  302
 /go/traderepublic https://refnocode.trade.re/bcnklq6w  302
 /go/finanzfluss   https://www.finanzfluss.de/copilot/  302

@@ -1,0 +1,42 @@
+name: Update Home Assistant Catalog
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [ha-catalog-update]
+
+permissions:
+  contents: write
+
+jobs:
+  update-catalog:
+    name: Refresh HA Integrations & Add-ons Catalog
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Generate ha-catalog.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/generate-ha-catalog.mjs
+
+      - name: Commit updated catalog
+        run: |
+          if git diff --quiet src/data/ha-catalog.json; then
+            echo "No catalog changes."
+            exit 0
+          fi
+          git config user.name "faserf-hermes-agent[bot]"
+          git config user.email "342667397+faserf-hermes-agent[bot]@users.noreply.github.com"
+          git add src/data/ha-catalog.json
+          git commit -m "chore(ha-catalog): refresh Home Assistant integrations & add-ons catalog"
+          git pull --rebase origin main
+          git push origin main
