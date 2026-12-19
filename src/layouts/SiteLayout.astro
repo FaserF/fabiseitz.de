@@ -1,4 +1,6 @@
 ---
+import fs from "node:fs";
+import path from "node:path";
 import BaseLayout from "@faserf/astro-ui/components/BaseLayout.astro";
 import Navbar from "@faserf/astro-ui/components/Navbar.astro";
 import Footer from "@faserf/astro-ui/components/Footer.astro";
@@ -25,13 +27,38 @@ const {
   loadTurnstile = false,
 } = Astro.props;
 
+// Dynamically discover all available locale dictionaries in public/assets/i18n/*.json (default: EN + DE)
+const LANG_LABELS: Record<string, string> = {
+  en: "English",
+  de: "Deutsch",
+  fr: "Français",
+  es: "Español",
+  it: "Italiano",
+  nl: "Nederlands",
+  pl: "Polski",
+  pt: "Português",
+};
+const i18nDir = path.resolve(process.cwd(), "public/assets/i18n");
+const discoveredCodes = fs.existsSync(i18nDir)
+  ? fs.readdirSync(i18nDir).filter((f) => f.endsWith(".json")).map((f) => f.replace(/\.json$/, ""))
+  : ["en", "de"];
+// Ensure EN + DE stay first in predictable order, followed by any extra locales
+const orderedCodes = [
+  ...["en", "de"].filter((c) => discoveredCodes.includes(c)),
+  ...discoveredCodes.filter((c) => c !== "en" && c !== "de").sort(),
+];
+const languages = orderedCodes.map((code) => ({
+  code,
+  label: LANG_LABELS[code] || code.toUpperCase(),
+}));
+
 const navItems = [
-  { label: "Start", href: "/", i18nKey: "nav.home" },
+  { label: "Home", href: "/", i18nKey: "nav.home" },
   { label: "CV", href: "/cv.html" },
   { label: "GitHub", href: "/github.html" },
   { label: "Systems", href: "/systems.html" },
   { label: "VHS", href: "/vhs.html" },
-  { label: "Status", href: "/status.html" },
+  { label: "Sponsor", href: "/sponsor.html" },
 ];
 
 const footerLinks = [
@@ -39,7 +66,7 @@ const footerLinks = [
   { label: "GitHub CV", href: "/github-cv.html" },
   { label: "Profile", href: "/profiles.html" },
   { label: "Status", href: "/status.html" },
-  { label: "GitHub", href: "https://github.com/FaserF" },
+  { label: "Systems", href: "/systems.html" },
 ];
 ---
 
@@ -48,8 +75,8 @@ const footerLinks = [
   description={description}
   keywords={keywords}
   canonical={canonical}
-  lang="de"
-  defaultTheme="dark"
+  lang="en"
+  defaultTheme="auto"
   manifest="/site.webmanifest"
   icon="/assets/img/favicon/favicon-32x32.png"
 >
@@ -79,7 +106,7 @@ const footerLinks = [
           }
         };
         window.addEventListener("faserf:lang-change", (e) => {
-          const lang = e.detail?.lang || "de";
+          const lang = e.detail?.lang || "en";
           if (window.i18n && typeof window.i18n.changeLanguage === "function") {
             window.i18n.changeLanguage(lang);
           }
@@ -91,7 +118,7 @@ const footerLinks = [
     </script>
   </Fragment>
 
-  <Navbar slot="navbar" brand="Fabian / FaserF" brandHref="/" items={navItems} />
+  <Navbar slot="navbar" brand="Fabian / FaserF" brandHref="/" items={navItems} languages={languages} />
 
   <slot />
 
@@ -99,6 +126,11 @@ const footerLinks = [
     slot="footer"
     brand="Fabian Seitz (FaserF)"
     tagline="IT-Administrator, Entwickler & Automatisierungsexperte — Identity Management, Home Assistant & Open Source."
+    repoUrl="https://github.com/FaserF/fabiseitz.de"
+    profileUrl="https://github.com/FaserF"
+    sponsorUrl="/sponsor.html"
+    attributionUrl="https://github.com/FaserF/repo-template"
+    showAiNotice={true}
     links={footerLinks}
     legalLinks={[
       { label: "Impressum", href: "/impressum.html", i18nKey: "impressum.title" },

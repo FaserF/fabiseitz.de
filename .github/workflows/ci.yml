@@ -40,3 +40,12 @@ jobs:
 
       - name: Run lint tests
         run: npm run lint
+
+  ui-audit:
+    uses: FaserF/repo-template/.github/workflows/reusable-ui-audit.yml@v2
+    with:
+      dist_dir: "dist"
+      mode: "astro"
+      build_cmd: "npm run build"
+      run_playwright: "auto"
+    secrets: inherit

@@ -735,5 +735,44 @@
         "noPublicUrl": "Not publicly accessible",
         "privateSystem": "Not intended for public access",
         "viewGitHub": "GitHub"
+    },
+    "sponsor": {
+        "eyebrow": "Open Source Support",
+        "title": "Support",
+        "subtitle": "All projects are free and open source. Your support directly helps fund hardware, development time, and modern Dev & IT tools (including AI).",
+        "ctaPrimary": "See options ↓",
+        "ctaSecondary": "GitHub Profile ↗",
+        "methodsTitle": "Ways to Donate",
+        "methodsLead": "Choose whichever platform works best for you — every contribution helps and is completely optional.",
+        "badgeOneTime": "One-time",
+        "badgeZeroFee": "0% Fee",
+        "github": {
+            "desc": "One-time or monthly directly via GitHub. Ideal for recurring support with zero extra accounts.",
+            "cta": "♥ Sponsor on GitHub ↗"
+        },
+        "paypal": {
+            "desc": "Quick, straightforward one-time donation via PayPal.Me — no platform account needed.",
+            "cta": "Support via PayPal ↗"
+        },
+        "kofi": {
+            "desc": "One-time or monthly with 0% platform fee — supports cards, Apple Pay, and PayPal.",
+            "cta": "Support on Ko-fi ↗"
+        },
+        "usageTitle": "How is your support used?",
+        "usageLead": "Full transparency: 100% of donations go directly into running and improving my open-source projects.",
+        "usage": {
+            "hardware": {
+                "title": "Hardware",
+                "desc": "Servers, test devices, networking, and smart-home hardware for realistic testing and Home Assistant integrations."
+            },
+            "time": {
+                "title": "Time",
+                "desc": "Building new features, fixing bugs, triaging issues, writing docs, and supporting the community."
+            },
+            "tools": {
+                "title": "Dev & IT Tools (incl. AI)",
+                "desc": "Domains, hosting, CI/CD infrastructure, security & dev tools, and AI assistance for faster, higher-quality code."
+            }
+        }
     }
 }

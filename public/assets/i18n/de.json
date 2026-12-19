@@ -735,5 +735,44 @@
         "noPublicUrl": "Nicht öffentlich erreichbar",
         "privateSystem": "Nicht für die Öffentlichkeit gedacht",
         "viewGitHub": "GitHub"
+    },
+    "sponsor": {
+        "eyebrow": "Open Source Support",
+        "title": "Unterstütze",
+        "subtitle": "Alle Projekte sind frei und Open Source. Deine Unterstützung hilft direkt dabei, Hardware, Entwicklungszeit sowie moderne Dev- & IT-Tools (inkl. AI) zu finanzieren.",
+        "ctaPrimary": "Zu den Optionen ↓",
+        "ctaSecondary": "GitHub Profil ↗",
+        "methodsTitle": "Spendenmöglichkeiten",
+        "methodsLead": "Wähle die Plattform, die für dich am einfachsten ist — jeder Beitrag hilft und ist absolut freiwillig.",
+        "badgeOneTime": "Einmalig",
+        "badgeZeroFee": "0% Gebühr",
+        "github": {
+            "desc": "Einmalig oder monatlich direkt über GitHub. Ideal für wiederkehrende Unterstützung ohne Umwege.",
+            "cta": "♥ Über GitHub sponsern ↗"
+        },
+        "paypal": {
+            "desc": "Schnelle, unkomplizierte Einmalspende per PayPal.Me — direkt ohne Registrierung bei einer Plattform.",
+            "cta": "Mit PayPal unterstützen ↗"
+        },
+        "kofi": {
+            "desc": "Einmalig oder monatlich mit 0% Plattformgebühr — unterstützt Kreditkarte, Apple Pay und PayPal.",
+            "cta": "Auf Ko-fi unterstützen ↗"
+        },
+        "usageTitle": "Wofür wird die Unterstützung genutzt?",
+        "usageLead": "Volle Transparenz: 100% der Spenden fließen direkt in den Betrieb und die Weiterentwicklung meiner Open-Source-Projekte.",
+        "usage": {
+            "hardware": {
+                "title": "Hardware",
+                "desc": "Server, Testgeräte, Netzwerk- und Smart-Home-Hardware für realistische Tests und Home Assistant Integrationen."
+            },
+            "time": {
+                "title": "Zeit",
+                "desc": "Entwicklung neuer Features, Bugfixes, Issue-Bearbeitung, Dokumentation und Community-Support in meiner Freizeit."
+            },
+            "tools": {
+                "title": "Dev & IT Tools (inkl. AI)",
+                "desc": "Domains, Hosting, CI/CD-Infrastruktur, Sicherheits- und Entwickler-Tools sowie AI-Assistenz für schnelleren und stabileren Code."
+            }
+        }
     }
 }

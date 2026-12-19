@@ -1,0 +1,135 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import HeroSection from "@faserf/astro-ui/components/HeroSection.astro";
+import GlassCard from "@faserf/astro-ui/components/GlassCard.astro";
+---
+
+<SiteLayout
+  title="Support & Sponsor — Fabian Seitz (FaserF)"
+  description="Unterstütze meine Open-Source-Projekte via GitHub Sponsors, PayPal oder Ko-fi. Transparente Verwendung für Hardware, Zeit und Dev/IT-Tools (inkl. AI)."
+>
+  <HeroSection
+    eyebrow="Open Source Support"
+    eyebrowI18n="sponsor.eyebrow"
+    title="Unterstütze"
+    titleI18n="sponsor.title"
+    highlight="FaserF Projects"
+    subtitle="Alle Projekte sind frei und Open Source. Deine Unterstützung hilft direkt dabei, Hardware, Entwicklungszeit sowie moderne Dev- & IT-Tools (inkl. AI) zu finanzieren."
+    subtitleI18n="sponsor.subtitle"
+    actions={[
+      { label: "Zu den Optionen ↓", href: "#methods", variant: "primary", i18nKey: "sponsor.ctaPrimary" },
+      { label: "GitHub Profil ↗", href: "https://github.com/FaserF", variant: "ghost", i18nKey: "sponsor.ctaSecondary" },
+    ]}
+  />
+
+  <section class="faserf-section" id="methods">
+    <div class="faserf-container">
+      <h2 class="faserf-section__title" data-i18n="sponsor.methodsTitle">Spendenmöglichkeiten</h2>
+      <p class="faserf-section__lead" data-i18n="sponsor.methodsLead">
+        Wähle die Plattform, die für dich am einfachsten ist — jeder Beitrag hilft und ist absolut freiwillig.
+      </p>
+
+      <div class="faserf-bento faserf-bento--3">
+        <GlassCard class="faserf-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:0.85rem;">
+            <span style="font-size:1.25rem;font-weight:800;">GitHub Sponsors</span>
+            <span class="faserf-status-badge" style="color:var(--faserf-accent);border-color:color-mix(in srgb,var(--faserf-accent) 40%,transparent);">
+              Empfohlen
+            </span>
+          </div>
+          <p style="margin:0 0 1.25rem;color:var(--faserf-text-secondary);font-size:0.94rem;line-height:1.6;" data-i18n="sponsor.github.desc">
+            Einmalig oder monatlich direkt über GitHub. Ideal für wiederkehrende Unterstützung ohne Umwege.
+          </p>
+          <a
+            href="https://github.com/sponsors/FaserF"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="faserf-btn faserf-btn--primary"
+            style="width:100%;"
+            data-i18n="sponsor.github.cta"
+          >
+            ♥ Über GitHub sponsern ↗
+          </a>
+        </GlassCard>
+
+        <GlassCard class="faserf-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:0.85rem;">
+            <span style="font-size:1.25rem;font-weight:800;">PayPal</span>
+            <span class="faserf-status-badge" data-i18n="sponsor.badgeOneTime">Einmalig</span>
+          </div>
+          <p style="margin:0 0 1.25rem;color:var(--faserf-text-secondary);font-size:0.94rem;line-height:1.6;" data-i18n="sponsor.paypal.desc">
+            Schnelle, unkomplizierte Einmalspende per PayPal.Me — direkt ohne Registrierung bei einer Plattform.
+          </p>
+          <a
+            href="https://paypal.me/FaserF"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="faserf-btn faserf-btn--ghost"
+            style="width:100%;"
+            data-i18n="sponsor.paypal.cta"
+          >
+            Mit PayPal unterstützen ↗
+          </a>
+        </GlassCard>
+
+        <GlassCard class="faserf-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:0.85rem;">
+            <span style="font-size:1.25rem;font-weight:800;">Ko-fi</span>
+            <span class="faserf-status-badge" data-i18n="sponsor.badgeZeroFee">0% Gebühr</span>
+          </div>
+          <p style="margin:0 0 1.25rem;color:var(--faserf-text-secondary);font-size:0.94rem;line-height:1.6;" data-i18n="sponsor.kofi.desc">
+            Einmalig oder monatlich mit 0% Plattformgebühr — unterstützt Kreditkarte, Apple Pay und PayPal.
+          </p>
+          <a
+            href="https://ko-fi.com/faserf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="faserf-btn faserf-btn--ghost"
+            style="width:100%;"
+            data-i18n="sponsor.kofi.cta"
+          >
+            Auf Ko-fi unterstützen ↗
+          </a>
+        </GlassCard>
+      </div>
+    </div>
+  </section>
+
+  <section class="faserf-section" id="usage">
+    <div class="faserf-container">
+      <h2 class="faserf-section__title" data-i18n="sponsor.usageTitle">Wofür wird die Unterstützung genutzt?</h2>
+      <p class="faserf-section__lead" data-i18n="sponsor.usageLead">
+        Volle Transparenz: 100% der Spenden fließen direkt in den Betrieb und die Weiterentwicklung meiner Open-Source-Projekte.
+      </p>
+
+      <div class="faserf-bento faserf-bento--3">
+        <GlassCard class="faserf-card">
+          <h3 style="margin:0 0 0.5rem;font-size:1.1rem;color:var(--faserf-accent);" data-i18n="sponsor.usage.hardware.title">
+            Hardware
+          </h3>
+          <p style="margin:0;color:var(--faserf-text-secondary);font-size:0.92rem;line-height:1.6;" data-i18n="sponsor.usage.hardware.desc">
+            Server, Testgeräte, Netzwerk- und Smart-Home-Hardware für realistische Tests und Home Assistant Integrationen.
+          </p>
+        </GlassCard>
+
+        <GlassCard class="faserf-card">
+          <h3 style="margin:0 0 0.5rem;font-size:1.1rem;color:var(--faserf-accent);" data-i18n="sponsor.usage.time.title">
+            Zeit
+          </h3>
+          <p style="margin:0;color:var(--faserf-text-secondary);font-size:0.92rem;line-height:1.6;" data-i18n="sponsor.usage.time.desc">
+            Entwicklung neuer Features, Bugfixes, Issue-Bearbeitung, Dokumentation und Community-Support in meiner Freizeit.
+          </p>
+        </GlassCard>
+
+        <GlassCard class="faserf-card">
+          <h3 style="margin:0 0 0.5rem;font-size:1.1rem;color:var(--faserf-accent);" data-i18n="sponsor.usage.tools.title">
+            Dev &amp; IT Tools (inkl. AI)
+          </h3>
+          <p style="margin:0;color:var(--faserf-text-secondary);font-size:0.92rem;line-height:1.6;" data-i18n="sponsor.usage.tools.desc">
+            Domains, Hosting, CI/CD-Infrastruktur, Sicherheits- und Entwickler-Tools sowie AI-Assistenz für schnelleren und stabileren Code.
+          </p>
+        </GlassCard>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
