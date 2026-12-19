@@ -1,15 +1,26 @@
 {
   "name": "fabiseitz.de",
-  "version": "1.0.0",
-  "description": "Personal website of Fabian Seitz",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal website of Fabian Seitz (FaserF) — powered by Astro 7.5.2, @faserf/astro-ui & @faserf/tokens",
   "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
     "test": "node tests/i18n-test.js",
     "test:i18n": "node tests/i18n-test.js",
     "lint": "node tests/lint-test.js"
   },
+  "dependencies": {
+    "@faserf/astro-ui": "^2.1.0",
+    "@faserf/tokens": "^2.1.0",
+    "astro": "^7.5.2"
+  },
   "keywords": [
     "website",
     "portfolio",
+    "astro",
     "i18n"
   ],
   "author": "Fabian Seitz",

@@ -1,0 +1,115 @@
+---
+import BaseLayout from "@faserf/astro-ui/components/BaseLayout.astro";
+import Navbar from "@faserf/astro-ui/components/Navbar.astro";
+import Footer from "@faserf/astro-ui/components/Footer.astro";
+import StatusBadge from "@faserf/astro-ui/components/StatusBadge.astro";
+import NoCookieBanner from "@faserf/astro-ui/components/NoCookieBanner.astro";
+import AppInstallBanner from "@faserf/astro-ui/components/AppInstallBanner.astro";
+import "../styles/fabiseitz.css";
+
+export interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  canonical?: string;
+  scripts?: string[];
+  loadTurnstile?: boolean;
+}
+
+const {
+  title = "Fabian Seitz - FaserF",
+  description = "Fabian Seitz - IT-Administrator, Entwickler & Automatisierungsexperte. Spezialisiert auf Identity Management, Home Automation und Systemintegration.",
+  keywords = "Fabian Seitz, IT-Administrator, Entwickler, Identity Management, Home Assistant, SAP Basis, Python, PowerShell, AegisBot",
+  canonical = `https://fabiseitz.de${Astro.url.pathname}`,
+  scripts = [],
+  loadTurnstile = false,
+} = Astro.props;
+
+const navItems = [
+  { label: "Start", href: "/", i18nKey: "nav.home" },
+  { label: "CV", href: "/cv.html" },
+  { label: "GitHub", href: "/github.html" },
+  { label: "Systems", href: "/systems.html" },
+  { label: "VHS", href: "/vhs.html" },
+  { label: "Status", href: "/status.html" },
+];
+
+const footerLinks = [
+  { label: "Über FaserF", href: "/faserf.html" },
+  { label: "GitHub CV", href: "/github-cv.html" },
+  { label: "Profile", href: "/profiles.html" },
+  { label: "Status", href: "/status.html" },
+  { label: "GitHub", href: "https://github.com/FaserF" },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  canonical={canonical}
+  lang="de"
+  defaultTheme="dark"
+  manifest="/site.webmanifest"
+  icon="/assets/img/favicon/favicon-32x32.png"
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/favicon/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Fabi Seitz" />
+    <meta name="application-name" content="Fabi Seitz" />
+    {loadTurnstile && (
+      <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    )}
+    <script is:inline src="/assets/js/i18n.js" defer></script>
+    {scripts.map((src) => (
+      <script is:inline src={src} defer></script>
+    ))}
+    <script is:inline>
+      (() => {
+        const syncI18n = () => {
+          const lang = localStorage.getItem("faserf_lang") || localStorage.getItem("preferred-language") || "de";
+          if (window.i18n && typeof window.i18n.changeLanguage === "function") {
+            if (window.i18n.currentLang !== lang) {
+              window.i18n.changeLanguage(lang);
+            } else if (typeof window.i18n.applyTranslations === "function") {
+              window.i18n.applyTranslations();
+            }
+          }
+        };
+        window.addEventListener("faserf:lang-change", (e) => {
+          const lang = e.detail?.lang || "de";
+          if (window.i18n && typeof window.i18n.changeLanguage === "function") {
+            window.i18n.changeLanguage(lang);
+          }
+        });
+        document.addEventListener("astro:page-load", () => {
+          syncI18n();
+        });
+      })();
+    </script>
+  </Fragment>
+
+  <Navbar slot="navbar" brand="Fabian / FaserF" brandHref="/" items={navItems} />
+
+  <slot />
+
+  <Footer
+    slot="footer"
+    brand="Fabian Seitz (FaserF)"
+    tagline="IT-Administrator, Entwickler & Automatisierungsexperte — Identity Management, Home Assistant & Open Source."
+    links={footerLinks}
+    legalLinks={[
+      { label: "Impressum", href: "/impressum.html", i18nKey: "impressum.title" },
+      { label: "Datenschutz", href: "/datenschutzerklaerung.html", i18nKey: "privacy.title" },
+    ]}
+  >
+    <StatusBadge slot="status" label="All Systems Operational" state="ok" />
+  </Footer>
+
+  <Fragment slot="banners">
+    <NoCookieBanner />
+    <AppInstallBanner />
+  </Fragment>
+</BaseLayout>

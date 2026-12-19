@@ -6,9 +6,13 @@ on:
   pull_request:
     branches: [ main, master ]
 
+permissions:
+  contents: read
+  packages: read
+
 jobs:
-  test:
-    name: Run Tests
+  build-and-test:
+    name: Build Astro & Run Tests
     runs-on: ubuntu-latest
 
     steps:
@@ -18,12 +22,18 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: 'npm'
-          cache-dependency-path: package.json
+          node-version: "22"
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@faserf"
+          cache: "npm"
 
       - name: Install dependencies
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm ci
+
+      - name: Build Astro 7.5.2 site
+        run: npm run build
 
       - name: Run i18n tests
         run: npm run test:i18n

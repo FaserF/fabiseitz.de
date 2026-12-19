@@ -8,8 +8,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const I18N_DIR = path.join(__dirname, '../assets/i18n');
-const HTML_FILE = path.join(__dirname, '../index.html');
+const I18N_DIR = path.join(__dirname, '../public/assets/i18n');
+const HTML_FILE = path.join(__dirname, '../dist/index.html');
 const SUPPORTED_LANGUAGES = ['de', 'en'];
 
 let errors = [];

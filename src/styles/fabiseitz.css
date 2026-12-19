@@ -1,0 +1,321 @@
+/* fabiseitz.de — Flagship Glassmorphic Layer on top of @faserf/tokens & @faserf/astro-ui v2.1.0 */
+
+:root {
+  /* Map legacy CSS vars onto unified @faserf/tokens v2.1.0 so existing sections upgrade automatically */
+  --first-color: var(--faserf-accent);
+  --second-color: var(--faserf-text-primary);
+  --color-primary: var(--faserf-accent);
+  --color-primary-dark: var(--faserf-accent-dark);
+  --color-primary-light: var(--faserf-accent-light);
+  --color-primary-alpha: var(--faserf-accent-alpha);
+  --color-bg-primary: var(--faserf-surface-1);
+  --color-bg-secondary: var(--faserf-surface-2);
+  --color-bg-card: var(--faserf-glass-bg);
+  --color-text-primary: var(--faserf-text-primary);
+  --color-text-secondary: var(--faserf-text-secondary);
+  --color-border: var(--faserf-glass-border);
+  --body-font: var(--faserf-font-sans);
+  --header-height: var(--faserf-nav-height);
+}
+
+/* Override legacy container defaults cleanly inside Astro layout */
+.bd-grid {
+  max-width: var(--faserf-container-max);
+  margin-inline: auto;
+  padding-inline: var(--faserf-space-lg);
+}
+
+.section {
+  padding-block: clamp(2.75rem, 5vw, 4.75rem);
+}
+
+.section-title {
+  position: relative;
+  text-align: center;
+  font-size: var(--faserf-text-3xl);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--faserf-text-primary);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin: 0.75rem auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--faserf-accent), var(--faserf-accent-2));
+  box-shadow: 0 0 14px var(--faserf-accent-glow);
+}
+
+/* Hero Polish */
+.home {
+  min-height: calc(100dvh - var(--faserf-nav-height) - 2rem);
+  display: flex;
+  align-items: center;
+  padding-block: clamp(2rem, 4vw, 4rem);
+}
+
+.home__container {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.9fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+@media (max-width: 860px) {
+  .home__container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .home__links,
+  .home__social {
+    justify-content: center;
+  }
+}
+
+.home__title {
+  font-size: var(--faserf-text-6xl);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  margin: 0 0 1rem;
+}
+
+.home__title-color {
+  background: linear-gradient(120deg, var(--faserf-accent), var(--faserf-accent-light) 48%, var(--faserf-accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.home__subtitle {
+  font-size: var(--faserf-text-xl);
+  font-weight: 600;
+  color: var(--faserf-text-secondary);
+  margin: 0 0 1rem;
+}
+
+.home__description {
+  font-size: var(--faserf-text-base);
+  color: var(--faserf-text-secondary);
+  line-height: 1.7;
+  max-width: 58ch;
+  margin: 0 0 1.75rem;
+}
+
+.home__profile-frame {
+  position: relative;
+  border-radius: 28px;
+  padding: 6px;
+  background: linear-gradient(135deg, var(--faserf-accent), var(--faserf-accent-2), var(--faserf-accent-light));
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35), 0 0 40px var(--faserf-accent-alpha);
+  transition: transform 420ms var(--faserf-spring);
+}
+
+.home__profile-frame:hover {
+  transform: translate3d(0, -6px, 0) scale(1.015);
+}
+
+.home__profile-img {
+  display: block;
+  width: 100%;
+  border-radius: 22px;
+  object-fit: cover;
+}
+
+.home__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.home__links p {
+  margin: 0;
+}
+
+.home__links a {
+  color: var(--faserf-text-secondary);
+  text-decoration: none;
+  font-size: var(--faserf-text-sm);
+  font-weight: 500;
+  border-bottom: 1px dashed var(--faserf-glass-border);
+  padding-bottom: 2px;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.home__links a:hover {
+  color: var(--faserf-accent);
+  border-color: var(--faserf-accent);
+}
+
+.home__social {
+  display: flex;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+}
+
+.home__social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: var(--faserf-radius-pill);
+  border: 1px solid var(--faserf-glass-border);
+  background: var(--faserf-glass-bg);
+  color: var(--faserf-text-primary);
+  font-size: 1.25rem;
+  backdrop-filter: var(--faserf-glass-blur);
+  text-decoration: none;
+  transition:
+    transform 220ms var(--faserf-spring),
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 220ms var(--faserf-spring);
+}
+
+.home__social-icon:hover {
+  transform: translate3d(0, -3px, 0);
+  color: var(--faserf-accent);
+  border-color: color-mix(in srgb, var(--faserf-accent) 45%, var(--faserf-glass-border));
+  box-shadow: 0 8px 24px var(--faserf-accent-alpha);
+}
+
+/* Unified Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.65rem;
+  border-radius: var(--faserf-radius-pill);
+  border: none;
+  background: linear-gradient(135deg, var(--faserf-accent), var(--faserf-accent-dark));
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: var(--faserf-text-sm);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 22px var(--faserf-accent-glow);
+  transition:
+    transform 220ms var(--faserf-spring),
+    box-shadow 240ms var(--faserf-spring),
+    filter 180ms ease;
+}
+
+.button:hover {
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 12px 30px var(--faserf-accent-glow);
+  filter: brightness(1.06);
+}
+
+/* Glass Surface Upgrade for Cards / Skills / Work / Forms / Status / CV / Telegram / VHS */
+.about__container,
+.skills__data,
+.work__card,
+.work__img,
+.status-card,
+.system-card,
+.cv-section,
+.cv__section,
+.cv__card,
+.cv__info,
+.profile-card,
+.github-card,
+.telegram__card,
+.vhs-card,
+.vhs__card,
+.vhs__qualification,
+.vhs__faq-item,
+.contact__form,
+.card {
+  border-radius: var(--faserf-radius-lg) !important;
+  background: var(--faserf-glass-bg) !important;
+  border: 1px solid var(--faserf-glass-border) !important;
+  color: var(--faserf-text-primary) !important;
+  box-shadow: var(--faserf-glass-highlight), var(--faserf-shadow-soft) !important;
+  backdrop-filter: var(--faserf-glass-blur);
+  -webkit-backdrop-filter: var(--faserf-glass-blur);
+  transition:
+    transform 260ms var(--faserf-spring),
+    border-color 200ms ease,
+    box-shadow 260ms var(--faserf-spring);
+}
+
+/* Override any legacy light-gray inline/box backgrounds inside dark/OLED modes */
+[data-theme="dark"] .telegram__card,
+[data-theme="oled"] .telegram__card,
+[data-theme="dark"] .cv__section,
+[data-theme="oled"] .cv__section,
+[data-theme="dark"] .vhs__qualification,
+[data-theme="oled"] .vhs__qualification,
+[data-theme="dark"] .cv-container,
+[data-theme="oled"] .cv-container,
+[data-theme="dark"] [style*="background:#f"],
+[data-theme="dark"] [style*="background: #f"],
+[data-theme="dark"] [style*="background:#fff"],
+[data-theme="dark"] [style*="background: #fff"],
+[data-theme="dark"] [style*="background-color: #f"],
+[data-theme="dark"] [style*="background-color:#f"],
+[data-theme="dark"] [style*="background-color: white"],
+[data-theme="oled"] [style*="background:#f"],
+[data-theme="oled"] [style*="background: #f"],
+[data-theme="oled"] [style*="background:#fff"],
+[data-theme="oled"] [style*="background: #fff"],
+[data-theme="oled"] [style*="background-color: #f"],
+[data-theme="oled"] [style*="background-color:#f"],
+[data-theme="oled"] [style*="background-color: white"] {
+  background: var(--faserf-glass-bg) !important;
+  color: var(--faserf-text-primary) !important;
+}
+
+/* Ensure footer placeholders never leave stray empty height */
+#footer-placeholder,
+main footer.footer {
+  display: none !important;
+}
+
+.about__container {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.skills__data:hover,
+.work__card:hover,
+.work__img:hover,
+.status-card:hover,
+.system-card:hover,
+.profile-card:hover,
+.github-card:hover,
+.vhs-card:hover {
+  transform: translate3d(0, -4px, 0);
+  border-color: color-mix(in srgb, var(--faserf-accent) 45%, var(--faserf-glass-border)) !important;
+  box-shadow: var(--faserf-glass-highlight), var(--faserf-shadow-float), 0 0 24px var(--faserf-accent-alpha) !important;
+}
+
+.contact__input,
+input[type="text"],
+input[type="email"],
+input[type="date"],
+input[type="number"],
+textarea,
+select {
+  border-radius: var(--faserf-radius-sm);
+  border: 1px solid var(--faserf-glass-border);
+  background: var(--faserf-surface-3);
+  color: var(--faserf-text-primary);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.contact__input:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--faserf-accent);
+  box-shadow: var(--faserf-focus-ring);
+}
