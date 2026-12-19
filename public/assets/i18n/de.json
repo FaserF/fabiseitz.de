@@ -745,16 +745,22 @@
         "methodsTitle": "Spendenmöglichkeiten",
         "methodsLead": "Wähle die Plattform, die für dich am einfachsten ist — jeder Beitrag hilft und ist absolut freiwillig.",
         "badgeOneTime": "Einmalig",
-        "badgeZeroFee": "0% Gebühr",
+        "badgeRecommended": "Empfohlen · 0%",
+        "badgePaypal": "Einmalig · 0% F&F",
+        "badgeZeroFee": "0% Plattformgebühr",
+        "feeSummary": "Gebühren-Hinweis: Bei GitHub Sponsors (persönlicher Account) und PayPal „Freunde & Familie“ (in EUR/SEPA) fallen 0% Gebühren an — 100% deiner Unterstützung kommen direkt bei mir an. Ko-fi nimmt selbst 0% bei Einmalspenden, es gelten jedoch die üblichen Stripe-/PayPal-Transaktionsgebühren.",
         "github": {
+            "fee": "Gebühren: 0% (GitHub übernimmt Stripe-Gebühren — 100% kommen an)",
             "desc": "Einmalig oder monatlich direkt über GitHub. Ideal für wiederkehrende Unterstützung ohne Umwege.",
             "cta": "♥ Über GitHub sponsern ↗"
         },
         "paypal": {
+            "fee": "Gebühren: 0% via Freunde & Familie in EUR (sonst ca. 2,49% + 0,35 €)",
             "desc": "Schnelle, unkomplizierte Einmalspende per PayPal.Me — direkt ohne Registrierung bei einer Plattform.",
             "cta": "Mit PayPal unterstützen ↗"
         },
         "kofi": {
+            "fee": "Gebühren: 0% Ko-fi-Gebühr (+ Zahlungsanbieter ca. 2,9% + 0,30 €)",
             "desc": "Einmalig oder monatlich mit 0% Plattformgebühr — unterstützt Kreditkarte, Apple Pay und PayPal.",
             "cta": "Auf Ko-fi unterstützen ↗"
         },

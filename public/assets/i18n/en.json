@@ -745,16 +745,22 @@
         "methodsTitle": "Ways to Donate",
         "methodsLead": "Choose whichever platform works best for you — every contribution helps and is completely optional.",
         "badgeOneTime": "One-time",
-        "badgeZeroFee": "0% Fee",
+        "badgeRecommended": "Recommended · 0%",
+        "badgePaypal": "One-time · 0% F&F",
+        "badgeZeroFee": "0% Platform Fee",
+        "feeSummary": "Fee note: Personal GitHub Sponsors accounts and PayPal 'Friends & Family' (EUR/SEPA) have 0% fees — 100% of your donation arrives. Ko-fi charges 0% platform fee on one-time donations, plus standard Stripe/PayPal processing fees.",
         "github": {
+            "fee": "Fees: 0% (GitHub covers Stripe processing fees — 100% arrives)",
             "desc": "One-time or monthly directly via GitHub. Ideal for recurring support with zero extra accounts.",
             "cta": "♥ Sponsor on GitHub ↗"
         },
         "paypal": {
+            "fee": "Fees: 0% via Friends & Family in EUR (otherwise ~2.49% + €0.35)",
             "desc": "Quick, straightforward one-time donation via PayPal.Me — no platform account needed.",
             "cta": "Support via PayPal ↗"
         },
         "kofi": {
+            "fee": "Fees: 0% Ko-fi fee (+ payment processor ~2.9% + €0.30)",
             "desc": "One-time or monthly with 0% platform fee — supports cards, Apple Pay, and PayPal.",
             "cta": "Support on Ko-fi ↗"
         },

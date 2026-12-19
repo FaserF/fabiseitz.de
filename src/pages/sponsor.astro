@@ -6,7 +6,7 @@ import GlassCard from "@faserf/astro-ui/components/GlassCard.astro";
 
 <SiteLayout
   title="Support & Sponsor — Fabian Seitz (FaserF)"
-  description="Unterstütze meine Open-Source-Projekte via GitHub Sponsors, PayPal oder Ko-fi. Transparente Verwendung für Hardware, Zeit und Dev/IT-Tools (inkl. AI)."
+  description="Unterstütze meine Open-Source-Projekte via GitHub Sponsors (0% Gebühr), PayPal (0% bei Freunde & Familie) oder Ko-fi. Transparente Verwendung für Hardware, Zeit und Dev/IT-Tools (inkl. AI)."
 >
   <HeroSection
     eyebrow="Open Source Support"
@@ -33,10 +33,13 @@ import GlassCard from "@faserf/astro-ui/components/GlassCard.astro";
         <GlassCard class="faserf-card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:0.85rem;">
             <span style="font-size:1.25rem;font-weight:800;">GitHub Sponsors</span>
-            <span class="faserf-status-badge" style="color:var(--faserf-accent);border-color:color-mix(in srgb,var(--faserf-accent) 40%,transparent);">
-              Empfohlen
+            <span class="faserf-status-badge" style="color:var(--faserf-accent);border-color:color-mix(in srgb,var(--faserf-accent) 40%,transparent);" data-i18n="sponsor.badgeRecommended">
+              Empfohlen · 0%
             </span>
           </div>
+          <p style="margin:0 0 0.65rem;font-size:0.82rem;font-weight:700;color:var(--faserf-ok);" data-i18n="sponsor.github.fee">
+            Gebühren: 0% (GitHub übernimmt Stripe-Gebühren — 100% kommen an)
+          </p>
           <p style="margin:0 0 1.25rem;color:var(--faserf-text-secondary);font-size:0.94rem;line-height:1.6;" data-i18n="sponsor.github.desc">
             Einmalig oder monatlich direkt über GitHub. Ideal für wiederkehrende Unterstützung ohne Umwege.
           </p>
@@ -55,8 +58,13 @@ import GlassCard from "@faserf/astro-ui/components/GlassCard.astro";
         <GlassCard class="faserf-card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:0.85rem;">
             <span style="font-size:1.25rem;font-weight:800;">PayPal</span>
-            <span class="faserf-status-badge" data-i18n="sponsor.badgeOneTime">Einmalig</span>
+            <span class="faserf-status-badge" style="color:var(--faserf-ok);border-color:color-mix(in srgb,var(--faserf-ok) 40%,transparent);" data-i18n="sponsor.badgePaypal">
+              Einmalig · 0% F&amp;F
+            </span>
           </div>
+          <p style="margin:0 0 0.65rem;font-size:0.82rem;font-weight:700;color:var(--faserf-ok);" data-i18n="sponsor.paypal.fee">
+            Gebühren: 0% via Freunde &amp; Familie in EUR (sonst ca. 2,49% + 0,35 €)
+          </p>
           <p style="margin:0 0 1.25rem;color:var(--faserf-text-secondary);font-size:0.94rem;line-height:1.6;" data-i18n="sponsor.paypal.desc">
             Schnelle, unkomplizierte Einmalspende per PayPal.Me — direkt ohne Registrierung bei einer Plattform.
           </p>
@@ -75,8 +83,11 @@ import GlassCard from "@faserf/astro-ui/components/GlassCard.astro";
         <GlassCard class="faserf-card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:0.85rem;">
             <span style="font-size:1.25rem;font-weight:800;">Ko-fi</span>
-            <span class="faserf-status-badge" data-i18n="sponsor.badgeZeroFee">0% Gebühr</span>
+            <span class="faserf-status-badge" data-i18n="sponsor.badgeZeroFee">0% Plattformgebühr</span>
           </div>
+          <p style="margin:0 0 0.65rem;font-size:0.82rem;font-weight:600;color:var(--faserf-warn);" data-i18n="sponsor.kofi.fee">
+            Gebühren: 0% Ko-fi-Gebühr (+ Zahlungsanbieter ca. 2,9% + 0,30 €)
+          </p>
           <p style="margin:0 0 1.25rem;color:var(--faserf-text-secondary);font-size:0.94rem;line-height:1.6;" data-i18n="sponsor.kofi.desc">
             Einmalig oder monatlich mit 0% Plattformgebühr — unterstützt Kreditkarte, Apple Pay und PayPal.
           </p>
@@ -92,6 +103,10 @@ import GlassCard from "@faserf/astro-ui/components/GlassCard.astro";
           </a>
         </GlassCard>
       </div>
+
+      <p class="faserf-footer__ai-note" style="margin-top:1.5rem;" data-i18n="sponsor.feeSummary">
+        Gebühren-Hinweis: Bei GitHub Sponsors (persönlicher Account) und PayPal „Freunde &amp; Familie“ (in EUR/SEPA) fallen 0% Gebühren an — 100% deiner Unterstützung kommen direkt bei mir an. Ko-fi nimmt selbst 0% bei Einmalspenden, es gelten jedoch die üblichen Stripe-/PayPal-Transaktionsgebühren.
+      </p>
     </div>
   </section>
 
