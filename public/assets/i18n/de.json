@@ -157,7 +157,8 @@
             "backToGitHub": "Zurück zu GitHub Projekten",
             "backToCv": "Zurück zum Lebenslauf",
             "backHome": "Zurück zur Startseite",
-            "backButton": "Zurück zum Lebenslauf"
+            "backButton": "Zurück zum Lebenslauf",
+            "viewButton": "GitHub CV ansehen"
         }
     },
     "cv": {
@@ -543,6 +544,9 @@
         },
         "booking": {
             "title": "Buchungsanfrage stellen",
+            "typeLabel": "Art der Terminauswahl",
+            "typeSpecific": "Bestimmter Termin",
+            "typeFlexible": "Flexibel / Nach Vereinbarung",
             "description": "Bitte füllen Sie das Formular aus, um eine Buchungsanfrage zu stellen. Ich melde mich dann bei Ihnen zurück, um einen passenden Termin zu finden.",
             "emailBody": "VHS Buchungsanfrage\n\n",
             "success": "Vielen Dank! Ihre Buchungsanfrage wurde erfolgreich versendet. Ich melde mich in Kürze bei Ihnen.",

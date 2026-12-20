@@ -1,0 +1,39 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "*.md"
+      - ".github/ISSUE_TEMPLATE/**"
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "*.md"
+      - ".github/ISSUE_TEMPLATE/**"
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+  deployments: write
+
+jobs:
+  deploy:
+    uses: FaserF/repo-template/.github/workflows/reusable-cloudflare-pages.yml@v5
+    with:
+      project_name: "fabiseitz"
+      production_branch: "main"
+      dist_dir: "dist"
+      build_cmd: "npm run build"
+      mode: "astro"
+      live_url: "https://fabiseitz.de"
+      check_redirects: "/go/sponsor=302,/go/tr=302"
+      node_version: "22"
+      template_ref: "v5"
+      purge_cache: true
+    secrets: inherit

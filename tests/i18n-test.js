@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 
 const I18N_DIR = path.join(__dirname, '../public/assets/i18n');
-const HTML_FILE = path.join(__dirname, '../dist/index.html');
+const DIST_DIR = path.join(__dirname, '../dist');
 const SUPPORTED_LANGUAGES = ['de', 'en'];
 
 let errors = [];
@@ -126,43 +126,47 @@ function checkEmptyTranslations(translations) {
  */
 function extractI18nKeysFromHTML() {
     try {
-        const html = fs.readFileSync(HTML_FILE, 'utf8');
+        const htmlFiles = fs.readdirSync(DIST_DIR).filter(f => f.endsWith('.html'));
         const keys = new Set();
 
-        // Match data-i18n attributes
-        const i18nRegex = /data-i18n=["']([^"']+)["']/g;
-        let match;
-        while ((match = i18nRegex.exec(html)) !== null) {
-            keys.add(match[1]);
-        }
+        for (const file of htmlFiles) {
+            const html = fs.readFileSync(path.join(DIST_DIR, file), 'utf8');
 
-        // Match data-i18n-placeholder attributes
-        const placeholderRegex = /data-i18n-placeholder=["']([^"']+)["']/g;
-        while ((match = placeholderRegex.exec(html)) !== null) {
-            keys.add(match[1]);
-        }
+            // Match data-i18n attributes
+            const i18nRegex = /data-i18n=["']([^"']+)["']/g;
+            let match;
+            while ((match = i18nRegex.exec(html)) !== null) {
+                keys.add(match[1]);
+            }
 
-        // Match data-i18n-html attributes
-        const htmlRegex = /data-i18n-html=["']([^"']+)["']/g;
-        while ((match = htmlRegex.exec(html)) !== null) {
-            keys.add(match[1]);
-        }
+            // Match data-i18n-placeholder attributes
+            const placeholderRegex = /data-i18n-placeholder=["']([^"']+)["']/g;
+            while ((match = placeholderRegex.exec(html)) !== null) {
+                keys.add(match[1]);
+            }
 
-        // Match data-i18n-attr attributes
-        const attrRegex = /data-i18n-attr=["']([^"']+):([^"']+)["']/g;
-        while ((match = attrRegex.exec(html)) !== null) {
-            keys.add(match[2]);
-        }
+            // Match data-i18n-html attributes
+            const htmlRegex = /data-i18n-html=["']([^"']+)["']/g;
+            while ((match = htmlRegex.exec(html)) !== null) {
+                keys.add(match[1]);
+            }
 
-        // Match data-i18n-title attributes
-        const titleRegex = /data-i18n-title=["']([^"']+)["']/g;
-        while ((match = titleRegex.exec(html)) !== null) {
-            keys.add(match[1]);
+            // Match data-i18n-attr attributes
+            const attrRegex = /data-i18n-attr=["']([^"']+):([^"']+)["']/g;
+            while ((match = attrRegex.exec(html)) !== null) {
+                keys.add(match[2]);
+            }
+
+            // Match data-i18n-title attributes
+            const titleRegex = /data-i18n-title=["']([^"']+)["']/g;
+            while ((match = titleRegex.exec(html)) !== null) {
+                keys.add(match[1]);
+            }
         }
 
         return Array.from(keys);
     } catch (error) {
-        errors.push(`Failed to read HTML file: ${error.message}`);
+        errors.push(`Failed to read dist HTML files: ${error.message}`);
         return [];
     }
 }
@@ -212,9 +216,9 @@ function runTests() {
         process.exit(1);
     }
 
-    // Check if HTML file exists
-    if (!fs.existsSync(HTML_FILE)) {
-        errors.push(`HTML file not found: ${HTML_FILE}`);
+    // Check if dist directory exists
+    if (!fs.existsSync(DIST_DIR)) {
+        errors.push(`dist directory not found: ${DIST_DIR}`);
         printResults();
         process.exit(1);
     }

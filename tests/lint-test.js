@@ -1,23 +1,35 @@
 #!/usr/bin/env node
 
 /**
- * Lint Test Suite
- * Basic linting checks for HTML and JSON files
+ * Lint & Multi-Page Integrity Test Suite
+ * Validates all generated dist/*.html pages, required routes, local assets, and JSON files.
  */
 
 const fs = require('fs');
 const path = require('path');
 
-const HTML_FILE = path.join(__dirname, '../dist/index.html');
+const DIST_DIR = path.join(__dirname, '../dist');
 const I18N_DIR = path.join(__dirname, '../public/assets/i18n');
 const SUPPORTED_LANGUAGES = ['de', 'en'];
+const REQUIRED_PAGES = [
+    'index.html',
+    'impressum.html',
+    'datenschutzerklaerung.html',
+    'ha.html',
+    'cv.html',
+    'sponsor.html',
+    'status.html',
+    'systems.html',
+    'vhs.html',
+    'github.html',
+    'github-cv.html',
+    'faserf.html',
+    'profiles.html',
+];
 
 let errors = [];
 let warnings = [];
 
-/**
- * Validate JSON file
- */
 function validateJSONFile(filePath) {
     try {
         const content = fs.readFileSync(filePath, 'utf8');
@@ -29,40 +41,82 @@ function validateJSONFile(filePath) {
     }
 }
 
-/**
- * Check HTML for common issues
- */
-function lintHTML() {
-    if (!fs.existsSync(HTML_FILE)) {
-        errors.push(`HTML file not found: ${HTML_FILE}`);
+function loadRedirectSources() {
+    const sources = new Set();
+    const redirectsPath = path.join(DIST_DIR, '_redirects');
+    if (!fs.existsSync(redirectsPath)) return sources;
+    for (const rawLine of fs.readFileSync(redirectsPath, 'utf8').split(/\r?\n/)) {
+        const line = rawLine.trim();
+        if (!line || line.startsWith('#')) continue;
+        const src = line.split(/\s+/)[0];
+        if (src) sources.add(src.replace(/\/+$/, '') || '/');
+    }
+    return sources;
+}
+
+function isLocalRef(ref) {
+    if (!ref) return false;
+    const trimmed = ref.trim();
+    if (!trimmed) return false;
+    return !/^(?:https?:|\/\/|data:|blob:|mailto:|tel:|javascript:|#)/i.test(trimmed);
+}
+
+function localRefExists(ref, redirectSources) {
+    const clean = ref.split('#')[0].split('?')[0].trim();
+    if (!clean) return true;
+    const normalized = (clean.startsWith('/') ? clean : `/${clean}`).replace(/\/+$/, '') || '/';
+    if (redirectSources.has(normalized)) return true;
+    const rel = normalized === '/' ? 'index.html' : normalized.replace(/^\/+/, '');
+    return [
+        path.join(DIST_DIR, rel),
+        path.join(DIST_DIR, `${rel}.html`),
+        path.join(DIST_DIR, rel, 'index.html'),
+    ].some((candidate) => fs.existsSync(candidate) && fs.statSync(candidate).isFile());
+}
+
+function lintDistHTML() {
+    if (!fs.existsSync(DIST_DIR)) {
+        errors.push(`dist directory not found: ${DIST_DIR}`);
         return;
     }
 
-    const html = fs.readFileSync(HTML_FILE, 'utf8');
-
-    // Check for unclosed tags (basic check)
-    const openTags = html.match(/<[^/][^>]*>/g) || [];
-    const closeTags = html.match(/<\/[^>]+>/g) || [];
-
-    // Check for data-i18n attributes without values
-    const emptyI18nRegex = /data-i18n=["']\s*["']/g;
-    if (emptyI18nRegex.test(html)) {
-        errors.push('HTML: Found empty data-i18n attributes');
+    for (const page of REQUIRED_PAGES) {
+        const pagePath = path.join(DIST_DIR, page);
+        if (!fs.existsSync(pagePath)) {
+            errors.push(`Missing required built page: dist/${page}`);
+        }
     }
 
-    // Check for missing alt attributes on images
-    const imgRegex = /<img[^>]*>/g;
-    let match;
-    while ((match = imgRegex.exec(html)) !== null) {
-        if (!match[0].includes('alt=') && !match[0].includes('alt="')) {
-            warnings.push('HTML: Image missing alt attribute');
+    const redirectSources = loadRedirectSources();
+    const htmlFiles = fs.readdirSync(DIST_DIR).filter((f) => f.endsWith('.html'));
+
+    for (const file of htmlFiles) {
+        const html = fs.readFileSync(path.join(DIST_DIR, file), 'utf8');
+
+        if (/data-i18n=["']\s*["']/g.test(html)) {
+            errors.push(`${file}: Found empty data-i18n attributes`);
+        }
+
+        const imgRegex = /<img[^>]*>/g;
+        let imgMatch;
+        while ((imgMatch = imgRegex.exec(html)) !== null) {
+            if (!imgMatch[0].includes('alt=')) {
+                warnings.push(`${file}: Image missing alt attribute`);
+            }
+        }
+
+        const refRegex = /<(?:link|script|img|a)\b[^>]*?(?:href|src)=["']([^"']+)["'][^>]*>/gi;
+        let refMatch;
+        while ((refMatch = refRegex.exec(html)) !== null) {
+            const ref = refMatch[1].trim();
+            if (!isLocalRef(ref) || ref.includes('${')) continue;
+            if (!localRefExists(ref, redirectSources)) {
+                errors.push(`${file}: Broken local asset/link reference "${ref}"`);
+            }
         }
     }
 }
 
-/**
- * Check translation files
- */
 function lintTranslations() {
     for (const lang of SUPPORTED_LANGUAGES) {
         const filePath = path.join(I18N_DIR, `${lang}.json`);
@@ -74,24 +128,20 @@ function lintTranslations() {
     }
 }
 
-/**
- * Main lint function
- */
 function runLint() {
-    console.log('🔍 Running lint tests...\n');
+    console.log('🔍 Running multi-page lint tests...\n');
 
-    lintHTML();
+    lintDistHTML();
     lintTranslations();
 
-    // Print results
     if (errors.length > 0) {
         console.log('\n❌ Errors:');
-        errors.forEach(error => console.log(`  - ${error}`));
+        errors.forEach((error) => console.log(`  - ${error}`));
     }
 
     if (warnings.length > 0) {
         console.log('\n⚠️  Warnings:');
-        warnings.forEach(warning => console.log(`  - ${warning}`));
+        warnings.forEach((warning) => console.log(`  - ${warning}`));
     }
 
     console.log(`\n📊 Summary: ${errors.length} errors, ${warnings.length} warnings`);
@@ -109,5 +159,4 @@ function runLint() {
     process.exit(0);
 }
 
-// Run lint
 runLint();

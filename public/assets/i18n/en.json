@@ -157,7 +157,8 @@
             "backToGitHub": "Back to GitHub Projects",
             "backToCv": "Back to Resume",
             "backHome": "Back to Homepage",
-            "backButton": "Back to Resume"
+            "backButton": "Back to Resume",
+            "viewButton": "View GitHub Resume"
         }
     },
     "cv": {
@@ -543,6 +544,9 @@
         },
         "booking": {
             "title": "Submit Booking Request",
+            "typeLabel": "Scheduling preference",
+            "typeSpecific": "Specific date",
+            "typeFlexible": "Flexible / By arrangement",
             "description": "Please fill out the form to submit a booking request. I will then get back to you to find a suitable appointment.",
             "emailBody": "VHS Booking Request\n\n",
             "success": "Thank you! Your booking request has been sent successfully. I will contact you shortly.",

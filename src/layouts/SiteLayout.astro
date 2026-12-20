@@ -141,6 +141,11 @@ const footerLinks = [
         document.addEventListener("astro:page-load", () => {
           syncI18n();
         });
+        if ("serviceWorker" in navigator && !["127.0.0.1", "localhost"].includes(window.location.hostname)) {
+          window.addEventListener("load", () => {
+            navigator.serviceWorker.register("/sw.js").catch(() => {});
+          });
+        }
       })();
     </script>
   </Fragment>
