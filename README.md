@@ -341,14 +341,6 @@ To enable secure access to external APIs (like Google Calendar) and provide Capt
 - Steam Community Widget
 - Telegram (for community widgets)
 
-## 🤝 Contributing
-
-This is a personal website, but suggestions and improvements are welcome! Please open an issue or pull request.
-
-## 📄 License
-
-MIT License - see LICENSE file for details
-
 ## 👤 Author
 
 **Fabian Seitz (FaserF)**
@@ -390,7 +382,7 @@ npm run build
 
 </div>
 
-More sponsorship options: [https://fabiseitz.de/sponsor.html](https://fabiseitz.de/sponsor.html)
+More sponsorship options: [https://github.com/sponsors/FaserF](https://github.com/sponsors/FaserF)
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->

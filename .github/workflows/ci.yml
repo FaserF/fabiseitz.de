@@ -2,55 +2,41 @@ name: CI
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [main, master]
+    paths-ignore:
+      - "docs/**"
+      - "*.md"
+      - ".github/ISSUE_TEMPLATE/**"
   pull_request:
-    branches: [ main, master ]
+    branches: [main, master]
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
+    paths-ignore:
+      - "docs/**"
+      - "*.md"
+      - ".github/ISSUE_TEMPLATE/**"
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tier:
+        description: "Test execution tier"
+        type: choice
+        default: "full"
+        options:
+          - auto
+          - short
+          - normal
+          - full
 
 permissions:
-  contents: read
-  packages: read
+  contents: write
+  packages: write
+  pull-requests: write
 
 jobs:
-  build-and-test:
-    name: Build Astro & Run Tests
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          registry-url: "https://npm.pkg.github.com"
-          scope: "@faserf"
-          cache: "npm"
-
-      - name: Install dependencies
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm ci
-
-      - name: Generate Home Assistant catalog
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/generate-ha-catalog.mjs
-
-      - name: Build Astro 7.5.2 site
-        run: npm run build
-
-      - name: Run i18n tests
-        run: npm run test:i18n
-
-      - name: Run lint tests
-        run: npm run lint
-
-  ui-audit:
-    uses: FaserF/repo-template/.github/workflows/reusable-ui-audit.yml@v2
+  ci:
+    uses: FaserF/repo-template/.github/workflows/reusable-ci.yml@v5
     with:
-      dist_dir: "dist"
-      mode: "astro"
-      build_cmd: "npm run build"
-      run_playwright: "auto"
+      project_type: "astro"
+      tier: ${{ github.event.inputs.tier || 'auto' }}
     secrets: inherit

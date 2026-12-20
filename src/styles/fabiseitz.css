@@ -1,10 +1,9 @@
 /* fabiseitz.de — Flagship Glassmorphic Layer on top of @faserf/tokens & @faserf/astro-ui v2.1.0 */
 
 html,
-html[data-theme="dark"],
-html[data-theme="light"],
-html[data-theme="oled"],
-html[data-faserf-theme="minimal"] {
+html[data-faserf-theme="dark"],
+html[data-faserf-theme="light"],
+html[data-faserf-theme="oled"] {
   /* Force legacy styles.css vars onto unified @faserf/tokens v2.3.0 in ALL modes */
   --first-color: var(--faserf-accent);
   --second-color: var(--faserf-text-primary);
@@ -259,28 +258,28 @@ html[data-faserf-theme="minimal"] {
 }
 
 /* Override any legacy light-gray inline/box backgrounds inside dark/OLED modes */
-[data-theme="dark"] .telegram__card,
-[data-theme="oled"] .telegram__card,
-[data-theme="dark"] .cv__section,
-[data-theme="oled"] .cv__section,
-[data-theme="dark"] .vhs__qualification,
-[data-theme="oled"] .vhs__qualification,
-[data-theme="dark"] .cv-container,
-[data-theme="oled"] .cv-container,
-[data-theme="dark"] [style*="background:#f"],
-[data-theme="dark"] [style*="background: #f"],
-[data-theme="dark"] [style*="background:#fff"],
-[data-theme="dark"] [style*="background: #fff"],
-[data-theme="dark"] [style*="background-color: #f"],
-[data-theme="dark"] [style*="background-color:#f"],
-[data-theme="dark"] [style*="background-color: white"],
-[data-theme="oled"] [style*="background:#f"],
-[data-theme="oled"] [style*="background: #f"],
-[data-theme="oled"] [style*="background:#fff"],
-[data-theme="oled"] [style*="background: #fff"],
-[data-theme="oled"] [style*="background-color: #f"],
-[data-theme="oled"] [style*="background-color:#f"],
-[data-theme="oled"] [style*="background-color: white"] {
+[data-faserf-theme="dark"] .telegram__card,
+[data-faserf-theme="oled"] .telegram__card,
+[data-faserf-theme="dark"] .cv__section,
+[data-faserf-theme="oled"] .cv__section,
+[data-faserf-theme="dark"] .vhs__qualification,
+[data-faserf-theme="oled"] .vhs__qualification,
+[data-faserf-theme="dark"] .cv-container,
+[data-faserf-theme="oled"] .cv-container,
+[data-faserf-theme="dark"] [style*="background:#f"],
+[data-faserf-theme="dark"] [style*="background: #f"],
+[data-faserf-theme="dark"] [style*="background:#fff"],
+[data-faserf-theme="dark"] [style*="background: #fff"],
+[data-faserf-theme="dark"] [style*="background-color: #f"],
+[data-faserf-theme="dark"] [style*="background-color:#f"],
+[data-faserf-theme="dark"] [style*="background-color: white"],
+[data-faserf-theme="oled"] [style*="background:#f"],
+[data-faserf-theme="oled"] [style*="background: #f"],
+[data-faserf-theme="oled"] [style*="background:#fff"],
+[data-faserf-theme="oled"] [style*="background: #fff"],
+[data-faserf-theme="oled"] [style*="background-color: #f"],
+[data-faserf-theme="oled"] [style*="background-color:#f"],
+[data-faserf-theme="oled"] [style*="background-color: white"] {
   background: var(--faserf-glass-bg) !important;
   color: var(--faserf-text-primary) !important;
 }

@@ -3,7 +3,7 @@
   "version": "2.2.0",
   "private": true,
   "type": "module",
-  "description": "Personal website of Fabian Seitz (FaserF) — powered by Astro 7.5.2, @faserf/astro-ui & @faserf/tokens",
+  "description": "Personal website of Fabian Seitz (FaserF) \u2014 powered by Astro 7.5.2, @faserf/astro-ui & @faserf/tokens",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

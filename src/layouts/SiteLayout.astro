@@ -82,6 +82,24 @@ const footerLinks = [
   icon="/assets/img/favicon/favicon-32x32.png"
 >
   <Fragment slot="head">
+    <link rel="stylesheet" href="/assets/vendor/faserf/faserf-tokens.css" />
+    <link rel="stylesheet" href="/assets/vendor/faserf/faserf-themes.css" />
+    <link rel="stylesheet" href="/assets/vendor/faserf/faserf-base.css" />
+    <link rel="stylesheet" href="/assets/vendor/faserf/ui-core.css" />
+    <script is:inline type="module" src="/assets/vendor/faserf/ui-core.js"></script>
+    <script is:inline>
+      (() => {
+        const applyV5Attrs = () => {
+          const root = document.documentElement;
+          root.setAttribute("data-faserf-eco", "ha");
+          if (!localStorage.getItem("faserf_theme")) {
+            root.setAttribute("data-faserf-theme", "auto");
+          }
+        };
+        applyV5Attrs();
+        document.addEventListener("astro:after-swap", applyV5Attrs);
+      })();
+    </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" />
     <link rel="stylesheet" href="/assets/css/styles.css" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/favicon/apple-touch-icon.png" />
