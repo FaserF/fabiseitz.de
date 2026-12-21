@@ -29,4 +29,4 @@ jobs:
   codeql:
     uses: FaserF/repo-template/.github/workflows/reusable-codeql.yml@v6
     with:
-      language: "javascript-typescript"
+      language: "python"
