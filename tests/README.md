@@ -42,6 +42,7 @@ npm run lint
 ## CI Integration
 
 Tests are automatically run in GitHub Actions on:
+
 - Push to `main` or `master` branch
 - Pull requests to `main` or `master` branch
 
