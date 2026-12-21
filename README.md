@@ -1,4 +1,4 @@
-﻿<!-- readme:header-start -->
+<!-- readme:header-start -->
 <!-- ha-marketplace:exclude-start -->
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=ff5d01&height=200&section=header&text=fabiseitz.de&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=Personal%20website%20of%20Fabian%20Seitz%20%28FaserF%29%20%E2%80%94%20built%20with%20Astro%2C%20%40faserf/astro-ui%2C%20and%20a%20d...&descAlignY=68&descSize=18" alt="fabiseitz.de Banner" width="100%">

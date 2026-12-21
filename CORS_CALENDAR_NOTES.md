@@ -1,4 +1,4 @@
-﻿# Google Calendar CORS Issue - Documentation
+# Google Calendar CORS Issue - Documentation
 
 ## Problem
 
