@@ -1,42 +1,18 @@
 # ----------------------------------------------------
-# fabiseitz.de Clean URLs, Shortlinks & Redirects (Cloudflare Pages)
+# fabiseitz.de Shortlinks & Redirects (Cloudflare Pages)
+# Note: Cloudflare Pages serves clean URLs (/impressum -> impressum.html)
+# natively; do NOT add /page -> /page.html 200 rules (causes 308 loop).
 # ----------------------------------------------------
-/ha                     /ha.html                     200
-/ha/                    /ha.html                     200
-/impressum              /impressum.html              200
-/impressum/             /impressum.html              200
-/datenschutzerklaerung  /datenschutzerklaerung.html  200
-/datenschutzerklaerung/ /datenschutzerklaerung.html  200
-/sponsor                /sponsor.html                200
-/sponsor/               /sponsor.html                200
-/cv                     /cv.html                     200
-/cv/                    /cv.html                     200
-/status                 /status.html                 200
-/status/                /status.html                 200
-/systems                /systems.html                200
-/systems/               /systems.html                200
-/vhs                    /vhs.html                    200
-/vhs/                   /vhs.html                    200
-/github                 /github.html                 200
-/github/                /github.html                 200
-/github-cv              /github-cv.html              200
-/github-cv/             /github-cv.html              200
-/faserf                 /faserf.html                 200
-/faserf/                /faserf.html                 200
-/profiles               /profiles.html               200
-/profiles/              /profiles.html               200
-
-# Fast 302 Edge Redirects for fabiseitz.de/go/*
-/go/tr                  https://refnocode.trade.re/bcnklq6w             302
-/go/traderepublic       https://refnocode.trade.re/bcnklq6w             302
-/go/finanzfluss         https://www.finanzfluss.de/copilot/             302
-/go/ledger              https://shop.ledger.com                         302
-/go/audible             https://www.amazon.de/hz/audible/mlp            302
-/go/sponsor             https://github.com/sponsors/FaserF              302
-/go/ha-hardware         https://www.home-assistant.io/green/            302
-/go/ha-router           https://toh.openwrt.org/                        302
+/go/tr                  https://refnocode.trade.re/bcnklq6w                 302
+/go/traderepublic       https://refnocode.trade.re/bcnklq6w                 302
+/go/finanzfluss         https://www.finanzfluss.de/copilot/                 302
+/go/ledger              https://shop.ledger.com                             302
+/go/audible             https://www.amazon.de/hz/audible/mlp                302
+/go/sponsor             https://github.com/sponsors/FaserF                  302
+/go/ha-hardware         https://www.home-assistant.io/green/                302
+/go/ha-router           https://toh.openwrt.org/                            302
 /go/ha-shelly           https://www.home-assistant.io/integrations/shelly/  302
 /go/ha-tasmota          https://www.home-assistant.io/integrations/tasmota/ 302
-/go/ha-zigbee           https://www.home-assistant.io/connectzbt1/      302
+/go/ha-zigbee           https://www.home-assistant.io/connectzbt1/          302
 /go/ha-plugs            https://www.home-assistant.io/integrations/#energy  302
 /go/ha-vacuum           https://www.home-assistant.io/integrations/#vacuum  302
