@@ -15,24 +15,24 @@
 [![Documentation](https://img.shields.io/badge/docs-All_HA_Projects-blue.svg?style=flat-square)](https://fabiseitz.de/ha)
 <!-- ha-marketplace:exclude-end -->
 
-Personal website of Fabian Seitz (FaserF) â€” built with Astro, @faserf/astro-ui, and a dynamic Home Assistant Integrations & Add-ons catalog (/ha).
+Personal website of Fabian Seitz (FaserF) — built with Astro, @faserf/astro-ui, and a dynamic Home Assistant Integrations & Add-ons catalog (/ha).
 
-## ðŸ§­ Quick Links
+## 🧭 Quick Links
 
 | | | | |
 | :--- | :--- | :--- | :--- |
-| [ðŸ“– Docs](https://fabiseitz.de/ha) | [âœ¨ Features](#-features) | [ðŸ“¦ Installation](#-installation) | [ðŸ› Issues](https://github.com/FaserF/fabiseitz/issues) |
-| [ðŸ›¡ï¸ Security](SECURITY.md) | [ðŸ¤ Contributing](#-contributing) | [â¤ï¸ Support](#-support-this-project) | [ðŸ“„ License](#-license) |
+| [📖 Docs](https://fabiseitz.de/ha) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/fabiseitz/issues) |
+| [🛡️ Security](SECURITY.md) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
 <!-- readme:header-end -->
 
 <!-- readme:custom-start -->
 Personal website and portfolio of Fabian Seitz (FaserF) - IT Administrator, Developer & Automation Expert.
 
-## ðŸŒ Live Website
+## 🌐 Live Website
 
 Visit the website at: [https://fabiseitz.de](https://fabiseitz.de)
 
-## âœ¨ Features
+## ✨ Features
 
 - **Multilingual Support (i18n)**: Full German (DE) and English (EN) support with dynamic language switching
 - **Dark Mode**: Modern dark mode with smooth transitions
@@ -50,11 +50,11 @@ Visit the website at: [https://fabiseitz.de](https://fabiseitz.de)
   - VHS (Adult Education) page with booking system
   - Profiles page with Steam and Instagram widgets
   - FaserF nickname story page
-  - Legal pages (Impressum, DatenschutzerklÃ¤rung)
+  - Legal pages (Impressum, Datenschutzerklärung)
 - **Telegram Communities**: Section showcasing Telegram groups and channels
 - **Contact Form**: With Cloudflare Turnstile bot protection
 
-## ðŸ› ï¸ Technologies
+## 🛠️ Technologies
 
 - **HTML5**: Semantic markup
 - **CSS3**: Modern CSS with variables, flexbox, and grid
@@ -65,39 +65,39 @@ Visit the website at: [https://fabiseitz.de](https://fabiseitz.de)
 - **Cloudflare Turnstile**: Bot protection for contact form
 - **LocalStorage**: Persistent caching for API responses
 
-## ðŸ“ Project Structure
+## 📁 Project Structure
 
 ```text
 fabiseitz.de/
-â”œâ”€â”€ assets/
-â”‚   â”œâ”€â”€ css/
-â”‚   â”‚   â””â”€â”€ styles.css          # Main stylesheet
-â”‚   â”œâ”€â”€ i18n/
-â”‚   â”‚   â”œâ”€â”€ de.json             # German translations
-â”‚   â”‚   â””â”€â”€ en.json             # English translations
-â”‚   â”œâ”€â”€ img/                     # Images and favicons
-â”‚   â””â”€â”€ js/
-â”‚       â”œâ”€â”€ i18n.js                  # Internationalization module
-â”‚       â”œâ”€â”€ github-api-service.js    # Centralized GitHub API service with caching
-â”‚       â”œâ”€â”€ github-widget.js         # GitHub projects widget
-â”‚       â”œâ”€â”€ github-activity.js       # GitHub activity widget
-â”‚       â”œâ”€â”€ main.js                  # Main JavaScript
-â”‚       â”œâ”€â”€ no-cookie-banner.js      # No-cookie banner functionality
-â”‚       â”œâ”€â”€ vhs-booking.js           # VHS booking form handler
-â”‚       â””â”€â”€ serviceWorker.js         # PWA service worker
-â”œâ”€â”€ index.html                       # Main page
-â”œâ”€â”€ cv.html                          # CV/Resume page
-â”œâ”€â”€ vhs.html                          # VHS (Adult Education) page
-â”œâ”€â”€ faserf.html                      # FaserF nickname story page
-â”œâ”€â”€ profiles.html                    # Social profiles page
-â”œâ”€â”€ impressum.html                   # Legal imprint page
-â”œâ”€â”€ datenschutzerklaerung.html       # Privacy policy page
-â”œâ”€â”€ package.json                     # npm configuration
-â”œâ”€â”€ site.webmanifest                 # PWA manifest
-â””â”€â”€ README.md                        # This file
+├── assets/
+│   ├── css/
+│   │   └── styles.css          # Main stylesheet
+│   ├── i18n/
+│   │   ├── de.json             # German translations
+│   │   └── en.json             # English translations
+│   ├── img/                     # Images and favicons
+│   └── js/
+│       ├── i18n.js                  # Internationalization module
+│       ├── github-api-service.js    # Centralized GitHub API service with caching
+│       ├── github-widget.js         # GitHub projects widget
+│       ├── github-activity.js       # GitHub activity widget
+│       ├── main.js                  # Main JavaScript
+│       ├── no-cookie-banner.js      # No-cookie banner functionality
+│       ├── vhs-booking.js           # VHS booking form handler
+│       └── serviceWorker.js         # PWA service worker
+├── index.html                       # Main page
+├── cv.html                          # CV/Resume page
+├── vhs.html                          # VHS (Adult Education) page
+├── faserf.html                      # FaserF nickname story page
+├── profiles.html                    # Social profiles page
+├── impressum.html                   # Legal imprint page
+├── datenschutzerklaerung.html       # Privacy policy page
+├── package.json                     # npm configuration
+├── site.webmanifest                 # PWA manifest
+└── README.md                        # This file
 ```text
 
-## ðŸš€ Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 
@@ -147,7 +147,7 @@ Then open `http://localhost:8000` in your browser.
 
 **Note**: Some features (like i18n JSON loading and GitHub API) require HTTP/HTTPS and won't work with `file://` protocol.
 
-## ðŸ§ª Testing
+## 🧪 Testing
 
 The project includes automated tests:
 
@@ -167,7 +167,7 @@ npm run test:i18n  # i18n tests only
 npm run lint       # lint tests only
 ```text
 
-## ðŸ“ Adding Translations
+## 📝 Adding Translations
 
 1. Edit the translation files in `assets/i18n/`:
    - `de.json` for German
@@ -191,7 +191,7 @@ npm run lint       # lint tests only
 npm run test:i18n
 ```text
 
-## ðŸŽ¨ Customization
+## 🎨 Customization
 
 ### Colors and Theme
 
@@ -212,7 +212,7 @@ Edit CSS variables in `assets/css/styles.css`:
 3. Style in `assets/css/styles.css`
 4. Add any JavaScript functionality in `assets/js/main.js`
 
-## ðŸ”§ GitHub Integration
+## 🔧 GitHub Integration
 
 ### GitHub Projects Widget
 
@@ -243,7 +243,7 @@ Centralized API management with:
 - **Request deduplication**: Prevents duplicate concurrent requests
 - **Automatic cache cleanup**: Removes expired cache entries
 
-## ðŸ“„ Pages
+## 📄 Pages
 
 - **Home (`index.html`)**: Main landing page with overview, skills, projects, and GitHub activity
 - **CV (`cv.html`)**: Full CV/Resume with professional experience, education, and skills
@@ -251,9 +251,9 @@ Centralized API management with:
 - **FaserF (`faserf.html`)**: Story behind the FaserF nickname
 - **Profiles (`profiles.html`)**: Links to Steam and Instagram profiles with widgets
 - **Impressum (`impressum.html`)**: Legal imprint information
-- **DatenschutzerklÃ¤rung (`datenschutzerklaerung.html`)**: Privacy policy
+- **Datenschutzerklärung (`datenschutzerklaerung.html`)**: Privacy policy
 
-## ðŸŒ Deployment
+## 🌍 Deployment
 
 The website is deployed on **Cloudflare Pages**:
 
@@ -343,7 +343,7 @@ To enable secure access to external APIs (like Google Calendar) and provide Capt
    - Add the Site Key to the `.cf-turnstile` div in `index.html`.
    - Use the Secret Key in your Worker to validate the token on form submission.
 
-## ðŸ“¦ Dependencies
+## 📦 Dependencies
 
 ### Runtime Dependencies
 
@@ -362,7 +362,7 @@ To enable secure access to external APIs (like Google Calendar) and provide Capt
 - Steam Community Widget
 - Telegram (for community widgets)
 
-## ðŸ‘¤ Author
+## 👤 Author
 
 **Fabian Seitz (FaserF)**
 
@@ -370,7 +370,7 @@ To enable secure access to external APIs (like Google Calendar) and provide Capt
 - GitHub: [@FaserF](https://github.com/FaserF)
 - LinkedIn: [fabiseitz](https://www.linkedin.com/in/fabiseitz/)
 
-## ðŸ™ Acknowledgments
+## 🙏 Acknowledgments
 
 - Design inspired by modern portfolio templates
 - Icons by [Boxicons](https://boxicons.com/)
@@ -378,11 +378,11 @@ To enable secure access to external APIs (like Google Calendar) and provide Capt
 
 ---
 
-Made with â¤ï¸ by Fabian Seitz
+Made with ❤️ by Fabian Seitz
 <!-- readme:custom-end -->
 
 <!-- readme:install-start -->
-## ðŸ“¦ Installation
+## 📦 Installation
 
 ```bash
 git clone https://github.com/FaserF/fabiseitz.git
@@ -393,9 +393,9 @@ npm run build
 <!-- readme:install-end -->
 
 <!-- readme:support-start -->
-## â¤ï¸ Support This Project
+## ❤️ Support This Project
 
-> I maintain this project in my **free time** â€” bug hunting, new features, and testing on real hardware. Every donation helps keep open-source projects independent and 100% free.
+> I maintain this project in my **free time** — bug hunting, new features, and testing on real hardware. Every donation helps keep open-source projects independent and 100% free.
 
 <div align="center">
 
@@ -408,19 +408,19 @@ More sponsorship options: [https://github.com/sponsors/FaserF](https://github.co
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->
-## ðŸ¤– Autonomous Agent Commands
+## 🤖 Autonomous Agent Commands
 
 Interact with `faserf-hermes-agent[bot]` in issues and pull requests:
 
-- `@faserf-hermes-agent review` â€” Request an on-demand automated code review.
-- `@faserf-hermes-agent resolve` â€” Request autonomous investigation and bugfix PR generation.
-- `@faserf-hermes-agent help` â€” Display supported commands and capabilities.
+- `@faserf-hermes-agent review` — Request an on-demand automated code review.
+- `@faserf-hermes-agent resolve` — Request autonomous investigation and bugfix PR generation.
+- `@faserf-hermes-agent help` — Display supported commands and capabilities.
 
-## ðŸ¤ Contributing
+## 🤝 Contributing
 
 Contributions, issues, and feature requests are welcome via the [issues page](https://github.com/FaserF/fabiseitz/issues).
 
-## ðŸ“„ License
+## 📄 License
 
 Distributed under the [MIT License](LICENSE).
 <!-- readme:footer-end -->
