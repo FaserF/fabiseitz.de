@@ -140,12 +140,22 @@ const footerLinks = [
         });
         document.addEventListener("astro:page-load", () => {
           syncI18n();
+          const lt = document.getElementById("faserf-lang-trigger");
+          const lc = document.getElementById("faserf-lang-current");
+          if (lt && lc) lt.setAttribute("aria-label", `Select language ${lc.textContent.trim()}`);
         });
-        if ("serviceWorker" in navigator && !["127.0.0.1", "localhost"].includes(window.location.hostname)) {
+        if ("serviceWorker" in navigator) {
           window.addEventListener("load", () => {
             navigator.serviceWorker.register("/sw.js").catch(() => {});
           });
         }
+        const initLt = () => {
+          const lt = document.getElementById("faserf-lang-trigger");
+          const lc = document.getElementById("faserf-lang-current");
+          if (lt && lc) lt.setAttribute("aria-label", `Select language ${lc.textContent.trim()}`);
+        };
+        initLt();
+        document.addEventListener("DOMContentLoaded", initLt);
       })();
     </script>
   </Fragment>
