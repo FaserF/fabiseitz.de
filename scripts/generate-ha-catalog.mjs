@@ -158,6 +158,16 @@ function categorizeIntegration(repo, manifest) {
   return "Integrations";
 }
 
+const DEPRECATED_INTEGRATIONS = new Set([
+  "ha-aldi",
+  "ha-edeka",
+  "ha-lidl",
+  "ha-norma",
+  "ha-penny",
+  "ha-rewe",
+  "ha-dhl",
+]);
+
 async function fetchIntegrations(token) {
   const repos = [];
   for (let page = 1; page <= 4; page += 1) {
@@ -175,6 +185,7 @@ async function fetchIntegrations(token) {
       !r.archived &&
       !r.fork &&
       !r.private &&
+      !DEPRECATED_INTEGRATIONS.has(r.name) &&
       (r.name.startsWith("ha-") || r.name === "hass-valetudo" || r.name === "hass-oidc-server")
   );
 
@@ -213,7 +224,16 @@ async function fetchIntegrations(token) {
     const docsUrl = hasPages
       ? `https://faserf.github.io/${repo.name}/`
       : manifest.documentation || `https://github.com/${OWNER}/${repo.name}`;
-    const faqUrl = hasPages ? `https://faserf.github.io/${repo.name}/faq/` : "";
+    let faqUrl = "";
+    if (hasPages) {
+      const faqCheck = await ghFetchJson(
+        `https://api.github.com/repos/${OWNER}/${repo.name}/contents/docs/faq.md?ref=${branch}`,
+        token
+      );
+      if (faqCheck && faqCheck.name) {
+        faqUrl = `https://faserf.github.io/${repo.name}/faq/`;
+      }
+    }
 
     items.push({
       id: `int:${repo.name}`,

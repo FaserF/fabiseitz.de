@@ -78,7 +78,7 @@ if (typeof window.I18n === 'undefined') {
                     return;
                 }
 
-                const response = await fetch(`assets/i18n/${lang}.json`);
+                const response = await fetch(`/assets/i18n/${lang}.json`);
                 if (!response.ok) {
                     throw new Error(`Failed to load ${lang}.json: ${response.status} ${response.statusText}`);
                 }
@@ -141,6 +141,9 @@ if (typeof window.I18n === 'undefined') {
          * Apply translations to all elements with data-i18n attribute
          */
         applyTranslations() {
+            if (!this.translations || Object.keys(this.translations).length === 0) {
+                return;
+            }
             // Handle text content
             document.querySelectorAll('[data-i18n]').forEach(element => {
                 const key = element.getAttribute('data-i18n');
