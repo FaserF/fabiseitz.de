@@ -175,7 +175,9 @@ body {
 
 .home__description {
   font-size: var(--faserf-text-base);
-  color: var(--faserf-text, var(--faserf-text-primary, #101723));
+  color: var(--faserf-text, var(--faserf-text-primary, #101723)) !important;
+  opacity: 1 !important;
+  animation: none !important;
   line-height: 1.7;
   max-width: 58ch;
   margin: 0 0 1.75rem;
@@ -187,6 +189,7 @@ body {
 }
 
 .faserf-bottom-dock__item,
+.faserf-bottom-dock__more,
 .faserf-bottom-dock__pill > a {
   display: inline-flex;
   align-items: center;
@@ -194,6 +197,11 @@ body {
   min-width: 44px;
   min-height: 44px;
   padding: 6px 12px;
+  background: transparent;
+  border: 0;
+  color: var(--faserf-text, var(--faserf-text-primary));
+  font: inherit;
+  cursor: pointer;
 }
 
 .home__profile-frame {
