@@ -16,8 +16,8 @@ if (typeof window.I18n === 'undefined') {
          * Detect user's preferred language
          */
         detectLanguage() {
-            // Check localStorage first
-            const stored = localStorage.getItem('preferred-language');
+            // Check unified faserf-lang key first, then legacy keys
+            const stored = localStorage.getItem('faserf-lang') || localStorage.getItem('faserf_lang') || localStorage.getItem('preferred-language');
             if (stored && (stored === 'de' || stored === 'en')) {
                 return stored;
             }

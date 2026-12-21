@@ -1,13 +1,49 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-const content = "<!--===== PROFILES SECTION =====-->\n        <section class=\"profiles section\" id=\"profiles\">\n            <h2 class=\"section-title\" data-i18n=\"profiles.title\">Profile</h2>\n            <p class=\"section-description\" data-i18n=\"profiles.description\">\n                Meine Profile auf verschiedenen Plattformen - Steam und Instagram.\n            </p>\n\n            <div class=\"profiles__container bd-grid\">\n                <!-- Steam Profile Widget -->\n                <div class=\"profile-widget\">\n                    <div class=\"profile-widget__header\">\n                        <i class='bx bxl-steam profile-widget__icon'></i>\n                        <h3 class=\"profile-widget__title\" data-i18n=\"profiles.steam.title\">Steam Profil</h3>\n                    </div>\n                    <div class=\"profile-widget__content\">\n                        <div id=\"steam-widget-container\">\n                            <iframe id=\"steam-widget\" frameborder=\"0\" scrolling=\"no\" class=\"steam-widget\"\n                                title=\"Steam Profile Widget\" style=\"display: none;\"></iframe>\n                            <div id=\"steam-widget-fallback\" class=\"steam-widget-fallback\">\n                                <i class='bx bxl-steam'></i>\n                                <p data-i18n=\"profiles.steam.fallback\">Steam Widget wird nur über HTTP/HTTPS angezeigt.\n                                    Bitte öffne die Seite über einen lokalen Server.</p>\n                            </div>\n                        </div>\n                        <p class=\"profile-widget__tagline\" data-i18n=\"profiles.steam.tagline\">Meine Gaming-Seite</p>\n                        <div class=\"profile-widget__link\">\n                            <a href=\"https://steamcommunity.com/id/FaserF\" target=\"_blank\" class=\"button\"\n                                data-i18n=\"profiles.steam.visit\">\n                                Profil besuchen\n                            </a>\n                        </div>\n                    </div>\n                </div>\n\n                <!-- Instagram Profile Widget -->\n                <div class=\"profile-widget\">\n                    <div class=\"profile-widget__header\">\n                        <i class='bx bxl-instagram profile-widget__icon'></i>\n                        <h3 class=\"profile-widget__title\" data-i18n=\"profiles.instagram.title\">Instagram Profil</h3>\n                    </div>\n                    <div class=\"profile-widget__content\">\n                        <div class=\"instagram-widget\">\n                            <div class=\"instagram-widget__placeholder\">\n                                <i class='bx bxl-instagram'></i>\n                                <p data-i18n=\"profiles.instagram.description\">Besuche mein Instagram Profil für aktuelle\n                                    Updates und Einblicke in meine Projekte.</p>\n                            </div>\n                        </div>\n                        <p class=\"profile-widget__tagline\" data-i18n=\"profiles.instagram.tagline\">Meine private\n                            Freizeit-Seite</p>\n                        <div class=\"profile-widget__link\">\n                            <a href=\"https://www.instagram.com/fabiseitz/\" target=\"_blank\" class=\"button\"\n                                data-i18n=\"profiles.instagram.visit\">\n                                Profil besuchen\n                            </a>\n                        </div>\n                    </div>\n                </div>\n            </div>\n\n            <div class=\"profiles__back\">\n                <a href=\"index.html\" class=\"button button--secondary\" data-i18n=\"profiles.backButton\">Zurück zur\n                    Startseite</a>\n            </div>\n        </section>\n\n        <!--===== FOOTER =====-->\n        ";
+import CommunityCard from "@faserf/astro-ui/components/CommunityCard.astro";
 ---
 
 <SiteLayout
-  title="Fabian Seitz - FaserF"
+  title="Fabian Seitz - FaserF — Profile"
   description="Fabian Seitz - Profile auf Steam und Instagram"
-  scripts={[]}
-  loadTurnstile={false}
 >
-  <Fragment set:html={content} />
+  <section class="profiles section" id="profiles">
+    <h1 class="section-title" data-i18n="profiles.title">Profile</h1>
+    <p class="section-description" data-i18n="profiles.description">
+      Meine Profile auf verschiedenen Plattformen - Steam und Instagram.
+    </p>
+
+    <div class="profiles__container bd-grid">
+      <CommunityCard
+        title="Steam Profil"
+        titleI18n="profiles.steam.title"
+        subtitle="FaserF"
+        description="Meine Gaming-Seite mit Spielen, Errungenschaften und Community-Aktivitäten."
+        descriptionI18n="profiles.steam.tagline"
+        href="https://steamcommunity.com/id/FaserF"
+        ctaLabel="Profil besuchen"
+        ctaI18n="profiles.steam.visit"
+        iconClass="bx bxl-steam"
+      />
+      <CommunityCard
+        title="Instagram Profil"
+        titleI18n="profiles.instagram.title"
+        subtitle="@fabiseitz"
+        description="Besuche mein Instagram Profil für aktuelle Updates und Einblicke in meine Projekte."
+        descriptionI18n="profiles.instagram.description"
+        stat="Private Freizeit-Seite"
+        statI18n="profiles.instagram.tagline"
+        href="https://www.instagram.com/fabiseitz/"
+        ctaLabel="Profil besuchen"
+        ctaI18n="profiles.instagram.visit"
+        iconClass="bx bxl-instagram"
+      />
+    </div>
+
+    <div class="profiles__back">
+      <a href="/" class="button button--secondary" data-i18n="profiles.backButton">
+        Zurück zur Startseite
+      </a>
+    </div>
+  </section>
 </SiteLayout>

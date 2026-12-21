@@ -16,6 +16,7 @@ export interface Props {
   canonical?: string;
   scripts?: string[];
   loadTurnstile?: boolean;
+  enableScrollSpy?: boolean;
 }
 
 const {
@@ -25,9 +26,9 @@ const {
   canonical = `https://fabiseitz.de${Astro.url.pathname}`,
   scripts = [],
   loadTurnstile = false,
+  enableScrollSpy = false,
 } = Astro.props;
 
-// Dynamically discover all available locale dictionaries in public/assets/i18n/*.json (default: EN + DE)
 const LANG_LABELS: Record<string, string> = {
   en: "English",
   de: "Deutsch",
@@ -42,7 +43,6 @@ const i18nDir = path.resolve(process.cwd(), "public/assets/i18n");
 const discoveredCodes = fs.existsSync(i18nDir)
   ? fs.readdirSync(i18nDir).filter((f) => f.endsWith(".json")).map((f) => f.replace(/\.json$/, ""))
   : ["en", "de"];
-// Ensure EN + DE stay first in predictable order, followed by any extra locales
 const orderedCodes = [
   ...["en", "de"].filter((c) => discoveredCodes.includes(c)),
   ...discoveredCodes.filter((c) => c !== "en" && c !== "de").sort(),
@@ -55,19 +55,19 @@ const languages = orderedCodes.map((code) => ({
 const navItems = [
   { label: "Home", href: "/", i18nKey: "nav.home" },
   { label: "Home Assistant", href: "/ha", i18nKey: "nav.ha" },
-  { label: "CV", href: "/cv.html" },
-  { label: "GitHub", href: "/github.html" },
-  { label: "Systems", href: "/systems.html" },
-  { label: "VHS", href: "/vhs.html" },
-  { label: "Sponsor", href: "/sponsor.html" },
+  { label: "CV", href: "/cv", i18nKey: "nav.cv" },
+  { label: "GitHub", href: "/github", i18nKey: "nav.github" },
+  { label: "Systems", href: "/systems", i18nKey: "nav.systems" },
+  { label: "VHS", href: "/vhs", i18nKey: "nav.vhs" },
+  { label: "Sponsor", href: "/sponsor.html", i18nKey: "nav.sponsor" },
 ];
 
 const footerLinks = [
-  { label: "Über FaserF", href: "/faserf.html" },
-  { label: "GitHub CV", href: "/github-cv.html" },
-  { label: "Profile", href: "/profiles.html" },
-  { label: "Status", href: "/status.html" },
-  { label: "Systems", href: "/systems.html" },
+  { label: "About FaserF", href: "/faserf", i18nKey: "nav.faserf" },
+  { label: "GitHub CV", href: "/github-cv", i18nKey: "nav.githubCv" },
+  { label: "Profiles", href: "/profiles", i18nKey: "nav.profiles" },
+  { label: "Status", href: "/status", i18nKey: "nav.status" },
+  { label: "Systems", href: "/systems", i18nKey: "nav.systems" },
 ];
 ---
 
@@ -76,35 +76,22 @@ const footerLinks = [
   description={description}
   keywords={keywords}
   canonical={canonical}
-  lang="en"
+  lang="de"
+  eco="app"
   defaultTheme="auto"
   manifest="/site.webmanifest"
+  pwaSwUrl="/sw.js"
   icon="/assets/img/favicon/favicon-32x32.png"
+  appleTouchIcon="/assets/img/favicon/apple-touch-icon.png"
+  appName="Fabi Seitz"
+  ogImage="https://fabiseitz.de/assets/img/android-chrome-512x512.png"
+  enableScrollReveal={true}
+  enableScrollSpy={enableScrollSpy}
 >
   <Fragment slot="head">
-    <link rel="stylesheet" href="/assets/vendor/faserf/faserf-tokens.css" />
-    <link rel="stylesheet" href="/assets/vendor/faserf/faserf-themes.css" />
-    <link rel="stylesheet" href="/assets/vendor/faserf/faserf-base.css" />
-    <link rel="stylesheet" href="/assets/vendor/faserf/ui-core.css" />
-    <script is:inline type="module" src="/assets/vendor/faserf/ui-core.js"></script>
-    <script is:inline>
-      (() => {
-        const applyV5Attrs = () => {
-          const root = document.documentElement;
-          root.setAttribute("data-faserf-eco", "ha");
-          if (!localStorage.getItem("faserf_theme")) {
-            root.setAttribute("data-faserf-theme", "auto");
-          }
-        };
-        applyV5Attrs();
-        document.addEventListener("astro:after-swap", applyV5Attrs);
-      })();
-    </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" />
     <link rel="stylesheet" href="/assets/css/styles.css" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/favicon/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-title" content="Fabi Seitz" />
-    <meta name="application-name" content="Fabi Seitz" />
+    <script is:inline src="/assets/js/config.js" defer></script>
     {loadTurnstile && (
       <script is:inline>
         if (!["127.0.0.1", "localhost"].includes(window.location.hostname) && window.location.protocol !== "file:") {
@@ -122,8 +109,13 @@ const footerLinks = [
     ))}
     <script is:inline>
       (() => {
+        const getLang = () =>
+          localStorage.getItem("faserf-lang") ||
+          localStorage.getItem("faserf_lang") ||
+          localStorage.getItem("preferred-language") ||
+          "de";
         const syncI18n = () => {
-          const lang = localStorage.getItem("faserf_lang") || localStorage.getItem("preferred-language") || "de";
+          const lang = getLang();
           if (window.i18n && typeof window.i18n.changeLanguage === "function") {
             if (window.i18n.currentLang !== lang) {
               window.i18n.changeLanguage(lang);
@@ -134,28 +126,17 @@ const footerLinks = [
         };
         window.addEventListener("faserf:lang-change", (e) => {
           const lang = e.detail?.lang || "en";
+          try {
+            localStorage.setItem("faserf-lang", lang);
+            localStorage.setItem("faserf_lang", lang);
+            localStorage.setItem("preferred-language", lang);
+          } catch {}
           if (window.i18n && typeof window.i18n.changeLanguage === "function") {
             window.i18n.changeLanguage(lang);
           }
         });
-        document.addEventListener("astro:page-load", () => {
-          syncI18n();
-          const lt = document.getElementById("faserf-lang-trigger");
-          const lc = document.getElementById("faserf-lang-current");
-          if (lt && lc) lt.setAttribute("aria-label", `Select language ${lc.textContent.trim()}`);
-        });
-        if ("serviceWorker" in navigator) {
-          window.addEventListener("load", () => {
-            navigator.serviceWorker.register("/sw.js").catch(() => {});
-          });
-        }
-        const initLt = () => {
-          const lt = document.getElementById("faserf-lang-trigger");
-          const lc = document.getElementById("faserf-lang-current");
-          if (lt && lc) lt.setAttribute("aria-label", `Select language ${lc.textContent.trim()}`);
-        };
-        initLt();
-        document.addEventListener("DOMContentLoaded", initLt);
+        document.addEventListener("astro:page-load", syncI18n);
+        document.addEventListener("DOMContentLoaded", syncI18n);
       })();
     </script>
   </Fragment>
@@ -175,15 +156,26 @@ const footerLinks = [
     showAiNotice={true}
     links={footerLinks}
     legalLinks={[
-      { label: "Impressum", href: "/impressum.html", i18nKey: "impressum.title" },
-      { label: "Datenschutz", href: "/datenschutzerklaerung.html", i18nKey: "privacy.title" },
+      { label: "Impressum", href: "/impressum", i18nKey: "impressum.title" },
+      { label: "Datenschutz", href: "/datenschutzerklaerung", i18nKey: "privacy.title" },
     ]}
   >
     <StatusBadge slot="status" label="All Systems Operational" state="ok" />
   </Footer>
 
   <Fragment slot="banners">
-    <NoCookieBanner />
-    <AppInstallBanner />
+    <NoCookieBanner
+      variant="playful"
+      title="Keine Cookies hier!"
+      message="Wir nutzen keine Cookies. Stattdessen stimmst du zu, dass du diese Website aufmerksam liest und mir einen Stern auf GitHub gibst. Fair?"
+      acceptLabel="Klar, mache ich!"
+      declineLabel="Nö, keine Lust"
+      ctaUrl="https://github.com/users/FaserF/follow"
+    />
+    <AppInstallBanner
+      label="Als App installieren für schnelleren Zugriff"
+      installText="Installieren"
+      iosHint="Füge diese Seite über Teilen → Zum Home-Bildschirm hinzu."
+    />
   </Fragment>
 </BaseLayout>
