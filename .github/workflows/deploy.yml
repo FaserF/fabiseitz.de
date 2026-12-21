@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   deploy:
-    uses: FaserF/repo-template/.github/workflows/reusable-cloudflare-pages.yml@v5
+    uses: FaserF/repo-template/.github/workflows/reusable-cloudflare-pages.yml@main
     with:
       project_name: "fabiseitz"
       production_branch: "main"
@@ -34,6 +34,6 @@ jobs:
       live_url: "https://fabiseitz.de"
       check_redirects: "/go/sponsor=302,/go/tr=302"
       node_version: "22"
-      template_ref: "v5"
+      template_ref: "main"
       purge_cache: true
     secrets: inherit
