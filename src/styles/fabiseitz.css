@@ -112,16 +112,28 @@ body {
 .home__subtitle {
   font-size: var(--faserf-text-xl);
   font-weight: 600;
-  color: var(--faserf-text-secondary);
+  color: var(--faserf-text, var(--faserf-text-primary, #101723));
   margin: 0 0 1rem;
 }
 
 .home__description {
   font-size: var(--faserf-text-base);
-  color: var(--faserf-text-secondary);
+  color: var(--faserf-text, var(--faserf-text-primary, #101723));
   line-height: 1.7;
   max-width: 58ch;
   margin: 0 0 1.75rem;
+}
+
+.faserf-skip-link {
+  background: #0b1220 !important;
+  color: #ffffff !important;
+}
+
+.faserf-bottom-dock__item,
+.faserf-bottom-dock__pill > a {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 6px 10px;
 }
 
 .home__profile-frame {

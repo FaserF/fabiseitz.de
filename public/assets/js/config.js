@@ -2,7 +2,8 @@
  * Global Configuration for Environment Handling
  * Determines if the current environment is Beta/Local or Production
  */
-const CONFIG = (() => {
+(() => {
+    if (window.SITE_CONFIG) return;
     const hostname = window.location.hostname;
     // Treat Localhost, 127.0.0.1, and beta subdomains as 'Beta' environment
     // Also treat file protocol as Local/Beta
@@ -21,7 +22,7 @@ const CONFIG = (() => {
         return `https://${prefix}${subdomain}.fabiseitz.de${safePath}`;
     };
 
-    return {
+    const siteConfig = {
         isBeta,
         isLocal,
         getApiUrl,
@@ -31,8 +32,8 @@ const CONFIG = (() => {
             calendarProxy: getApiUrl('api', '?url=') // -> https://[beta.]api.fabiseitz.de/?url=
         }
     };
-})();
 
-// Expose to window for easy access
-window.SITE_CONFIG = CONFIG;
-console.log(`Environment: ${CONFIG.isBeta ? 'BETA/LOCAL' : 'PRODUCTION'}`);
+    // Expose to window for easy access
+    window.SITE_CONFIG = siteConfig;
+    console.log(`Environment: ${siteConfig.isBeta ? 'BETA/LOCAL' : 'PRODUCTION'}`);
+})();
