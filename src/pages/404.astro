@@ -3,8 +3,8 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 ---
 
 <SiteLayout
-  title="404 - Seite nicht gefunden | Fabian Seitz - FaserF"
-  description="Die angeforderte Seite wurde nicht gefunden."
+  title="404 - Page Not Found | Fabian Seitz - FaserF"
+  description="The requested page could not be found."
   scripts={[]}
   loadTurnstile={false}
 >
@@ -12,9 +12,9 @@ import SiteLayout from "../layouts/SiteLayout.astro";
     <div class="bd-grid" style="text-align: center; padding: 6rem 1rem;">
       <h1 class="section-title">404</h1>
       <p class="section-description" style="margin-bottom: 2rem;">
-        Die angeforderte Seite wurde nicht gefunden. / The requested page could not be found.
+        The requested page could not be found.
       </p>
-      <a href="/" class="button">Zurück zur Startseite</a>
+      <a href="/" class="button" data-i18n="githubPage.backButton">Back to Homepage</a>
     </div>
   </section>
 </SiteLayout>

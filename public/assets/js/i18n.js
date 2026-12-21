@@ -9,6 +9,7 @@ if (typeof window.I18n === 'undefined') {
         constructor() {
             this.currentLang = this.detectLanguage();
             this.translations = {};
+            this.updateHtmlLang();
             this.init();
         }
 
@@ -102,7 +103,13 @@ if (typeof window.I18n === 'undefined') {
                 }
                 this.translations = data;
                 this.currentLang = lang;
-                localStorage.setItem('preferred-language', lang);
+                try {
+                    localStorage.setItem('faserf-lang', lang);
+                    localStorage.setItem('faserf_lang', lang);
+                    localStorage.setItem('preferred-language', lang);
+                } catch (e) {
+                    // localStorage might not be available
+                }
             } catch (error) {
                 console.error(`Error loading translations for ${lang}:`, error);
                 // Fallback to English if German fails

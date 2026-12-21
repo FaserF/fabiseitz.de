@@ -352,6 +352,12 @@
   },
   "footer": {
     "subtitle": "IT-Infrastructure & Security Specialist",
+    "tagline": "IT Administrator, Developer & Automation Expert — Identity Management, Home Assistant & Open Source.",
+    "headingProject": "Project & Support",
+    "headingLegal": "Legal",
+    "repoLink": "GitHub Repository ↗",
+    "profileLink": "@FaserF on GitHub ↗",
+    "supportLink": "♥ Support / Donate",
     "links": {
       "legal": "Legal",
       "resources": "Resources"
@@ -449,10 +455,11 @@
     "backButton": "Back to Homepage"
   },
   "noCookie": {
-    "title": "No Cookies Here! 🍪",
-    "description": "We don't use cookies. Instead, you agree to read this website attentively and give me a star on GitHub. Fair? (I didn't want to make the no-cookie experience too nice, hence this banner.)",
-    "accept": "Sure, I'll do it!",
-    "decline": "Nah, not interested"
+    "title": "No tracking cookies",
+    "description": "No tracking cookies — local storage is used only for theme and language preferences.",
+    "ok": "OK",
+    "accept": "Follow on GitHub",
+    "decline": "No thanks"
   },
   "telegram": {
     "title": "Telegram Communities",
@@ -826,5 +833,8 @@
     "installTitle": "Install this app for faster access",
     "installBtn": "Install",
     "iosHint": "Add this page to your Home Screen via Share → Add to Home Screen."
+  },
+  "a11y": {
+    "skipToContent": "Skip to content"
   }
 }

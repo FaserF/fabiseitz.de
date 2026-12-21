@@ -31,7 +31,7 @@ jobs:
       dist_dir: "dist"
       build_cmd: "npm run build"
       mode: "astro"
-      live_url: "https://github.com/apps/faserf-hermes-agent"
+      live_url: "https://fabiseitz.de"
       check_redirects: "/go/sponsor=302,/go/tr=302"
       node_version: "22"
       template_ref: "v7"

@@ -57,6 +57,10 @@ body {
 }
 
 .section-title::after {
+  position: static;
+  top: auto;
+  left: auto;
+  transform: none;
   content: "";
   display: block;
   width: 64px;
@@ -65,6 +69,59 @@ body {
   border-radius: 999px;
   background: linear-gradient(90deg, var(--faserf-accent), var(--faserf-accent-2));
   box-shadow: 0 0 14px var(--faserf-accent-glow);
+}
+
+/* Centralized bottom banner stack (works across @faserf/astro-ui v6 & v7) */
+.faserf-banner-stack {
+  position: fixed;
+  bottom: calc(var(--faserf-space-md, 1rem) + env(safe-area-inset-bottom, 0px));
+  inset-inline: var(--faserf-space-md, 1rem);
+  max-width: 600px;
+  margin-inline: auto;
+  z-index: var(--faserf-z-toast, 100);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  pointer-events: none;
+}
+
+.faserf-banner-stack > * {
+  pointer-events: auto;
+}
+
+.faserf-banner-stack .faserf-banner {
+  position: relative !important;
+  bottom: auto !important;
+  inset-inline: auto !important;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  padding: 0.8rem 1.05rem;
+  line-height: 1.45;
+}
+
+.faserf-banner-stack .faserf-banner > span {
+  flex: 1 1 180px;
+}
+
+.faserf-banner-stack .faserf-banner > div {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+@media (max-width: 640px) {
+  .faserf-banner-stack {
+    bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .faserf-footer {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 /* Hero Polish */

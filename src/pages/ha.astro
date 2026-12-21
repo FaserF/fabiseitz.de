@@ -84,9 +84,15 @@ const formattedDate = generatedAt ? new Date(generatedAt).toISOString().slice(0,
       </div>
 
       <div class="ha-tabs" role="tablist" aria-label="Project type filter">
-        <button class="ha-tab active" data-kind="all" data-i18n="haPage.filterAll">All ({stats.total})</button>
-        <button class="ha-tab" data-kind="integration" data-i18n="haPage.filterIntegrations">Integrations ({stats.integrations})</button>
-        <button class="ha-tab" data-kind="addon" data-i18n="haPage.filterAddons">Add-ons ({stats.addons})</button>
+        <button class="ha-tab active" data-kind="all">
+          <span data-i18n="haPage.filterAll">All</span> ({stats.total})
+        </button>
+        <button class="ha-tab" data-kind="integration">
+          <span data-i18n="haPage.filterIntegrations">Integrations</span> ({stats.integrations})
+        </button>
+        <button class="ha-tab" data-kind="addon">
+          <span data-i18n="haPage.filterAddons">Add-ons</span> ({stats.addons})
+        </button>
       </div>
 
       <div class="ha-categories" id="ha-categories">
@@ -237,15 +243,19 @@ const formattedDate = generatedAt ? new Date(generatedAt).toISOString().slice(0,
       opacity: 0.85;
     }
     .ha-stats {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(110px, 1fr));
+      gap: 0.85rem;
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+    }
+    @media (max-width: 640px) {
+      .ha-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
     .ha-stat {
-      min-width: 110px;
-      padding: 0.75rem 1.15rem;
+      padding: 0.85rem 1rem;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.12);

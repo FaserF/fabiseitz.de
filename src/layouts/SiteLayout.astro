@@ -21,8 +21,8 @@ export interface Props {
 
 const {
   title = "Fabian Seitz - FaserF",
-  description = "Fabian Seitz - IT-Administrator, Entwickler & Automatisierungsexperte. Spezialisiert auf Identity Management, Home Automation und Systemintegration.",
-  keywords = "Fabian Seitz, IT-Administrator, Entwickler, Identity Management, Home Assistant, SAP Basis, Python, PowerShell, AegisBot",
+  description = "Fabian Seitz — IT Administrator, Developer & Automation Expert. Specialized in Identity Management, Home Automation, and System Integration.",
+  keywords = "Fabian Seitz, IT Administrator, Developer, Identity Management, Home Assistant, SAP Basis, Python, PowerShell, AegisBot",
   canonical = `https://fabiseitz.de${Astro.url.pathname}`,
   scripts = [],
   loadTurnstile = false,
@@ -76,7 +76,7 @@ const footerLinks = [
   description={description}
   keywords={keywords}
   canonical={canonical}
-  lang="de"
+  lang="en"
   eco="app"
   defaultTheme="auto"
   manifest="/site.webmanifest"
@@ -109,11 +109,16 @@ const footerLinks = [
     ))}
     <script is:inline>
       (() => {
-        const getLang = () =>
-          localStorage.getItem("faserf-lang") ||
-          localStorage.getItem("faserf_lang") ||
-          localStorage.getItem("preferred-language") ||
-          "de";
+        const getLang = () => {
+          try {
+            const stored =
+              localStorage.getItem("faserf-lang") ||
+              localStorage.getItem("faserf_lang") ||
+              localStorage.getItem("preferred-language");
+            if (stored === "de" || stored === "en") return stored;
+          } catch {}
+          return (navigator.language || "en").toLowerCase().startsWith("de") ? "de" : "en";
+        };
         const syncI18n = () => {
           const lang = getLang();
           if (window.i18n && typeof window.i18n.changeLanguage === "function") {
@@ -148,7 +153,7 @@ const footerLinks = [
   <Footer
     slot="footer"
     brand="Fabian Seitz (FaserF)"
-    tagline="IT-Administrator, Entwickler & Automatisierungsexperte — Identity Management, Home Assistant & Open Source."
+    tagline="IT Administrator, Developer & Automation Expert — Identity Management, Home Assistant & Open Source."
     repoUrl="https://github.com/FaserF/fabiseitz.de"
     profileUrl="https://github.com/FaserF"
     sponsorUrl="/sponsor.html"
@@ -156,26 +161,25 @@ const footerLinks = [
     showAiNotice={true}
     links={footerLinks}
     legalLinks={[
-      { label: "Impressum", href: "/impressum", i18nKey: "impressum.title" },
-      { label: "Datenschutz", href: "/datenschutzerklaerung", i18nKey: "privacy.title" },
+      { label: "Imprint", href: "/impressum", i18nKey: "impressum.title" },
+      { label: "Privacy Policy", href: "/datenschutzerklaerung", i18nKey: "privacy.title" },
     ]}
   >
     <StatusBadge slot="status" label="All Systems Operational" state="ok" />
   </Footer>
 
   <Fragment slot="banners">
-    <NoCookieBanner
-      variant="playful"
-      title="Keine Cookies hier!"
-      message="Wir nutzen keine Cookies. Stattdessen stimmst du zu, dass du diese Website aufmerksam liest und mir einen Stern auf GitHub gibst. Fair?"
-      acceptLabel="Klar, mache ich!"
-      declineLabel="Nö, keine Lust"
-      ctaUrl="https://github.com/users/FaserF/follow"
-    />
-    <AppInstallBanner
-      label="Als App installieren für schnelleren Zugriff"
-      installText="Installieren"
-      iosHint="Füge diese Seite über Teilen → Zum Home-Bildschirm hinzu."
-    />
+    <div class="faserf-banner-stack" data-faserf-banner-stack>
+      <NoCookieBanner
+        variant="minimal"
+        message="No tracking cookies — local storage is used only for theme and language preferences."
+        dismissLabel="OK"
+      />
+      <AppInstallBanner
+        label="Install this app for faster access"
+        installText="Install"
+        iosHint="Add this page to your Home Screen via Share → Add to Home Screen."
+      />
+    </div>
   </Fragment>
 </BaseLayout>
