@@ -712,7 +712,7 @@ body.dark-mode .l-header {
 .home__description {
   font-size: var(--font-size-lg);
   line-height: var(--line-height-relaxed);
-  color: var(--color-text-secondary);
+  color: var(--faserf-text, var(--color-text-primary));
   margin-bottom: var(--space-2xl);
   max-width: 600px;
   animation: fadeInUp 0.8s ease-out 0.4s both;
@@ -1909,7 +1909,7 @@ body.dark-mode .project-description {
 
 body.dark-mode .home__subtitle,
 body.dark-mode .home__description {
-  color: var(--color-text-secondary);
+  color: var(--faserf-text, var(--color-text-primary));
 }
 
 body.dark-mode .nav__link {
