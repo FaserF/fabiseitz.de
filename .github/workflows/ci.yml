@@ -35,18 +35,8 @@ permissions:
 
 jobs:
   ci:
-    uses: FaserF/repo-template/.github/workflows/reusable-ci.yml@v5
+    uses: FaserF/repo-template/.github/workflows/reusable-ci.yml@v6
     with:
       project_type: "astro"
-      tier: ${{ github.event.inputs.tier || 'auto' }}
-    secrets: inherit
-
-  ui-audit:
-    uses: FaserF/repo-template/.github/workflows/reusable-ui-audit.yml@v5
-    with:
-      dist_dir: "dist"
-      mode: "astro"
-      build_cmd: "npm run build"
-      routes: "/,/impressum.html,/datenschutzerklaerung.html,/ha.html,/sponsor.html,/cv.html"
       tier: ${{ github.event.inputs.tier || 'auto' }}
     secrets: inherit
