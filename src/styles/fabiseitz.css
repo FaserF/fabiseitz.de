@@ -26,6 +26,13 @@ html[data-faserf-theme="oled"] {
   --body-font: var(--faserf-font-sans);
   --font-family-primary: var(--faserf-font-sans);
   --header-height: var(--faserf-nav-height);
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 /* Override legacy container defaults cleanly inside Astro layout */
