@@ -117,15 +117,56 @@ function lintDistHTML() {
     }
 }
 
+const REQUIRED_CHROME_I18N_KEYS = [
+    'nav.more',
+    'pwa.installTitle',
+    'pwa.installBtn',
+    'pwa.iosHint',
+    'noCookie.title',
+    'noCookie.description',
+    'noCookie.ok',
+    'a11y.skipToContent',
+];
+
+function getValueByPath(obj, keyPath) {
+    let val = obj;
+    for (const part of keyPath.split('.')) {
+        if (val && typeof val === 'object' && part in val) {
+            val = val[part];
+        } else {
+            return undefined;
+        }
+    }
+    return val;
+}
+
 function lintTranslations() {
     for (const lang of SUPPORTED_LANGUAGES) {
         const filePath = path.join(I18N_DIR, `${lang}.json`);
         if (fs.existsSync(filePath)) {
-            validateJSONFile(filePath);
+            if (!validateJSONFile(filePath)) continue;
+            const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+            for (const key of REQUIRED_CHROME_I18N_KEYS) {
+                if (typeof getValueByPath(data, key) !== 'string' || !getValueByPath(data, key).trim()) {
+                    errors.push(`${lang}.json: Missing required chrome i18n key "${key}"`);
+                }
+            }
         } else {
             errors.push(`Translation file not found: ${lang}.json`);
         }
     }
+}
+
+function lintCssTokensAndLayers() {
+    const cssPath = path.join(__dirname, '../src/styles/fabiseitz.css');
+    if (!fs.existsSync(cssPath)) return;
+    const text = fs.readFileSync(cssPath, 'utf8');
+    const chromeRe = /^\s*(?:\.faserf-(?:navbar|bottom-dock|banner)[a-z0-9_-]*)/i;
+    text.split(/\r?\n/).forEach((line, idx) => {
+        if (chromeRe.test(line)) {
+            errors.push(`fabiseitz.css:${idx + 1} unlayered override of shared chrome selector "${line.trim()}"`);
+        }
+    });
 }
 
 function runLint() {
@@ -133,6 +174,7 @@ function runLint() {
 
     lintDistHTML();
     lintTranslations();
+    lintCssTokensAndLayers();
 
     if (errors.length > 0) {
         console.log('\n❌ Errors:');

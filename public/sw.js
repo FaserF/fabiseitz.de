@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fabiseitz-v2';
+const CACHE_NAME = 'fabiseitz-v3';
 const PRECACHE_URLS = [
     '/',
     '/assets/img/android-chrome-192x192.png',
@@ -36,8 +36,12 @@ self.addEventListener('fetch', (event) => {
     const url = new URL(req.url);
     if (url.origin !== self.location.origin) return;
 
-    // Network-first for HTML navigations so fresh deploys are never trapped in cache.
-    if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
+    // Network-first for HTML navigations and i18n JSON so fresh deploys are never trapped in cache.
+    if (
+        req.mode === 'navigate' ||
+        (req.headers.get('accept') || '').includes('text/html') ||
+        url.pathname.startsWith('/assets/i18n/')
+    ) {
         event.respondWith(
             fetch(req)
                 .then((res) => {

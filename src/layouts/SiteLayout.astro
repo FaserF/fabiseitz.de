@@ -54,7 +54,7 @@ const languages = orderedCodes.map((code) => ({
 
 const navItems = [
   { label: "Home", href: "/", i18nKey: "nav.home" },
-  { label: "Home Assistant", href: "/ha", i18nKey: "nav.ha" },
+  { label: "Home Assistant", shortLabel: "HA", href: "/ha", i18nKey: "nav.ha" },
   { label: "CV", href: "/cv", i18nKey: "nav.cv" },
   { label: "GitHub", href: "/github", i18nKey: "nav.github" },
   { label: "Systems", href: "/systems", i18nKey: "nav.systems" },
@@ -169,17 +169,15 @@ const footerLinks = [
   </Footer>
 
   <Fragment slot="banners">
-    <div class="faserf-banner-stack" data-faserf-banner-stack>
-      <NoCookieBanner
-        variant="minimal"
-        message="No tracking cookies — local storage is used only for theme and language preferences."
-        dismissLabel="OK"
-      />
-      <AppInstallBanner
-        label="Install this app for faster access"
-        installText="Install"
-        iosHint="Add this page to your Home Screen via Share → Add to Home Screen."
-      />
-    </div>
+    <NoCookieBanner
+      variant="minimal"
+      message="No tracking cookies — local storage is used only for theme and language preferences."
+      dismissLabel="OK"
+    />
+    <AppInstallBanner
+      label="Install this app for faster access"
+      installText="Install"
+      iosHint="Add this page to your Home Screen via Share → Add to Home Screen."
+    />
   </Fragment>
 </BaseLayout>

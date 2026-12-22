@@ -155,6 +155,7 @@ if (typeof window.I18n === 'undefined') {
             document.querySelectorAll('[data-i18n]').forEach(element => {
                 const key = element.getAttribute('data-i18n');
                 const translation = this.t(key);
+                if (translation === key) return;
 
                 if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
                     if (element.type === 'submit' || element.type === 'button') {
@@ -175,6 +176,7 @@ if (typeof window.I18n === 'undefined') {
             document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
                 const key = element.getAttribute('data-i18n-placeholder');
                 const translation = this.t(key);
+                if (translation === key) return;
                 element.placeholder = translation;
             });
 
@@ -183,13 +185,16 @@ if (typeof window.I18n === 'undefined') {
                 const attrData = element.getAttribute('data-i18n-attr');
                 const [attr, key] = attrData.split(':');
                 const translation = this.t(key);
+                if (translation === key) return;
                 element.setAttribute(attr, translation);
             });
 
             // Handle title attributes
             document.querySelectorAll('[data-i18n-title]').forEach(element => {
                 const key = element.getAttribute('data-i18n-title');
-                element.title = this.t(key);
+                const translation = this.t(key);
+                if (translation === key) return;
+                element.title = translation;
             });
         }
 

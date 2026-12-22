@@ -1,28 +1,28 @@
-/* fabiseitz.de — Flagship Glassmorphic Layer on top of @faserf/tokens & @faserf/astro-ui v2.1.0 */
+/* fabiseitz.de — Glassmorphic Layer on top of @faserf/tokens & @faserf/astro-ui v8 */
 
 html,
 html[data-faserf-theme="dark"],
 html[data-faserf-theme="light"],
 html[data-faserf-theme="oled"] {
-  /* Force legacy styles.css vars onto unified @faserf/tokens v2.3.0 in ALL modes */
+  /* Map legacy styles.css vars onto canonical @faserf/tokens v8 in ALL modes */
   --first-color: var(--faserf-accent);
-  --second-color: var(--faserf-text-primary);
+  --second-color: var(--faserf-text);
   --color-primary: var(--faserf-accent);
-  --color-primary-dark: var(--faserf-accent-dark);
-  --color-primary-light: var(--faserf-accent-light);
-  --color-primary-alpha: var(--faserf-accent-alpha);
-  --color-bg-primary: var(--faserf-surface-1);
+  --color-primary-dark: var(--faserf-accent-active);
+  --color-primary-light: var(--faserf-accent-hover);
+  --color-primary-alpha: var(--faserf-accent-soft);
+  --color-bg-primary: var(--faserf-bg);
   --color-bg-secondary: var(--faserf-surface-2);
   --color-bg-tertiary: var(--faserf-surface-3);
   --color-bg-card: var(--faserf-glass-bg);
-  --color-text-primary: var(--faserf-text-primary);
-  --color-text-secondary: var(--faserf-text-secondary);
-  --color-text-tertiary: var(--faserf-text-secondary);
+  --color-text-primary: var(--faserf-text);
+  --color-text-secondary: var(--faserf-text-muted);
+  --color-text-tertiary: var(--faserf-text-subtle);
   --color-border: var(--faserf-glass-border);
   --color-border-light: var(--faserf-glass-border);
   --glass-bg: var(--faserf-glass-bg);
   --glass-border: var(--faserf-glass-border);
-  --glass-shadow: var(--faserf-shadow-soft);
+  --glass-shadow: var(--faserf-shadow-2);
   --body-font: var(--faserf-font-sans);
   --font-family-primary: var(--faserf-font-sans);
   --header-height: var(--faserf-nav-height);
@@ -52,7 +52,7 @@ body {
   font-size: var(--faserf-text-3xl);
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: var(--faserf-text-primary);
+  color: var(--faserf-text);
   margin-bottom: clamp(2rem, 4vw, 3rem);
 }
 
@@ -67,58 +67,11 @@ body {
   height: 3px;
   margin: 0.75rem auto 0;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--faserf-accent), var(--faserf-accent-2));
-  box-shadow: 0 0 14px var(--faserf-accent-glow);
-}
-
-/* Centralized bottom banner stack (works across @faserf/astro-ui v6 & v7) */
-.faserf-banner-stack {
-  position: fixed;
-  bottom: calc(var(--faserf-space-md, 1rem) + env(safe-area-inset-bottom, 0px));
-  inset-inline: var(--faserf-space-md, 1rem);
-  max-width: 600px;
-  margin-inline: auto;
-  z-index: var(--faserf-z-toast, 100);
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  pointer-events: none;
-}
-
-.faserf-banner-stack > * {
-  pointer-events: auto;
-}
-
-.faserf-banner-stack .faserf-banner {
-  position: relative !important;
-  bottom: auto !important;
-  inset-inline: auto !important;
-  width: 100%;
-  max-width: 100%;
-  margin: 0;
-  flex-wrap: wrap;
-  gap: 0.65rem 1rem;
-  padding: 0.8rem 1.05rem;
-  line-height: 1.45;
-}
-
-.faserf-banner-stack .faserf-banner > span {
-  flex: 1 1 180px;
-}
-
-.faserf-banner-stack .faserf-banner > div {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  flex-shrink: 0;
-  margin-left: auto;
+  background: linear-gradient(90deg, var(--faserf-accent), var(--faserf-accent-hover));
+  box-shadow: 0 0 14px var(--faserf-accent-soft);
 }
 
 @media (max-width: 640px) {
-  .faserf-banner-stack {
-    bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
-  }
-
   .faserf-footer {
     padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
   }
@@ -160,7 +113,7 @@ body {
 }
 
 .home__title-color {
-  background: linear-gradient(120deg, var(--faserf-accent), var(--faserf-accent-light) 48%, var(--faserf-accent-2));
+  background: linear-gradient(120deg, var(--faserf-accent), var(--faserf-accent-hover) 55%, var(--faserf-accent-text));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -169,48 +122,25 @@ body {
 .home__subtitle {
   font-size: var(--faserf-text-xl);
   font-weight: 600;
-  color: var(--faserf-text, var(--faserf-text-primary, #101723));
+  color: var(--faserf-text);
   margin: 0 0 1rem;
 }
 
 .home__description {
   font-size: var(--faserf-text-base);
-  color: var(--faserf-text, var(--faserf-text-primary, #101723)) !important;
-  opacity: 1 !important;
-  animation: none !important;
+  color: var(--faserf-text);
   line-height: 1.7;
   max-width: 58ch;
   margin: 0 0 1.75rem;
-}
-
-.faserf-skip-link {
-  background: #0b1220 !important;
-  color: #ffffff !important;
-}
-
-.faserf-bottom-dock__item,
-.faserf-bottom-dock__more,
-.faserf-bottom-dock__pill > a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 6px 12px;
-  background: transparent;
-  border: 0;
-  color: var(--faserf-text, var(--faserf-text-primary));
-  font: inherit;
-  cursor: pointer;
 }
 
 .home__profile-frame {
   position: relative;
   border-radius: 28px;
   padding: 6px;
-  background: linear-gradient(135deg, var(--faserf-accent), var(--faserf-accent-2), var(--faserf-accent-light));
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35), 0 0 40px var(--faserf-accent-alpha);
-  transition: transform 420ms var(--faserf-spring);
+  background: linear-gradient(135deg, var(--faserf-accent), var(--faserf-accent-hover), var(--faserf-accent-active));
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35), 0 0 40px var(--faserf-accent-soft);
+  transition: transform 420ms var(--faserf-ease-emphasized);
 }
 
 .home__profile-frame:hover {
@@ -236,7 +166,7 @@ body {
 }
 
 .home__links a {
-  color: var(--faserf-text-secondary);
+  color: var(--faserf-text-muted);
   text-decoration: none;
   font-size: var(--faserf-text-sm);
   font-weight: 500;
@@ -262,25 +192,25 @@ body {
   justify-content: center;
   width: 2.65rem;
   height: 2.65rem;
-  border-radius: var(--faserf-radius-pill);
+  border-radius: var(--faserf-radius-full);
   border: 1px solid var(--faserf-glass-border);
   background: var(--faserf-glass-bg);
-  color: var(--faserf-text-primary);
+  color: var(--faserf-text);
   font-size: 1.25rem;
   backdrop-filter: var(--faserf-glass-blur);
   text-decoration: none;
   transition:
-    transform 220ms var(--faserf-spring),
+    transform 220ms var(--faserf-ease-emphasized),
     border-color 180ms ease,
     color 180ms ease,
-    box-shadow 220ms var(--faserf-spring);
+    box-shadow 220ms var(--faserf-ease-emphasized);
 }
 
 .home__social-icon:hover {
   transform: translate3d(0, -3px, 0);
   color: var(--faserf-accent);
   border-color: color-mix(in srgb, var(--faserf-accent) 45%, var(--faserf-glass-border));
-  box-shadow: 0 8px 24px var(--faserf-accent-alpha);
+  box-shadow: 0 8px 24px var(--faserf-accent-soft);
 }
 
 /* Unified Buttons */
@@ -290,24 +220,24 @@ body {
   justify-content: center;
   gap: 0.5rem;
   padding: 0.8rem 1.65rem;
-  border-radius: var(--faserf-radius-pill);
+  border-radius: var(--faserf-radius-full);
   border: none;
-  background: linear-gradient(135deg, var(--faserf-accent), var(--faserf-accent-dark));
+  background: linear-gradient(135deg, var(--faserf-accent), var(--faserf-accent-active));
   color: #ffffff !important;
   font-weight: 600;
   font-size: var(--faserf-text-sm);
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 8px 22px var(--faserf-accent-glow);
+  box-shadow: 0 8px 22px var(--faserf-accent-soft);
   transition:
-    transform 220ms var(--faserf-spring),
-    box-shadow 240ms var(--faserf-spring),
+    transform 220ms var(--faserf-ease-emphasized),
+    box-shadow 240ms var(--faserf-ease-emphasized),
     filter 180ms ease;
 }
 
 .button:hover {
   transform: translate3d(0, -2px, 0);
-  box-shadow: 0 12px 30px var(--faserf-accent-glow);
+  box-shadow: 0 12px 30px var(--faserf-accent-soft);
   filter: brightness(1.06);
 }
 
@@ -334,14 +264,14 @@ body {
   border-radius: var(--faserf-radius-lg) !important;
   background: var(--faserf-glass-bg) !important;
   border: 1px solid var(--faserf-glass-border) !important;
-  color: var(--faserf-text-primary) !important;
-  box-shadow: var(--faserf-glass-highlight), var(--faserf-shadow-soft) !important;
+  color: var(--faserf-text) !important;
+  box-shadow: var(--faserf-glass-highlight), var(--faserf-shadow-2) !important;
   backdrop-filter: var(--faserf-glass-blur);
   -webkit-backdrop-filter: var(--faserf-glass-blur);
   transition:
-    transform 260ms var(--faserf-spring),
+    transform 260ms var(--faserf-ease-emphasized),
     border-color 200ms ease,
-    box-shadow 260ms var(--faserf-spring);
+    box-shadow 260ms var(--faserf-ease-emphasized);
 }
 
 /* Override any legacy light-gray inline/box backgrounds inside dark/OLED modes */
@@ -368,7 +298,7 @@ body {
 [data-faserf-theme="oled"] [style*="background-color:#f"],
 [data-faserf-theme="oled"] [style*="background-color: white"] {
   background: var(--faserf-glass-bg) !important;
-  color: var(--faserf-text-primary) !important;
+  color: var(--faserf-text) !important;
 }
 
 /* Ensure footer placeholders never leave stray empty height */
@@ -391,7 +321,7 @@ main footer.footer {
 .vhs-card:hover {
   transform: translate3d(0, -4px, 0);
   border-color: color-mix(in srgb, var(--faserf-accent) 45%, var(--faserf-glass-border)) !important;
-  box-shadow: var(--faserf-glass-highlight), var(--faserf-shadow-float), 0 0 24px var(--faserf-accent-alpha) !important;
+  box-shadow: var(--faserf-glass-highlight), var(--faserf-shadow-3), 0 0 24px var(--faserf-accent-soft) !important;
 }
 
 .contact__input,
@@ -404,7 +334,7 @@ select {
   border-radius: var(--faserf-radius-sm);
   border: 1px solid var(--faserf-glass-border);
   background: var(--faserf-surface-3);
-  color: var(--faserf-text-primary);
+  color: var(--faserf-text);
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
