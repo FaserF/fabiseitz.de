@@ -1,27 +1,24 @@
-# FaserF Fleet Repository Configuration
-# Schema version: 1.2
 type: astro
 deprecated: false
 keep_local_workflows:
 - update-ha-catalog.yml
-
 pages:
   enabled: false
-
 sponsors:
   enabled: true
   github: FaserF
   paypal: FaserF
-
 readme:
-  managed: false
+  managed: true
   owner: FaserF
   repo_name: fabiseitz.de
-  title: "fabiseitz.de"
-  tagline: "Personal website of Fabian Seitz (FaserF) — built with Astro, @faserf/astro-ui, and a dynamic Home Assistant Integrations & Add-ons catalog (/ha)."
-  docs_url: "https://github.com/apps/faserf-hermes-agent"
+  title: fabiseitz.de
+  tagline: Personal website of Fabian Seitz (FaserF) — built with Astro, @faserf/astro-ui,
+    and a dynamic Home Assistant Integrations & Add-ons catalog (/ha).
+  docs_url: https://github.com/apps/faserf-hermes-agent
   banner:
     mode: capsule
   quick_links: true
   show_support: true
   show_agent_commands: true
+  mode: auto
