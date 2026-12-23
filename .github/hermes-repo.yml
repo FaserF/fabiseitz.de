@@ -1,8 +1,14 @@
-file_size_check:
-  exempt_files:
-    - "public/assets/css/styles.css"
-    - "src/data/ha-catalog.json"
-    - "public/assets/js/vhs-calendar.js"
-    - "src/pages/ha.astro"
-    - "public/assets/scss/styles.scss"
-    - "public/assets/js/github-activity.js"
+line_limit:
+  exclude:
+    - path: public/assets/css/styles.css
+      reason: Compiled CSS stylesheet pending split/generation (6075 lines)
+    - path: src/data/ha-catalog.json
+      reason: Generated Home Assistant integration catalog data (1741 lines)
+    - path: public/assets/js/vhs-calendar.js
+      reason: Legacy VHS calendar script pending modular split (882 lines)
+    - path: src/pages/ha.astro
+      reason: Legacy Home Assistant overview page pending modular split (560 lines)
+    - path: public/assets/scss/styles.scss
+      reason: Legacy SCSS stylesheet pending modular split (525 lines)
+    - path: public/assets/js/github-activity.js
+      reason: Legacy GitHub activity script pending modular split (521 lines)
