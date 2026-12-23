@@ -1,0 +1,8 @@
+file_size_check:
+  exempt_files:
+    - "public/assets/css/styles.css"
+    - "src/data/ha-catalog.json"
+    - "public/assets/js/vhs-calendar.js"
+    - "src/pages/ha.astro"
+    - "public/assets/scss/styles.scss"
+    - "public/assets/js/github-activity.js"
