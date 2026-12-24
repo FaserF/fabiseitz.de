@@ -16,14 +16,45 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      target:
+        description: "Deployment target: dev (dev.fabiseitz.de), prod (fabiseitz.de), or both"
+        required: false
+        default: "dev"
+        type: choice
+        options:
+          - dev
+          - prod
+          - both
 
 permissions:
   contents: read
   packages: read
   deployments: write
 
+concurrency:
+  group: "cf-pages-${{ github.event_name }}-${{ github.ref }}"
+  cancel-in-progress: false
+
 jobs:
-  deploy:
+  deploy-dev:
+    if: github.event_name == 'push' || github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (inputs.target == 'dev' || inputs.target == 'both' || inputs.target == ''))
+    uses: FaserF/repo-template/.github/workflows/reusable-cloudflare-pages.yml@main
+    with:
+      project_name: "fabiseitz-dev"
+      production_branch: "main"
+      dist_dir: "dist"
+      build_cmd: "npm run build"
+      mode: "astro"
+      live_url: "https://dev.fabiseitz.de"
+      check_redirects: "/go/sponsor=302,/go/tr=302"
+      node_version: "24"
+      template_ref: "main"
+      purge_cache: false
+    secrets: inherit
+
+  deploy-prod:
+    if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && (inputs.target == 'prod' || inputs.target == 'both'))
     uses: FaserF/repo-template/.github/workflows/reusable-cloudflare-pages.yml@main
     with:
       project_name: "fabiseitz"
