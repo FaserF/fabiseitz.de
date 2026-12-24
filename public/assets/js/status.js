@@ -104,6 +104,17 @@ class SystemStatus {
     }
 
     async checkSystem(system) {
+        const isLocalPreview =
+            ['localhost', '127.0.0.1'].includes(window.location.hostname) ||
+            window.location.protocol === 'file:';
+        if (isLocalPreview) {
+            this.statusData.set(system.name, {
+                status: system.isPrivate ? 'protected' : 'unknown',
+                responseTime: null,
+                lastChecked: new Date()
+            });
+            return;
+        }
         // For private systems (behind Cloudflare Access), check if CF responds
         if (system.isPrivate && system.url) {
             try {
@@ -111,9 +122,9 @@ class SystemStatus {
                 const controller = new AbortController();
                 const timeoutId = setTimeout(() => controller.abort(), 8000);
 
-                // Try to fetch - Cloudflare Access will return 403 if protected but running
+                // GET avoids HTTP 405 on endpoints (e.g. Home Assistant) that reject HEAD
                 const response = await fetch(system.url, {
-                    method: 'HEAD',
+                    method: 'GET',
                     mode: 'no-cors',
                     signal: controller.signal,
                     cache: 'no-store'

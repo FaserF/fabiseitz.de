@@ -112,6 +112,13 @@
      * Uses multiple CORS proxies with fallback strategy
      */
     const loadCalendarEvents = async () => {
+        if (
+            ['localhost', '127.0.0.1'].includes(window.location.hostname) ||
+            window.location.protocol === 'file:'
+        ) {
+            showFallbackMessage();
+            return;
+        }
         // Validation: Check if SITE_CONFIG exists
         const configProxy = window.SITE_CONFIG?.endpoints?.calendarProxy;
 
