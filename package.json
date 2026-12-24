@@ -1,6 +1,6 @@
 {
   "name": "fabiseitz.de",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "private": true,
   "type": "module",
   "description": "Personal website of Fabian Seitz (FaserF) \u2014 powered by Astro 7.5.2, @faserf/astro-ui & @faserf/tokens",
