@@ -176,66 +176,36 @@ html {
 }
 
 body {
-  margin: var(--header-height) 0 0 0;
+  margin: 0;
   font-family: var(--font-family-primary);
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-normal);
   line-height: var(--line-height-normal);
-  color: var(--color-text-primary);
-  background: var(--color-bg-primary);
+  color: var(--faserf-text, var(--color-text-primary));
+  background: var(--faserf-bg, var(--color-bg-primary));
   transition: background-color var(--transition-base), color var(--transition-base);
   position: relative;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-/* Animated gradient background - modern mesh gradient */
+/* Theme-aware subtle mesh backdrop (owned by @faserf tokens in both Light & Dark) */
 body::before {
   content: '';
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background:
-    radial-gradient(circle 800px at 20% 30%, rgba(102, 126, 234, 0.25) 0%, transparent 60%),
-    radial-gradient(circle 600px at 80% 20%, rgba(147, 51, 234, 0.2) 0%, transparent 50%),
-    radial-gradient(circle 700px at 70% 80%, rgba(59, 130, 246, 0.18) 0%, transparent 55%),
-    radial-gradient(circle 500px at 10% 90%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
-    linear-gradient(160deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%);
+    radial-gradient(circle 720px at 18% 12%, color-mix(in oklch, var(--faserf-accent, #3b82f6) 14%, transparent) 0%, transparent 62%),
+    radial-gradient(circle 620px at 85% 24%, color-mix(in oklch, var(--faserf-accent-hover, #6366f1) 10%, transparent) 0%, transparent 58%),
+    var(--faserf-bg, transparent);
   z-index: -2;
-  animation: meshGradient 15s ease-in-out infinite;
-}
-
-@keyframes meshGradient {
-
-  0%,
-  100% {
-    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-    transform: scale(1) rotate(0deg);
-  }
-
-  25% {
-    background-size: 110% 110%, 95% 95%, 105% 105%, 100% 100%, 100% 100%;
-  }
-
-  50% {
-    background-size: 100% 100%, 105% 105%, 95% 95%, 110% 110%, 100% 100%;
-    transform: scale(1.02) rotate(0.5deg);
-  }
-
-  75% {
-    background-size: 95% 95%, 100% 100%, 110% 110%, 95% 95%, 100% 100%;
-  }
+  pointer-events: none;
 }
 
 /* Subtle noise texture overlay */
 body::after {
   content: '';
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
   opacity: 0.02;
   z-index: -1;
@@ -245,11 +215,9 @@ body::after {
 /* Dark mode gradient */
 body.dark-mode::before {
   background:
-    radial-gradient(circle 800px at 20% 30%, rgba(102, 126, 234, 0.15) 0%, transparent 60%),
-    radial-gradient(circle 600px at 80% 20%, rgba(147, 51, 234, 0.12) 0%, transparent 50%),
-    radial-gradient(circle 700px at 70% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 55%),
-    radial-gradient(circle 500px at 10% 90%, rgba(168, 85, 247, 0.08) 0%, transparent 50%),
-    linear-gradient(160deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+    radial-gradient(circle 760px at 18% 12%, color-mix(in oklch, var(--faserf-accent, #3b82f6) 18%, transparent) 0%, transparent 60%),
+    radial-gradient(circle 640px at 82% 28%, color-mix(in oklch, var(--faserf-accent-hover, #6366f1) 12%, transparent) 0%, transparent 58%),
+    var(--faserf-bg, #0b1020);
 }
 
 body.dark-mode::after {

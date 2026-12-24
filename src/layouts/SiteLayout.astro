@@ -145,8 +145,23 @@ const footerLinks = [
             window.i18n.changeLanguage(lang);
           }
         });
-        document.addEventListener("astro:page-load", syncI18n);
-        document.addEventListener("DOMContentLoaded", syncI18n);
+        const syncLegacyDark = () => {
+          const root = document.documentElement;
+          const theme = root.getAttribute("data-faserf-theme") || "auto";
+          const isDark =
+            theme === "dark" ||
+            theme === "oled" ||
+            (theme === "auto" &&
+              typeof window.matchMedia === "function" &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (document.body) document.body.classList.toggle("dark-mode", isDark);
+        };
+        document.addEventListener("astro:page-load", () => { syncI18n(); syncLegacyDark(); });
+        document.addEventListener("DOMContentLoaded", () => { syncI18n(); syncLegacyDark(); });
+        window.addEventListener("faserf:theme-change", syncLegacyDark);
+        if (typeof window.matchMedia === "function") {
+          window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncLegacyDark);
+        }
       })();
     </script>
   </Fragment>

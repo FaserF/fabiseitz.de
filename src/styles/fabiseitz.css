@@ -119,14 +119,79 @@ body {
 }
 
 @media (max-width: 860px) {
+  .home {
+    min-height: auto;
+    padding-block: calc(var(--faserf-nav-height, 4.25rem) + 1rem) 2.25rem;
+  }
   .home__container {
     grid-template-columns: 1fr;
+    gap: 1.35rem;
     text-align: center;
+  }
+  .home__img {
+    order: -1;
+    display: flex;
+    justify-content: center;
+  }
+  .home__profile-frame {
+    width: 136px;
+    max-width: 136px;
+    border-radius: 50%;
+    padding: 4px;
+  }
+  .home__profile-img {
+    border-radius: 50%;
+  }
+  .home__description {
+    margin-inline: auto;
   }
   .home__links,
   .home__social,
   .home__actions {
     justify-content: center;
+  }
+}
+
+/* Explicit theme-synced contrast & safe mobile insets on floating chrome */
+.faserf-navbar__inner,
+.faserf-bottom-dock__pill,
+.faserf-banner {
+  color: var(--faserf-text);
+}
+.faserf-navbar__brand,
+.faserf-navbar__link,
+.faserf-bottom-dock__item,
+.faserf-lang-trigger,
+.faserf-icon-btn {
+  color: var(--faserf-text);
+}
+.faserf-navbar__link.is-active,
+.faserf-bottom-dock__item.is-active {
+  color: var(--faserf-accent-text, var(--faserf-accent));
+}
+@media (max-width: 640px) {
+  .faserf-navbar__shell {
+    padding-inline: max(0.75rem, env(safe-area-inset-left, 0px));
+  }
+  .faserf-navbar__inner {
+    padding-inline: 0.9rem 0.55rem;
+  }
+  .faserf-banner-stack,
+  .faserf-banner {
+    inset-inline: 0.75rem;
+    max-width: calc(100vw - 1.5rem);
+    margin-inline: auto;
+  }
+  .faserf-banner {
+    padding: 0.75rem 0.95rem;
+    border-radius: 18px;
+  }
+  .faserf-bottom-dock {
+    inset-inline: 0.75rem;
+  }
+  .faserf-bottom-dock__pill {
+    padding: 0.35rem 0.45rem;
+    max-width: calc(100vw - 1.5rem);
   }
 }
 
