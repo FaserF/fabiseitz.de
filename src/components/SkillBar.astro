@@ -12,55 +12,48 @@ const { label, value, icon = "code", i18nKey } = Astro.props;
 const clamped = Math.max(0, Math.min(100, Math.round(value)));
 ---
 
-<div class="faserf-skill" data-reveal>
-  <div class="faserf-skill__row">
-    <span class="faserf-skill__name">
+<div class="skill-bar">
+  <div class="skill-bar__row">
+    <span class="skill-bar__name">
       <FabIcon name={icon} />
       <span data-i18n={i18nKey}>{label}</span>
     </span>
-    <span class="faserf-skill__pct">{clamped}%</span>
+    <span class="skill-bar__pct">{clamped}%</span>
   </div>
-  <div
-    class="faserf-skill__track"
-    role="progressbar"
-    aria-label={label}
-    aria-valuenow={clamped}
-    aria-valuemin="0"
-    aria-valuemax="100"
-  >
-    <div class="faserf-skill__fill" style={`--skill-pct:${clamped}%;`}></div>
+  <div class="skill-bar__track" role="progressbar" aria-label={label} aria-valuenow={clamped} aria-valuemin="0" aria-valuemax="100">
+    <div class="skill-bar__fill" style={`width:${clamped}%;`}></div>
   </div>
 </div>
 
 <style>
-  .faserf-skill {
-    padding: 0.9rem 1.1rem;
-    border-radius: var(--faserf-radius-md, 14px);
-    background: var(--faserf-glass-bg);
-    border: 1px solid var(--faserf-glass-border);
+  .skill-bar {
+    padding: 0.85rem 1rem;
+    border-radius: var(--rad-md);
+    background: var(--surf-1);
+    border: 1px solid var(--hairline);
   }
-  .faserf-skill__row {
+  .skill-bar__row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
     margin-bottom: 0.45rem;
     font-weight: 600;
-    color: var(--faserf-text);
+    font-size: 0.9rem;
+    color: var(--ink);
   }
-  .faserf-skill__name { display: inline-flex; align-items: center; gap: 0.5rem; }
-  .faserf-skill__name :global(.fab-icon) { font-size: 1.15rem; color: var(--faserf-accent); }
-  .faserf-skill__pct { font-size: 0.84rem; color: var(--faserf-text-muted); font-variant-numeric: tabular-nums; }
-  .faserf-skill__track {
-    height: 7px;
+  .skill-bar__name { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .skill-bar__name :global(.fab-icon) { font-size: 1.05rem; color: var(--accent-text); }
+  .skill-bar__pct { font-size: 0.82rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .skill-bar__track {
+    height: 6px;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--faserf-text-muted) 20%, transparent);
+    background: var(--surf-3);
     overflow: hidden;
   }
-  .faserf-skill__fill {
+  .skill-bar__fill {
     height: 100%;
-    width: var(--skill-pct, 0%);
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--faserf-accent), var(--faserf-accent-hover));
+    background: var(--accent);
   }
 </style>

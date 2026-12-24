@@ -5,10 +5,10 @@ import BaseLayout from "@faserf/astro-ui/components/BaseLayout.astro";
 import Navbar from "@faserf/astro-ui/components/Navbar.astro";
 import Footer from "@faserf/astro-ui/components/Footer.astro";
 import StatusBadge from "@faserf/astro-ui/components/StatusBadge.astro";
-import NoCookieBanner from "@faserf/astro-ui/components/NoCookieBanner.astro";
-import AppInstallBanner from "@faserf/astro-ui/components/AppInstallBanner.astro";
-import "../styles/fabiseitz.css";
-import "../styles/pages.css";
+import "../styles/tokens.css";
+import "../styles/layout.css";
+import "../styles/bento.css";
+import "../styles/subpages.css";
 
 export interface Props {
   title?: string;
@@ -94,18 +94,35 @@ const footerLinks = [
   enableScrollSpy={enableScrollSpy}
 >
   <Fragment slot="head">
-    <link rel="stylesheet" href="/assets/css/styles.css" />
     <script is:inline src="/assets/js/config.js" defer></script>
     <script is:inline src="/assets/js/icons.js" defer></script>
     {loadTurnstile && (
       <script is:inline>
-        if (!["127.0.0.1", "localhost"].includes(window.location.hostname) && window.location.protocol !== "file:") {
-          const s = document.createElement("script");
-          s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
-          s.async = true;
-          s.defer = true;
-          document.head.appendChild(s);
-        }
+        (() => {
+          const isLocal = ["127.0.0.1", "localhost"].includes(window.location.hostname) || window.location.protocol === "file:";
+          if (isLocal) return;
+          let loaded = false;
+          const load = () => {
+            if (loaded) return;
+            loaded = true;
+            const s = document.createElement("script");
+            s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+            s.async = true;
+            s.defer = true;
+            document.head.appendChild(s);
+          };
+          const attach = () => {
+            const target = document.getElementById("contact");
+            if (!target) return;
+            if (!("IntersectionObserver" in window)) { load(); return; }
+            const io = new IntersectionObserver((entries) => {
+              if (entries.some((e) => e.isIntersecting)) { io.disconnect(); load(); }
+            }, { rootMargin: "200px" });
+            io.observe(target);
+          };
+          document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", attach) : attach();
+          document.addEventListener("astro:page-load", attach);
+        })();
       </script>
     )}
     <script is:inline src="/assets/js/i18n.js" defer></script>
@@ -116,10 +133,7 @@ const footerLinks = [
       (() => {
         const getLang = () => {
           try {
-            const stored =
-              localStorage.getItem("faserf-lang") ||
-              localStorage.getItem("faserf_lang") ||
-              localStorage.getItem("preferred-language");
+            const stored = localStorage.getItem("faserf-lang") || localStorage.getItem("faserf_lang") || localStorage.getItem("preferred-language");
             if (stored === "de" || stored === "en") return stored;
           } catch {}
           return (navigator.language || "en").toLowerCase().startsWith("de") ? "de" : "en";
@@ -127,11 +141,8 @@ const footerLinks = [
         const syncI18n = () => {
           const lang = getLang();
           if (window.i18n && typeof window.i18n.changeLanguage === "function") {
-            if (window.i18n.currentLang !== lang) {
-              window.i18n.changeLanguage(lang);
-            } else if (typeof window.i18n.applyTranslations === "function") {
-              window.i18n.applyTranslations();
-            }
+            if (window.i18n.currentLang !== lang) window.i18n.changeLanguage(lang);
+            else if (typeof window.i18n.applyTranslations === "function") window.i18n.applyTranslations();
           }
         };
         window.addEventListener("faserf:lang-change", (e) => {
@@ -141,27 +152,10 @@ const footerLinks = [
             localStorage.setItem("faserf_lang", lang);
             localStorage.setItem("preferred-language", lang);
           } catch {}
-          if (window.i18n && typeof window.i18n.changeLanguage === "function") {
-            window.i18n.changeLanguage(lang);
-          }
+          if (window.i18n && typeof window.i18n.changeLanguage === "function") window.i18n.changeLanguage(lang);
         });
-        const syncLegacyDark = () => {
-          const root = document.documentElement;
-          const theme = root.getAttribute("data-faserf-theme") || "auto";
-          const isDark =
-            theme === "dark" ||
-            theme === "oled" ||
-            (theme === "auto" &&
-              typeof window.matchMedia === "function" &&
-              window.matchMedia("(prefers-color-scheme: dark)").matches);
-          if (document.body) document.body.classList.toggle("dark-mode", isDark);
-        };
-        document.addEventListener("astro:page-load", () => { syncI18n(); syncLegacyDark(); });
-        document.addEventListener("DOMContentLoaded", () => { syncI18n(); syncLegacyDark(); });
-        window.addEventListener("faserf:theme-change", syncLegacyDark);
-        if (typeof window.matchMedia === "function") {
-          window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncLegacyDark);
-        }
+        document.addEventListener("astro:page-load", syncI18n);
+        document.addEventListener("DOMContentLoaded", syncI18n);
       })();
     </script>
   </Fragment>
@@ -187,17 +181,4 @@ const footerLinks = [
   >
     <StatusBadge slot="status" label="All Systems Operational" state="ok" />
   </Footer>
-
-  <Fragment slot="banners">
-    <NoCookieBanner
-      variant="minimal"
-      message="No tracking cookies — local storage is used only for theme and language preferences (§ 25 Abs. 2 Nr. 2 TDDDG)."
-      dismissLabel="OK"
-    />
-    <AppInstallBanner
-      label="Install this app for faster access"
-      installText="Install"
-      iosHint="Add this page to your Home Screen via Share → Add to Home Screen."
-    />
-  </Fragment>
 </BaseLayout>

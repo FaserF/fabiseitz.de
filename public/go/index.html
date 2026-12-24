@@ -12,10 +12,15 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon/favicon-16x16.png">
 
-    <!-- Local zero-CDN icons & styles -->
-    <link rel="stylesheet" href="../assets/css/styles.css">
+    <!-- Local zero-CDN icons & dark-first inline styles -->
     <script src="../assets/js/icons.js" defer></script>
-    <style>.fab-icon { display: inline-block; vertical-align: -0.125em; flex-shrink: 0; }</style>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #09090B; color: #FAFAFA; line-height: 1.5; }
+      .bd-grid { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
+      .fab-icon { display: inline-block; vertical-align: -0.125em; flex-shrink: 0; }
+      .footer { border-top: 1px solid rgba(255,255,255,0.08); padding: 1.5rem 0; text-align: center; color: #A1A1AA; font-size: 0.85rem; }
+    </style>
 
     <!-- Instant Client-Side Fallback for ?to=slug or #slug -->
     <script>

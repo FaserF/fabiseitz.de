@@ -1,0 +1,99 @@
+/* Wave 3 Linear/Raycast Design Tokens — bridges @faserf/tokens 9.x & fabiseitz.de */
+
+@layer faserf.tokens {
+  :root {
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-fast: 150ms;
+    --dur-base: 220ms;
+    --dur-slow: 280ms;
+
+    --sp-1: 0.25rem;
+    --sp-2: 0.5rem;
+    --sp-3: 0.75rem;
+    --sp-4: 1rem;
+    --sp-5: 1.25rem;
+    --sp-6: 1.5rem;
+    --sp-8: 2rem;
+    --sp-10: 2.5rem;
+    --sp-12: 3rem;
+    --sp-16: 4rem;
+
+    --rad-sm: 0.5rem;
+    --rad-md: 0.75rem;
+    --rad-lg: 1rem;
+    --rad-xl: 1.25rem;
+    --rad-pill: 9999px;
+
+    --canvas: light-dark(#FAFAFA, #09090B);
+    --surf-1: light-dark(#FFFFFF, #111113);
+    --surf-2: light-dark(#F4F4F5, #18181B);
+    --surf-3: light-dark(#E4E4E7, #222226);
+
+    --ink: light-dark(#09090B, #FAFAFA);
+    --ink-muted: light-dark(#52525B, #A1A1AA);
+    --ink-subtle: light-dark(#71717A, #8A8A94);
+
+    --hairline: light-dark(rgba(9, 9, 11, 0.08), rgba(255, 255, 255, 0.08));
+    --hairline-hover: light-dark(rgba(9, 9, 11, 0.16), rgba(255, 255, 255, 0.16));
+
+    --accent: var(--faserf-accent, oklch(0.50 0.17 252));
+    --accent-text: var(--faserf-accent-text, light-dark(#1D4ED8, #60A5FA));
+    --accent-soft: light-dark(rgba(37, 99, 235, 0.08), rgba(96, 165, 250, 0.12));
+    --accent-border: light-dark(rgba(37, 99, 235, 0.24), rgba(96, 165, 250, 0.28));
+
+    --ok-fg: light-dark(#047857, #34D399);
+    --ok-bg: light-dark(rgba(16, 185, 129, 0.10), rgba(16, 185, 129, 0.14));
+    --ok-bd: light-dark(rgba(16, 185, 129, 0.28), rgba(16, 185, 129, 0.34));
+
+    --warn-fg: light-dark(#92400E, #FBBF24);
+    --err-fg: light-dark(#B91C1C, #F87171);
+
+    --flagship-fg: light-dark(#6D28D9, #C4B5FD);
+    --flagship-bg: light-dark(rgba(109, 40, 217, 0.09), rgba(139, 92, 246, 0.15));
+    --flagship-bd: light-dark(rgba(109, 40, 217, 0.26), rgba(139, 92, 246, 0.36));
+
+    --tool-fg: light-dark(#0F766E, #5EEAD4);
+    --tool-bg: light-dark(rgba(15, 118, 110, 0.09), rgba(20, 184, 166, 0.14));
+    --tool-bd: light-dark(rgba(15, 118, 110, 0.26), rgba(20, 184, 166, 0.34));
+
+    --container: 72rem;
+    --nav-clearance: 5.5rem;
+    --header-height: 4rem;
+    --first-color: var(--accent);
+    --color-primary: var(--accent);
+  }
+
+  html {
+    color-scheme: light dark;
+    background-color: var(--canvas);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+
+  html[data-faserf-theme="light"] {
+    color-scheme: light;
+  }
+
+  html[data-faserf-theme="dark"],
+  html[data-faserf-theme="oled"] {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--canvas);
+    background-image: radial-gradient(
+      ellipse 70% 38% at 50% -6%,
+      color-mix(in oklch, var(--accent) 13%, transparent),
+      transparent 72%
+    );
+    background-repeat: no-repeat;
+    color: var(--ink);
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+  }
+}

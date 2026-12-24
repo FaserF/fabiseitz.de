@@ -1,0 +1,285 @@
+/* Wave 3 Asymmetrical 12-Col Bento Grid, About, Skills, Contact & Communities */
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+
+.bento-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+  padding: var(--sp-5);
+  border-radius: var(--rad-lg);
+  border: 1px solid var(--hairline);
+  background: var(--surf-1);
+  color: var(--ink);
+  overflow: hidden;
+  grid-column: span 4;
+  transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+
+.bento-card--hero {
+  padding: var(--sp-6);
+  background: linear-gradient(160deg, var(--surf-1), var(--surf-2));
+}
+
+.bento-card--span-7 { grid-column: span 7; }
+.bento-card--span-6 { grid-column: span 6; }
+.bento-card--span-5 { grid-column: span 5; }
+.bento-card--span-4 { grid-column: span 4; }
+.bento-card--span-8 { grid-column: span 8; }
+.bento-card--span-12 { grid-column: span 12; }
+
+@media (min-width: 1025px) {
+  .bento-card--span-12 {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--sp-5);
+  }
+  .bento-card--span-12 .bento-card__top { flex-shrink: 0; }
+  .bento-card--span-12 .bento-card__eyebrow { display: none; }
+  .bento-card--span-12 .bento-card__desc { margin: 0; }
+  .bento-card--span-12 .project-card__links { margin-top: 0; flex-shrink: 0; }
+}
+
+@media (max-width: 1024px) {
+  .bento-card,
+  .bento-card--span-7,
+  .bento-card--span-5,
+  .bento-card--span-8,
+  .bento-card--span-4 {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 640px) {
+  .bento-card,
+  .bento-card--span-7,
+  .bento-card--span-6,
+  .bento-card--span-5,
+  .bento-card--span-8,
+  .bento-card--span-4 {
+    grid-column: span 12;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bento-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      360px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in oklch, var(--accent) 16%, transparent),
+      transparent 60%
+    );
+    transition: opacity var(--dur-base) var(--ease-out);
+  }
+  .bento-card:hover {
+    border-color: var(--hairline-hover);
+    transform: translate3d(0, -2px, 0);
+  }
+  .bento-card:hover::before {
+    opacity: 1;
+  }
+}
+
+.bento-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.bento-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--rad-sm);
+  border: 1px solid var(--hairline);
+  background: var(--surf-2);
+  color: var(--accent-text);
+  font-size: 1.15rem;
+}
+
+.bento-card__eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+}
+
+.bento-card__title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.bento-card--hero .bento-card__title {
+  font-size: clamp(1.3rem, 2vw, 1.55rem);
+}
+
+.bento-card__desc {
+  margin: 0;
+  flex: 1;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.project-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-1);
+}
+
+.project-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--rad-pill);
+  border: 1px solid var(--hairline);
+  background: var(--surf-2);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+.project-pill:hover {
+  border-color: var(--hairline-hover);
+  background: var(--surf-3);
+}
+
+.project-pill--demo {
+  background: var(--ok-bg);
+  border-color: var(--ok-bd);
+  color: var(--ok-fg);
+}
+
+/* About / Skills / Contact / Telegram bands */
+.surface-panel {
+  border-radius: var(--rad-xl);
+  border: 1px solid var(--hairline);
+  background: var(--surf-1);
+  padding: clamp(var(--sp-5), 3vw, var(--sp-8));
+  color: var(--ink);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.48fr) minmax(0, 1.52fr);
+  gap: clamp(var(--sp-5), 4vw, var(--sp-8));
+  align-items: start;
+}
+
+.about-grid__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--rad-lg);
+  border: 1px solid var(--hairline);
+}
+
+.about-grid p {
+  margin: 0 0 var(--sp-3);
+  color: var(--ink-muted);
+  line-height: 1.68;
+  font-size: 0.94rem;
+}
+
+.about-grid p:last-child { margin-bottom: 0; }
+.about-grid a { color: var(--accent-text); text-decoration: underline; }
+
+@media (max-width: 760px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-grid__img { max-width: 12rem; margin-inline: auto; }
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+.skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+.contact-side {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.contact-side p { margin: 0; color: var(--ink-muted); line-height: 1.6; }
+.contact-side a.mail-link { color: var(--accent-text); font-weight: 600; text-decoration: underline; }
+
+.social-row {
+  display: flex;
+  justify-content: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+}
+
+.community-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+
+.band-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-6);
+}
+
+.stat-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+@media (max-width: 820px) {
+  .skills-grid,
+  .contact-grid,
+  .community-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.turnstile-slot {
+  min-height: 65px;
+}

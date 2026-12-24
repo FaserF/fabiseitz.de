@@ -1,0 +1,242 @@
+/* Wave 3 Subpages & Dynamic JS Widget Styles (replaces retired 130 KB styles.css) */
+
+.sub-container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(var(--sp-4), 3vw, var(--sp-6));
+}
+
+.sub-card,
+.cv__section,
+.github-cv__section,
+.github-cv__stat-card,
+.systems__card,
+.vhs__why-me-card,
+.vhs__availability-card,
+.vhs__availability-note,
+.vhs__calendar-widget,
+.vhs__booking,
+.vhs__faq-item,
+.faserf__explanation-box,
+.status__legend,
+.status__card,
+.github-project-card,
+.github-activity-card {
+  border-radius: var(--rad-lg);
+  border: 1px solid var(--hairline);
+  background: var(--surf-1);
+  color: var(--ink);
+  padding: var(--sp-5);
+  min-width: 0;
+}
+
+.cv__section,
+.github-cv__section,
+.vhs__calendar-widget,
+.vhs__booking,
+.faserf__explanation-box,
+.status__legend {
+  margin-bottom: var(--sp-4);
+}
+
+.cv__section-title,
+.systems__category-title,
+.vhs__why-me-title,
+.vhs__availability-title,
+.github-activity__section-title {
+  margin: 0 0 var(--sp-4);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.cv__section-content,
+.systems__grid,
+.vhs__why-me-grid,
+.vhs__availability-grid,
+.cv__skills-grid,
+.cv__activities,
+.cv__interests,
+.github-cv__overview,
+.github-projects__grid,
+.github-activity__items,
+.github-cv__yearly-grid,
+.github-cv__achievements-grid,
+.github-cv__projects-grid,
+.status__items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--sp-4);
+}
+
+.cv__info-item,
+.cv__activity-item,
+.cv__interest-item,
+.github-cv__stat-card {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.cv__info-icon,
+.cv__activity-icon,
+.cv__interest-icon,
+.github-cv__stat-icon,
+.systems__icon,
+.vhs__why-me-icon,
+.vhs__availability-icon,
+.vhs__faq-icon {
+  font-size: 1.35rem;
+  color: var(--accent-text);
+  flex-shrink: 0;
+}
+
+.cv__info-label { color: var(--ink-subtle); font-size: 0.85rem; margin-right: var(--sp-1); }
+.cv__info-value { color: var(--ink); font-weight: 600; text-decoration: none; }
+a.cv__info-value { color: var(--accent-text); }
+
+.cv__timeline {
+  display: grid;
+  gap: var(--sp-5);
+  border-left: 1px solid var(--hairline-hover);
+  padding-left: var(--sp-5);
+}
+
+.cv__timeline-title { margin: 0 0 var(--sp-1); font-size: 1.05rem; font-weight: 700; }
+.cv__timeline-period { margin: 0 0 var(--sp-2); font-size: 0.85rem; color: var(--accent-text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.cv__timeline-description { margin: 0 0 var(--sp-2); color: var(--ink-muted); line-height: 1.6; }
+.cv__timeline-list, .cv__skill-list, .vhs__platforms-items { margin: 0; padding-left: 1.2rem; color: var(--ink-muted); line-height: 1.65; }
+.vhs__platforms-items { list-style: none; padding-left: 0; display: grid; gap: var(--sp-1); }
+
+/* Systems & Status */
+.systems__card-header, .status__card-header, .github-project-card__header, .github-activity-card__header, .vhs__faq-header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-2);
+}
+
+.systems__card-title, .status__card-title, .github-project-card__title, .github-activity-card__title, .vhs__faq-question {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.systems__badge, .github-activity-card__badge, .github-cv__language-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--rad-pill);
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.systems__card-description, .github-project-card__description, .github-activity-card__description, .vhs__why-me-card-text, .vhs__faq-answer p {
+  margin: 0 0 var(--sp-3);
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.systems__card-links, .status__card-links, .github-project-card__meta, .github-project-card__footer, .github-activity-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+  font-size: 0.85rem;
+}
+
+.systems__link, .status__link, .github-project-card__link, .github-activity-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.status__legend-items { display: flex; flex-wrap: wrap; gap: var(--sp-4); }
+.status__legend-item { display: inline-flex; align-items: center; gap: var(--sp-2); font-size: 0.88rem; color: var(--ink-muted); }
+.status__indicator { width: 0.65rem; height: 0.65rem; border-radius: var(--rad-pill); background: var(--ink-subtle); }
+.status__indicator--online { background: var(--ok-fg); }
+.status__indicator--offline { background: var(--err-fg); }
+.status__indicator--protected { background: var(--accent-text); }
+.status__indicator--checking { background: var(--warn-fg); }
+
+/* GitHub filter & loading states */
+.github-projects__filter { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; justify-content: space-between; margin-bottom: var(--sp-5); }
+.github-projects__search { flex: 1 1 240px; min-width: 0; }
+.github-projects__filter-buttons { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.github-filter-btn {
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--rad-pill);
+  border: 1px solid var(--hairline);
+  background: var(--surf-1);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.github-filter-btn.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+.github-projects__loading, .github-cv__loading, .github-projects__error, .github-cv__error, .github-activity__loading, .github-activity__error, .github-activity__empty {
+  text-align: center;
+  padding: var(--sp-8) var(--sp-4);
+  color: var(--ink-muted);
+}
+.github-cv__stat-value { margin: 0; font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.github-cv__stat-label { margin: 0; font-size: 0.82rem; color: var(--ink-muted); }
+
+/* VHS calendar & booking form */
+.vhs__availability-note { display: grid; gap: var(--sp-2); margin: var(--sp-4) 0; color: var(--ink-muted); }
+.vhs__booking-form { display: grid; gap: var(--sp-4); }
+.vhs__booking-field { display: grid; gap: var(--sp-1); }
+.vhs__booking-field label { font-size: 0.88rem; font-weight: 600; color: var(--ink); }
+.vhs__booking-type-toggle { display: flex; flex-wrap: wrap; gap: var(--sp-4); }
+.vhs__radio-label { display: inline-flex; align-items: center; gap: var(--sp-2); font-weight: 500; }
+.vhs-calendar__controls, .vhs-calendar__filters, .vhs-calendar__legend { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin-block: var(--sp-3); }
+.vhs-calendar__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: var(--sp-2); }
+.vhs-calendar__legend-item { display: inline-flex; align-items: center; gap: var(--sp-1); font-size: 0.8rem; color: var(--ink-muted); }
+.vhs-calendar__legend-dot { width: 0.6rem; height: 0.6rem; border-radius: var(--rad-pill); background: var(--surf-3); }
+.vhs-calendar__legend-dot--primary { background: var(--accent); }
+.vhs-calendar__legend-dot--alternative { background: var(--accent-text); }
+.vhs-calendar__legend-dot--blocked { background: var(--err-fg); }
+
+/* FaserF Origin & Legal Docs */
+.faserf__content { display: grid; gap: var(--sp-5); max-width: 46rem; margin-inline: auto; text-align: center; }
+.faserf__logo { display: block; width: 120px; height: 120px; border-radius: var(--rad-pill); border: 1px solid var(--hairline-hover); object-fit: cover; margin: 0 auto var(--sp-3); }
+.faserf__name { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+
+.faserf-legal-doc {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: clamp(var(--sp-5), 3vw, var(--sp-8));
+  border-radius: var(--rad-xl);
+  border: 1px solid var(--hairline);
+  background: var(--surf-1);
+  color: var(--ink);
+  line-height: 1.7;
+}
+.faserf-legal-doc h1 { margin-top: 0; font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 800; letter-spacing: -0.03em; }
+.faserf-legal-doc h2 { margin-top: var(--sp-6); font-size: 1.15rem; font-weight: 700; }
+.faserf-legal-doc a { color: var(--accent-text); font-weight: 600; text-decoration: underline; }
+
+.cv__back, .systems__back, .status__back, .github__back, .github-cv__back, .vhs__back, .faserf__back, .profiles__back {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-3); margin-top: var(--sp-8);
+}
+
+/* Reserved async heights for CLS = 0 */
+#status-grid { min-height: 760px; }
+#github-projects-grid { min-height: 720px; }
+#github-activity { min-height: 480px; }
+#github-cv > .github-cv__container { min-height: 720px; }
+#vhs-calendar-widget { min-height: 220px; }
+
+@media (max-width: 640px) {
+  #status-grid { min-height: 1180px; }
+  #github-projects-grid { min-height: 980px; }
+  #github-cv > .github-cv__container { min-height: 920px; }
+}

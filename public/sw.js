@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fabiseitz-v3';
+const CACHE_NAME = 'fabiseitz-v4';
 const PRECACHE_URLS = [
     '/',
     '/assets/img/android-chrome-192x192.png',
