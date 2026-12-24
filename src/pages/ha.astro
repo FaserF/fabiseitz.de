@@ -62,11 +62,11 @@ const formattedDate = generatedAt ? new Date(generatedAt).toISOString().slice(0,
       </div>
 
       <div class="ha-tabs" role="tablist" aria-label="Project type filter">
-        <button class="ha-tab active" data-kind="all"><span data-i18n="haPage.filterAll">All Projects</span> ({stats.total})</button>
-        <button class="ha-tab" data-kind="flagship"><span data-i18n="haPage.filterFlagships">Flagship Apps &amp; Platforms</span> ({stats.flagships})</button>
-        <button class="ha-tab" data-kind="integration"><span data-i18n="haPage.filterIntegrations">HA Integrations</span> ({stats.integrations})</button>
-        <button class="ha-tab" data-kind="addon"><span data-i18n="haPage.filterAddons">HA Apps / Add-ons</span> ({stats.addons})</button>
-        <button class="ha-tab" data-kind="tool"><span data-i18n="haPage.filterTools">Tools &amp; Plugins</span> ({stats.tools})</button>
+        <button type="button" role="tab" aria-selected="true" class="ha-tab active" data-kind="all"><span data-i18n="haPage.filterAll">All Projects</span> ({stats.total})</button>
+        <button type="button" role="tab" aria-selected="false" class="ha-tab" data-kind="flagship"><span data-i18n="haPage.filterFlagships">Flagship Apps &amp; Platforms</span> ({stats.flagships})</button>
+        <button type="button" role="tab" aria-selected="false" class="ha-tab" data-kind="integration"><span data-i18n="haPage.filterIntegrations">HA Integrations</span> ({stats.integrations})</button>
+        <button type="button" role="tab" aria-selected="false" class="ha-tab" data-kind="addon"><span data-i18n="haPage.filterAddons">HA Apps / Add-ons</span> ({stats.addons})</button>
+        <button type="button" role="tab" aria-selected="false" class="ha-tab" data-kind="tool"><span data-i18n="haPage.filterTools">Tools &amp; Plugins</span> ({stats.tools})</button>
       </div>
 
       <div class="ha-categories" id="ha-categories">
@@ -112,8 +112,8 @@ const formattedDate = generatedAt ? new Date(generatedAt).toISOString().slice(0,
         };
         searchEl.addEventListener("input", apply);
         document.querySelectorAll(".ha-tab").forEach((btn) => btn.addEventListener("click", () => {
-          document.querySelectorAll(".ha-tab").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active"); activeKind = btn.dataset.kind || "all"; apply();
+          document.querySelectorAll(".ha-tab").forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+          btn.classList.add("active"); btn.setAttribute("aria-selected", "true"); activeKind = btn.dataset.kind || "all"; apply();
         }));
         document.querySelectorAll(".ha-pill").forEach((btn) => btn.addEventListener("click", () => {
           document.querySelectorAll(".ha-pill").forEach((b) => b.classList.remove("active"));

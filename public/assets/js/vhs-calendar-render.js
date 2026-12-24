@@ -64,12 +64,12 @@ window.createVhsCalendarRender = function createVhsCalendarRender(getSlots) {
                         </button>
                     </div>
                     <div class="vhs-calendar__filters">
-                        <select id="vhs-filter-daytype" class="vhs-calendar__filter-select">
+                        <select id="vhs-filter-daytype" class="vhs-calendar__filter-select" aria-label="${t('vhs.calendar.filter.allDays', 'Filter by day type')}">
                             <option value="all" ${currentFilter.dayType === 'all' ? 'selected' : ''}>${t('vhs.calendar.filter.allDays', 'Alle Tage')}</option>
                             <option value="weekdays" ${currentFilter.dayType === 'weekdays' ? 'selected' : ''}>${t('vhs.calendar.filter.weekdays', 'Nur Wochentage')}</option>
                             <option value="weekend" ${currentFilter.dayType === 'weekend' ? 'selected' : ''}>${t('vhs.calendar.filter.weekend', 'Nur Wochenende')}</option>
                         </select>
-                        <select id="vhs-filter-time" class="vhs-calendar__filter-select">
+                        <select id="vhs-filter-time" class="vhs-calendar__filter-select" aria-label="${t('vhs.calendar.filter.allTimes', 'Filter by time of day')}">
                             <option value="all" ${currentFilter.time === 'all' ? 'selected' : ''}>${t('vhs.calendar.filter.allTimes', 'Alle Zeiten')}</option>
                             <option value="morning" ${currentFilter.time === 'morning' ? 'selected' : ''}>${t('vhs.calendar.filter.morning', 'Vormittag')}</option>
                             <option value="afternoon" ${currentFilter.time === 'afternoon' ? 'selected' : ''}>${t('vhs.calendar.filter.afternoon', 'Nachmittag')}</option>
