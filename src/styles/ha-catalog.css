@@ -160,7 +160,7 @@ input[type="search"].ha-search {
 .ha-pill.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #FFFFFF;
+  color: var(--faserf-on-accent);
 }
 
 .ha-grid {
@@ -234,7 +234,7 @@ input[type="search"].ha-search {
   text-decoration: none; transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
 .ha-btn:hover { border-color: var(--hairline-hover); background: var(--surf-3); }
-.ha-btn--primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+.ha-btn--primary { background: var(--accent); border-color: var(--accent); color: var(--faserf-on-accent); }
 .ha-btn--primary:hover { opacity: 0.92; background: var(--accent); }
 .ha-btn--icon { padding: 0.38rem 0.52rem; margin-left: auto; }
 .ha-empty { text-align: center; padding: var(--sp-12) var(--sp-4); color: var(--ink-muted); }

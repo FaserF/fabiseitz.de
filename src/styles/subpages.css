@@ -181,7 +181,7 @@ a.cv__info-value { color: var(--accent-text); }
   font-weight: 600;
   cursor: pointer;
 }
-.github-filter-btn.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+.github-filter-btn.active { background: var(--accent); border-color: var(--accent); color: var(--faserf-on-accent); }
 .github-projects__loading, .github-cv__loading, .github-projects__error, .github-cv__error, .github-activity__loading, .github-activity__error, .github-activity__empty {
   text-align: center;
   padding: var(--sp-8) var(--sp-4);

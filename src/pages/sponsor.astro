@@ -31,24 +31,23 @@ import GlassCard from "@faserf/astro-ui/components/GlassCard.astro";
 
       <div class="faserf-bento faserf-bento--3">
         <GlassCard class="faserf-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:0.85rem;">
-            <span style="font-size:1.25rem;font-weight:800;">GitHub Sponsors</span>
-            <span class="faserf-status-badge" style="color:var(--faserf-accent-text,var(--faserf-accent));border-color:color-mix(in srgb,var(--faserf-accent) 40%,transparent);" data-i18n="sponsor.badgeRecommended">
+          <div class="sponsor-card__head">
+            <span class="sponsor-card__name">GitHub Sponsors</span>
+            <span class="faserf-status-badge sponsor-badge--accent" data-i18n="sponsor.badgeRecommended">
               Empfohlen · 0%
             </span>
           </div>
-          <p style="margin:0 0 0.65rem;font-size:0.82rem;font-weight:700;color:light-dark(#047857,#34d399);" data-i18n="sponsor.github.fee">
+          <p class="sponsor-card__fee sponsor-card__fee--ok" data-i18n="sponsor.github.fee">
             Gebühren: 0% (GitHub übernimmt Stripe-Gebühren — 100% kommen an)
           </p>
-          <p style="margin:0 0 1.25rem;color:var(--faserf-text-secondary);font-size:0.94rem;line-height:1.6;" data-i18n="sponsor.github.desc">
+          <p class="sponsor-card__desc" data-i18n="sponsor.github.desc">
             Einmalig oder monatlich direkt über GitHub. Ideal für wiederkehrende Unterstützung ohne Umwege.
           </p>
           <a
             href="https://github.com/sponsors/FaserF"
             target="_blank"
             rel="noopener noreferrer"
-            class="faserf-btn faserf-btn--primary"
-            style="width:100%;"
+            class="faserf-btn faserf-btn--primary sponsor-card__cta"
             data-i18n="sponsor.github.cta"
           >
             ♥ Über GitHub sponsern ↗
@@ -56,24 +55,23 @@ import GlassCard from "@faserf/astro-ui/components/GlassCard.astro";
         </GlassCard>
 
         <GlassCard class="faserf-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:0.85rem;">
-            <span style="font-size:1.25rem;font-weight:800;">PayPal</span>
-            <span class="faserf-status-badge" style="color:light-dark(#047857,#34d399);border-color:color-mix(in srgb,light-dark(#047857,#34d399) 40%,transparent);" data-i18n="sponsor.badgePaypal">
+          <div class="sponsor-card__head">
+            <span class="sponsor-card__name">PayPal</span>
+            <span class="faserf-status-badge sponsor-badge--ok" data-i18n="sponsor.badgePaypal">
               Einmalig · 0% F&amp;F
             </span>
           </div>
-          <p style="margin:0 0 0.65rem;font-size:0.82rem;font-weight:700;color:light-dark(#047857,#34d399);" data-i18n="sponsor.paypal.fee">
+          <p class="sponsor-card__fee sponsor-card__fee--ok" data-i18n="sponsor.paypal.fee">
             Gebühren: 0% via Freunde &amp; Familie in EUR (sonst ca. 2,49% + 0,35 €)
           </p>
-          <p style="margin:0 0 1.25rem;color:var(--faserf-text-secondary);font-size:0.94rem;line-height:1.6;" data-i18n="sponsor.paypal.desc">
+          <p class="sponsor-card__desc" data-i18n="sponsor.paypal.desc">
             Schnelle, unkomplizierte Einmalspende per PayPal.Me — direkt ohne Registrierung bei einer Plattform.
           </p>
           <a
             href="https://paypal.me/FaserF"
             target="_blank"
             rel="noopener noreferrer"
-            class="faserf-btn faserf-btn--ghost"
-            style="width:100%;"
+            class="faserf-btn faserf-btn--ghost sponsor-card__cta"
             data-i18n="sponsor.paypal.cta"
           >
             Mit PayPal unterstützen ↗
@@ -81,22 +79,21 @@ import GlassCard from "@faserf/astro-ui/components/GlassCard.astro";
         </GlassCard>
 
         <GlassCard class="faserf-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:0.85rem;">
-            <span style="font-size:1.25rem;font-weight:800;">Ko-fi</span>
+          <div class="sponsor-card__head">
+            <span class="sponsor-card__name">Ko-fi</span>
             <span class="faserf-status-badge" data-i18n="sponsor.badgeZeroFee">0% Plattformgebühr</span>
           </div>
-          <p style="margin:0 0 0.65rem;font-size:0.82rem;font-weight:600;color:light-dark(#92400e,#fbbf24);" data-i18n="sponsor.kofi.fee">
+          <p class="sponsor-card__fee sponsor-card__fee--warn" data-i18n="sponsor.kofi.fee">
             Gebühren: 0% Ko-fi-Gebühr (+ Zahlungsanbieter ca. 2,9% + 0,30 €)
           </p>
-          <p style="margin:0 0 1.25rem;color:var(--faserf-text-secondary);font-size:0.94rem;line-height:1.6;" data-i18n="sponsor.kofi.desc">
+          <p class="sponsor-card__desc" data-i18n="sponsor.kofi.desc">
             Einmalig oder monatlich mit 0% Plattformgebühr — unterstützt Kreditkarte, Apple Pay und PayPal.
           </p>
           <a
             href="https://ko-fi.com/faserf"
             target="_blank"
             rel="noopener noreferrer"
-            class="faserf-btn faserf-btn--ghost"
-            style="width:100%;"
+            class="faserf-btn faserf-btn--ghost sponsor-card__cta"
             data-i18n="sponsor.kofi.cta"
           >
             Auf Ko-fi unterstützen ↗
@@ -104,7 +101,7 @@ import GlassCard from "@faserf/astro-ui/components/GlassCard.astro";
         </GlassCard>
       </div>
 
-      <p class="faserf-footer__ai-note" style="margin-top:1.5rem;" data-i18n="sponsor.feeSummary">
+      <p class="faserf-footer__ai-note sponsor-fee-summary" data-i18n="sponsor.feeSummary">
         Gebühren-Hinweis: Bei GitHub Sponsors (persönlicher Account) und PayPal „Freunde &amp; Familie“ (in EUR/SEPA) fallen 0% Gebühren an — 100% deiner Unterstützung kommen direkt bei mir an. Ko-fi nimmt selbst 0% bei Einmalspenden, es gelten jedoch die üblichen Stripe-/PayPal-Transaktionsgebühren.
       </p>
     </div>
@@ -119,28 +116,28 @@ import GlassCard from "@faserf/astro-ui/components/GlassCard.astro";
 
       <div class="faserf-bento faserf-bento--3">
         <GlassCard class="faserf-card">
-          <h3 style="margin:0 0 0.5rem;font-size:1.1rem;color:var(--accent-text);" data-i18n="sponsor.usage.hardware.title">
+          <h3 class="sponsor-usage__title" data-i18n="sponsor.usage.hardware.title">
             Hardware
           </h3>
-          <p style="margin:0;color:var(--faserf-text-secondary);font-size:0.92rem;line-height:1.6;" data-i18n="sponsor.usage.hardware.desc">
+          <p class="sponsor-usage__desc" data-i18n="sponsor.usage.hardware.desc">
             Server, Testgeräte, Netzwerk- und Smart-Home-Hardware für realistische Tests und Home Assistant Integrationen.
           </p>
         </GlassCard>
 
         <GlassCard class="faserf-card">
-          <h3 style="margin:0 0 0.5rem;font-size:1.1rem;color:var(--accent-text);" data-i18n="sponsor.usage.time.title">
+          <h3 class="sponsor-usage__title" data-i18n="sponsor.usage.time.title">
             Zeit
           </h3>
-          <p style="margin:0;color:var(--faserf-text-secondary);font-size:0.92rem;line-height:1.6;" data-i18n="sponsor.usage.time.desc">
+          <p class="sponsor-usage__desc" data-i18n="sponsor.usage.time.desc">
             Entwicklung neuer Features, Bugfixes, Issue-Bearbeitung, Dokumentation und Community-Support in meiner Freizeit.
           </p>
         </GlassCard>
 
         <GlassCard class="faserf-card">
-          <h3 style="margin:0 0 0.5rem;font-size:1.1rem;color:var(--accent-text);" data-i18n="sponsor.usage.tools.title">
+          <h3 class="sponsor-usage__title" data-i18n="sponsor.usage.tools.title">
             Dev &amp; IT Tools (inkl. AI)
           </h3>
-          <p style="margin:0;color:var(--faserf-text-secondary);font-size:0.92rem;line-height:1.6;" data-i18n="sponsor.usage.tools.desc">
+          <p class="sponsor-usage__desc" data-i18n="sponsor.usage.tools.desc">
             Domains, Hosting, CI/CD-Infrastruktur, Sicherheits- und Entwickler-Tools sowie AI-Assistenz für schnelleren und stabileren Code.
           </p>
         </GlassCard>
@@ -148,3 +145,60 @@ import GlassCard from "@faserf/astro-ui/components/GlassCard.astro";
     </div>
   </section>
 </SiteLayout>
+
+<style>
+  .sponsor-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+  .sponsor-card__name {
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+  .sponsor-badge--accent {
+    color: var(--faserf-accent-text);
+    border-color: color-mix(in oklch, var(--faserf-accent) 40%, transparent);
+  }
+  .sponsor-badge--ok {
+    color: var(--faserf-ok);
+    border-color: color-mix(in oklch, var(--faserf-ok) 40%, transparent);
+  }
+  .sponsor-card__fee {
+    margin: 0 0 0.65rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .sponsor-card__fee--ok {
+    color: var(--faserf-ok);
+  }
+  .sponsor-card__fee--warn {
+    font-weight: 600;
+    color: var(--faserf-warn);
+  }
+  .sponsor-card__desc {
+    margin: 0 0 1.25rem;
+    color: var(--faserf-text-muted);
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+  .sponsor-card__cta {
+    width: 100%;
+  }
+  .sponsor-fee-summary {
+    margin-top: 1.5rem;
+  }
+  .sponsor-usage__title {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+    color: var(--faserf-accent-text);
+  }
+  .sponsor-usage__desc {
+    margin: 0;
+    color: var(--faserf-text-muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+</style>

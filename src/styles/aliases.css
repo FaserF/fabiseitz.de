@@ -1,0 +1,89 @@
+/* Pure alias bridge onto @faserf/tokens v10.0.0 (zero hardcoded hex colors) */
+
+@layer faserf.tokens {
+  :root {
+    --ease-out: var(--faserf-ease-emphasized);
+    --dur-fast: var(--faserf-duration-fast);
+    --dur-base: var(--faserf-duration-base);
+    --dur-slow: var(--faserf-duration-slow);
+
+    --sp-1: var(--faserf-space-2xs);
+    --sp-2: var(--faserf-space-xs);
+    --sp-3: var(--faserf-space-sm);
+    --sp-4: var(--faserf-space-md);
+    --sp-5: 1.25rem;
+    --sp-6: var(--faserf-space-lg);
+    --sp-8: var(--faserf-space-xl);
+    --sp-10: 2.5rem;
+    --sp-12: var(--faserf-space-2xl);
+    --sp-16: var(--faserf-space-3xl);
+
+    --rad-sm: var(--faserf-radius-xs);
+    --rad-md: var(--faserf-radius-sm);
+    --rad-lg: var(--faserf-radius-md);
+    --rad-xl: var(--faserf-radius-lg);
+    --rad-pill: var(--faserf-radius-full);
+
+    --canvas: var(--faserf-bg);
+    --surf-1: var(--faserf-surface);
+    --surf-2: var(--faserf-surface-2);
+    --surf-3: var(--faserf-surface-3);
+
+    --ink: var(--faserf-text);
+    --ink-muted: var(--faserf-text-muted);
+    --ink-subtle: var(--faserf-text-subtle);
+
+    --hairline: var(--faserf-border);
+    --hairline-hover: var(--faserf-border-strong);
+
+    --accent: var(--faserf-accent);
+    --accent-text: var(--faserf-accent-text);
+    --accent-soft: var(--faserf-accent-soft);
+    --accent-border: color-mix(in oklch, var(--faserf-accent) 32%, transparent);
+
+    --ok-fg: var(--faserf-ok);
+    --ok-bg: var(--faserf-ok-soft);
+    --ok-bd: color-mix(in oklch, var(--faserf-ok) 32%, transparent);
+
+    --warn-fg: var(--faserf-warn);
+    --err-fg: var(--faserf-err);
+
+    --flagship-fg: var(--faserf-accent-text);
+    --flagship-bg: var(--faserf-accent-soft);
+    --flagship-bd: color-mix(in oklch, var(--faserf-accent) 32%, transparent);
+
+    --tool-fg: var(--faserf-info);
+    --tool-bg: var(--faserf-info-soft);
+    --tool-bd: color-mix(in oklch, var(--faserf-info) 32%, transparent);
+
+    --container: 72rem;
+    --nav-clearance: 5.5rem;
+    --header-height: 4rem;
+    --first-color: var(--faserf-accent);
+    --color-primary: var(--faserf-accent);
+  }
+
+  html {
+    background-color: var(--faserf-bg);
+    color: var(--faserf-text);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--faserf-bg);
+    background-image: radial-gradient(
+      ellipse 70% 38% at 50% -6%,
+      color-mix(in oklch, var(--faserf-accent) 13%, transparent),
+      transparent 72%
+    );
+    background-repeat: no-repeat;
+    color: var(--faserf-text);
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+  }
+}

@@ -163,17 +163,17 @@ class GitHubWidget {
         const stars = repo.stargazers_count || 0;
         const forks = repo.forks_count || 0;
 
-        // Get language color (common colors)
+        // Get semantic language token color (zero hardcoded hexes)
         const languageColors = {
-            'Python': '#3776ab',
-            'JavaScript': '#f7df1e',
-            'TypeScript': '#3178c6',
-            'HTML': '#e34c26',
-            'CSS': '#1572b6',
-            'Shell': '#89e051',
-            'PowerShell': '#012456',
-            'Dockerfile': '#384d54',
-            'Other': '#6e7681'
+            'Python': 'var(--faserf-info)',
+            'JavaScript': 'var(--faserf-warn)',
+            'TypeScript': 'var(--faserf-accent)',
+            'HTML': 'var(--faserf-err)',
+            'CSS': 'var(--faserf-info)',
+            'Shell': 'var(--faserf-ok)',
+            'PowerShell': 'var(--faserf-accent-text)',
+            'Dockerfile': 'var(--faserf-text-muted)',
+            'Other': 'var(--faserf-text-subtle)'
         };
         const langColor = languageColors[language] || languageColors['Other'];
 
