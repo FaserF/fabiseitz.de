@@ -5,50 +5,43 @@ import HaCatalogCard from "../components/ha/HaCatalogCard.astro";
 import catalogData from "../data/ha-catalog.json";
 import "../styles/ha-catalog.css";
 
-const { stats, categories, integrations, addons, addonsInstallUrl, addonsRepoUrl, generatedAt } = catalogData;
-const allItems = [...integrations, ...addons];
+const { stats, categories, flagships = [], integrations = [], addons = [], tools = [], addonsInstallUrl, addonsRepoUrl, generatedAt } = catalogData;
+const allItems = [...flagships, ...integrations, ...addons, ...tools];
 const formattedDate = generatedAt ? new Date(generatedAt).toISOString().slice(0, 10) : "";
 ---
 
 <SiteLayout
-  title="Home Assistant Integrations & Add-ons — Fabian Seitz (FaserF)"
-  description="Dynamic overview of all active Home Assistant custom integrations and add-ons by Fabian Seitz (FaserF), with one-click install links, documentation, search, and category filters."
+  title="Projects & Home Assistant Ecosystem Hub — Fabian Seitz (FaserF)"
+  description="Unified FaserF catalog featuring flagship apps & platforms, Home Assistant integrations, Supervisor add-ons, tools, plugins, live demos, and docs."
   canonical="https://fabiseitz.de/ha"
 >
   <section class="ha-catalog section" id="ha-catalog">
     <div class="ha-hero">
       <div class="ha-hero__badge">
         <FabIcon name="home" />
-        <span data-i18n="haPage.badge">Home Assistant Ecosystem</span>
+        <span data-i18n="haPage.badge">Projects &amp; Home Assistant Ecosystem</span>
       </div>
       <h1 class="section-title ha-hero__title" data-i18n="haPage.title">
-        Home Assistant Integrations &amp; Add-ons
+        FaserF Projects &amp; Home Assistant Hub
       </h1>
       <p class="section-description ha-hero__desc" data-i18n="haPage.description">
-        All active custom integrations and Supervisor add-ons by FaserF — with one-click installation, documentation, and live filtering.
+        All flagship apps, Home Assistant integrations, Supervisor add-ons, and developer tools — with live demos, complete docs, and one-click installation.
       </p>
 
-      <div class="ha-stats">
-        <div class="ha-stat">
-          <span class="ha-stat__num">{stats.total}</span>
-          <span class="ha-stat__label" data-i18n="haPage.stats.total">Projects</span>
-        </div>
-        <div class="ha-stat">
-          <span class="ha-stat__num">{stats.integrations}</span>
-          <span class="ha-stat__label" data-i18n="haPage.stats.integrations">Integrations</span>
-        </div>
-        <div class="ha-stat">
-          <span class="ha-stat__num">{stats.addons}</span>
-          <span class="ha-stat__label" data-i18n="haPage.stats.addons">Add-ons</span>
-        </div>
-        <div class="ha-stat">
-          <span class="ha-stat__num">{stats.categories}</span>
-          <span class="ha-stat__label" data-i18n="haPage.stats.categories">Categories</span>
-        </div>
+      <div class="ha-stats ha-stats--5">
+        <div class="ha-stat"><span class="ha-stat__num">{stats.total}</span><span class="ha-stat__label" data-i18n="haPage.stats.total">Projects</span></div>
+        <div class="ha-stat"><span class="ha-stat__num">{stats.flagships}</span><span class="ha-stat__label" data-i18n="haPage.stats.flagships">Flagships</span></div>
+        <div class="ha-stat"><span class="ha-stat__num">{stats.integrations}</span><span class="ha-stat__label" data-i18n="haPage.stats.integrations">Integrations</span></div>
+        <div class="ha-stat"><span class="ha-stat__num">{stats.addons}</span><span class="ha-stat__label" data-i18n="haPage.stats.addons">Add-ons</span></div>
+        <div class="ha-stat"><span class="ha-stat__num">{stats.tools}</span><span class="ha-stat__label" data-i18n="haPage.stats.tools">Tools</span></div>
       </div>
 
       <div class="ha-hero__actions">
-        <a href={addonsInstallUrl} target="_blank" rel="noopener noreferrer" class="button">
+        <a href="https://faserf.github.io/hassio-addons/demo/" target="_blank" rel="noopener noreferrer" class="button">
+          <FabIcon name="cube" />
+          <span data-i18n="haPage.appStoreBtn">Open HA App Store Demo</span>
+        </a>
+        <a href={addonsInstallUrl} target="_blank" rel="noopener noreferrer" class="button button--ghost">
           <FabIcon name="plus" />
           <span data-i18n="haPage.addRepoBtn">Add Add-ons Repository to HA</span>
         </a>
@@ -58,53 +51,37 @@ const formattedDate = generatedAt ? new Date(generatedAt).toISOString().slice(0,
         </a>
       </div>
       {formattedDate && (
-        <p class="ha-updated">
-          <span data-i18n="haPage.updatedLabel">Catalog updated:</span> {formattedDate}
-        </p>
+        <p class="ha-updated"><span data-i18n="haPage.updatedLabel">Catalog updated:</span> {formattedDate}</p>
       )}
     </div>
 
     <div class="ha-controls">
       <div class="ha-search-wrap">
         <FabIcon name="search" />
-        <input
-          type="search"
-          id="ha-search"
-          class="ha-search"
-          placeholder="Search integrations & add-ons..."
-          data-i18n-placeholder="haPage.searchPlaceholder"
-        />
+        <input type="search" id="ha-search" class="ha-search" placeholder="Search apps, integrations, add-ons & tools..." data-i18n-placeholder="haPage.searchPlaceholder" />
       </div>
 
       <div class="ha-tabs" role="tablist" aria-label="Project type filter">
-        <button class="ha-tab active" data-kind="all">
-          <span data-i18n="haPage.filterAll">All</span> ({stats.total})
-        </button>
-        <button class="ha-tab" data-kind="integration">
-          <span data-i18n="haPage.filterIntegrations">Integrations</span> ({stats.integrations})
-        </button>
-        <button class="ha-tab" data-kind="addon">
-          <span data-i18n="haPage.filterAddons">Add-ons</span> ({stats.addons})
-        </button>
+        <button class="ha-tab active" data-kind="all"><span data-i18n="haPage.filterAll">All Projects</span> ({stats.total})</button>
+        <button class="ha-tab" data-kind="flagship"><span data-i18n="haPage.filterFlagships">Flagship Apps &amp; Platforms</span> ({stats.flagships})</button>
+        <button class="ha-tab" data-kind="integration"><span data-i18n="haPage.filterIntegrations">HA Integrations</span> ({stats.integrations})</button>
+        <button class="ha-tab" data-kind="addon"><span data-i18n="haPage.filterAddons">HA Apps / Add-ons</span> ({stats.addons})</button>
+        <button class="ha-tab" data-kind="tool"><span data-i18n="haPage.filterTools">Tools &amp; Plugins</span> ({stats.tools})</button>
       </div>
 
       <div class="ha-categories" id="ha-categories">
         <button class="ha-pill active" data-category="all" data-i18n="haPage.allCategories">All Categories</button>
-        {categories.map((cat) => (
-          <button class="ha-pill" data-category={cat}>{cat}</button>
-        ))}
+        {categories.map((cat) => <button class="ha-pill" data-category={cat}>{cat}</button>)}
       </div>
     </div>
 
     <div class="ha-grid" id="ha-grid">
-      {allItems.map((item) => (
-        <HaCatalogCard item={item} />
-      ))}
+      {allItems.map((item) => <HaCatalogCard item={item} />)}
     </div>
 
     <div class="ha-empty" id="ha-empty" style="display: none;">
       <FabIcon name="search" />
-      <p data-i18n="haPage.noResults">No matching integrations or add-ons found.</p>
+      <p data-i18n="haPage.noResults">No matching projects found.</p>
     </div>
 
     <div class="github__back">
@@ -114,22 +91,18 @@ const formattedDate = generatedAt ? new Date(generatedAt).toISOString().slice(0,
 
   <script is:inline>
     (() => {
-      const initHaCatalog = () => {
+      const init = () => {
         const searchEl = document.getElementById("ha-search");
         const gridEl = document.getElementById("ha-grid");
         const emptyEl = document.getElementById("ha-empty");
         if (!searchEl || !gridEl) return;
-
-        let activeKind = "all";
-        let activeCategory = "all";
+        let activeKind = "all", activeCategory = "all";
         const cards = Array.from(gridEl.querySelectorAll(".ha-card"));
-
-        const applyFilter = () => {
+        const apply = () => {
           const q = (searchEl.value || "").trim().toLowerCase();
           let visible = 0;
           for (const card of cards) {
-            const show =
-              (activeKind === "all" || card.dataset.kind === activeKind) &&
+            const show = (activeKind === "all" || card.dataset.kind === activeKind) &&
               (activeCategory === "all" || card.dataset.category === activeCategory) &&
               (!q || (card.dataset.search || "").includes(q));
             card.style.display = show ? "" : "none";
@@ -137,32 +110,18 @@ const formattedDate = generatedAt ? new Date(generatedAt).toISOString().slice(0,
           }
           if (emptyEl) emptyEl.style.display = visible === 0 ? "block" : "none";
         };
-
-        searchEl.addEventListener("input", applyFilter);
-        document.querySelectorAll(".ha-tab").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            document.querySelectorAll(".ha-tab").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            activeKind = btn.dataset.kind || "all";
-            applyFilter();
-          });
-        });
-        document.querySelectorAll(".ha-pill").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            document.querySelectorAll(".ha-pill").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            activeCategory = btn.dataset.category || "all";
-            applyFilter();
-          });
-        });
+        searchEl.addEventListener("input", apply);
+        document.querySelectorAll(".ha-tab").forEach((btn) => btn.addEventListener("click", () => {
+          document.querySelectorAll(".ha-tab").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active"); activeKind = btn.dataset.kind || "all"; apply();
+        }));
+        document.querySelectorAll(".ha-pill").forEach((btn) => btn.addEventListener("click", () => {
+          document.querySelectorAll(".ha-pill").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active"); activeCategory = btn.dataset.category || "all"; apply();
+        }));
       };
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initHaCatalog);
-      } else {
-        initHaCatalog();
-      }
-      document.addEventListener("astro:page-load", initHaCatalog);
+      document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
+      document.addEventListener("astro:page-load", init);
     })();
   </script>
 </SiteLayout>

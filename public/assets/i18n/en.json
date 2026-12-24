@@ -88,6 +88,26 @@
         "title": "Smart Home Launcher",
         "description": "Open-source Google TV-style launcher for Android TV, phones & Windows with native media hubs and HA MQTT"
       },
+      "haopenwrt": {
+        "title": "ha-openwrt",
+        "description": "Monitor and control OpenWrt routers, mesh APs, Wi-Fi SSIDs, clients, and WoL in Home Assistant"
+      },
+      "hadb": {
+        "title": "ha-db_infoscreen",
+        "description": "Live Deutsche Bahn departures, delays, platform changes, and infoscreen cards for Home Assistant"
+      },
+      "hawhatsapp": {
+        "title": "ha-whatsapp",
+        "description": "Send WhatsApp messages, buttons, polls, and auto-replies directly from Home Assistant"
+      },
+      "solumati": {
+        "title": "Solumati",
+        "description": "Self-hosted platform and custom community automation solution"
+      },
+      "tclhub": {
+        "title": "TCL Firmware Hub",
+        "description": "Automated TCL Android TV / Google TV firmware tracker & documentation hub"
+      },
       "switchcraft": {
         "title": "SwitchCraft",
         "description": "Comprehensive packaging assistant for IT professionals - streamlines the entire application packaging workflow"
@@ -812,26 +832,33 @@
     }
   },
   "haPage": {
-    "badge": "Home Assistant Ecosystem",
-    "title": "Home Assistant Integrations & Add-ons",
-    "description": "All active custom integrations and Supervisor add-ons by FaserF — with one-click installation, interactive Astro Starlight documentation, and live filtering.",
+    "badge": "Projects & Home Assistant Ecosystem",
+    "title": "FaserF Projects & Home Assistant Hub",
+    "description": "All flagship apps, Home Assistant integrations, Supervisor add-ons, and developer tools — with live demos, complete docs, and one-click installation.",
     "stats": {
       "total": "Projects",
+      "flagships": "Flagships",
       "integrations": "Integrations",
       "addons": "Add-ons",
+      "tools": "Tools",
       "categories": "Categories"
     },
+    "appStoreBtn": "Open HA App Store Demo",
     "addRepoBtn": "Add Add-ons Repository to HA",
     "updatedLabel": "Catalog updated:",
-    "searchPlaceholder": "Search integrations & add-ons...",
-    "filterAll": "All",
-    "filterIntegrations": "Integrations",
-    "filterAddons": "Add-ons",
+    "searchPlaceholder": "Search apps, integrations, add-ons & tools...",
+    "filterAll": "All Projects",
+    "filterFlagships": "Flagship Apps & Platforms",
+    "filterIntegrations": "HA Integrations",
+    "filterAddons": "HA Apps / Add-ons",
+    "filterTools": "Tools & Plugins",
     "allCategories": "All Categories",
     "installIntegration": "Add in HACS",
     "installAddon": "Add Repo",
+    "demoBtn": "Demo",
+    "websiteBtn": "Site",
     "docsBtn": "Docs",
-    "noResults": "No matching integrations or add-ons found."
+    "noResults": "No matching projects found."
   },
   "pwa": {
     "installTitle": "Install this app for faster access",

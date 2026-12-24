@@ -5,12 +5,18 @@ import SkillBar from "../components/SkillBar.astro";
 import ContactFormCard from "@faserf/astro-ui/components/ContactFormCard.astro";
 
 const projects = [
-  { href: "https://github.com/FaserF/smarthome-launcher", icon: "tv", key: "smarthomelauncher", title: "Smart Home Launcher", desc: "Open-source Google TV-style launcher for Android TV, phones & Windows with native media hubs and HA MQTT" },
-  { href: "https://get.aegisbot.fabiseitz.de", icon: "bot", key: "aegisbot", title: "AegisBot", desc: "Telegram moderation bot with AI/RAG FAQ, federation, and Home Assistant integration" },
-  { href: "/ha", icon: "home", key: "homeassistant", title: "Home Assistant", desc: "Custom integrations and Supervisor add-ons for Home Assistant", external: false },
-  { href: "https://github.com/faneX-ID/faneX-ID", icon: "shield-check", key: "fanexid", title: "faneX-ID", desc: "Identity Management System connecting HR data (SAP) with IT infrastructure (AD, Entra ID)" },
-  { href: "https://github.com/FaserF/ShieldDNS", icon: "shield", key: "shielddns", title: "ShieldDNS", desc: "Lightweight, privacy-focused DNS-over-TLS (DoT) proxy" },
-  { href: "https://github.com/FaserF", icon: "github", key: "more", title: "More Projects", desc: "Explore more open-source repositories on GitHub" },
+  { href: "https://faserf.github.io/smarthome-launcher/", demo: "https://faserf.github.io/smarthome-launcher/demo/", docs: "https://faserf.github.io/smarthome-launcher/docs/", icon: "tv", key: "smarthomelauncher", title: "Smart Home Launcher", desc: "Google TV-style launcher for Android TV, phones & Windows with Core-6 virtual apps, media hubs, and HA MQTT" },
+  { href: "https://get.aegisbot.fabiseitz.de", demo: "https://get.aegisbot.fabiseitz.de/demo/", docs: "https://get.aegisbot.fabiseitz.de/docs/", icon: "bot", key: "aegisbot", title: "AegisBot", desc: "Telegram moderation bot with AI/RAG FAQ, federation, 1-click MissRose migration, and Home Assistant integration" },
+  { href: "https://faserf.github.io/hassio-addons/", demo: "https://faserf.github.io/hassio-addons/demo/", docs: "/ha", icon: "cube", key: "homeassistant", title: "HA Ecosystem & App Store", desc: "35 custom integrations & 31 multi-arch Supervisor apps with YAML configurator and live Ingress previews" },
+  { href: "https://faserf.github.io/ha-openwrt/", demo: "https://faserf.github.io/ha-openwrt/demo/", docs: "https://faserf.github.io/ha-openwrt/docs/", icon: "cog", key: "haopenwrt", title: "ha-openwrt", desc: "Monitor and control OpenWrt routers, mesh APs, Wi-Fi SSIDs, clients, and WoL in Home Assistant" },
+  { href: "https://faserf.github.io/ha-db_infoscreen/", demo: "https://faserf.github.io/ha-db_infoscreen/demo/", docs: "https://faserf.github.io/ha-db_infoscreen/docs/", icon: "calendar", key: "hadb", title: "ha-db_infoscreen", desc: "Live Deutsche Bahn departures, delays, platform changes, and infoscreen cards for Home Assistant" },
+  { href: "https://faserf.github.io/ha-whatsapp/", demo: "https://faserf.github.io/ha-whatsapp/demo/", docs: "https://faserf.github.io/ha-whatsapp/docs/", icon: "telegram", key: "hawhatsapp", title: "ha-whatsapp", desc: "Send WhatsApp messages, buttons, polls, and auto-replies directly from Home Assistant" },
+  { href: "https://switchcraft.fabiseitz.de", docs: "https://github.com/FaserF/SwitchCraft", icon: "code", key: "switchcraft", title: "SwitchCraft", desc: "Cross-platform application packaging assistant automating installers and Intune workflows" },
+  { href: "https://solumati.fabiseitz.de", docs: "https://github.com/FaserF/Solumati", icon: "users", key: "solumati", title: "Solumati", desc: "Self-hosted platform and custom community automation solution" },
+  { href: "https://fanex-id.fabiseitz.de", docs: "https://fanex-id.github.io/", icon: "shield-check", key: "fanexid", title: "faneX-ID", desc: "Identity Management System connecting HR data (SAP) with AD and Microsoft Entra ID" },
+  { href: "https://faserf.github.io/ShieldDNS/", docs: "https://github.com/FaserF/ShieldDNS", icon: "shield", key: "shielddns", title: "ShieldDNS", desc: "Lightweight, privacy-focused DNS-over-HTTPS (DoH) and DoT proxy" },
+  { href: "https://faserf.github.io/TCL-Discussion-Telegram/", docs: "https://github.com/FaserF/TCL-Discussion-Telegram", icon: "tv", key: "tclhub", title: "TCL Firmware Hub", desc: "Automated TCL Android TV / Google TV firmware tracker & documentation hub" },
+  { href: "/ha", docs: "https://github.com/FaserF", icon: "github", key: "more", title: "All 81 Projects", desc: "Browse flagships, HA integrations, add-ons, tools, and Jellyfin plugins", external: false },
 ];
 
 const skills = [
@@ -114,16 +120,16 @@ const skills = [
     <p class="section-description" data-i18n="work.description" data-reveal>Selected open-source and personal engineering projects.</p>
     <div class="work__container bd-grid">
       {projects.map((p) => (
-        <a
-          href={p.href}
-          target={p.external === false ? undefined : "_blank"}
-          rel={p.external === false ? undefined : "noopener noreferrer"}
-          class="project-card"
-        >
+        <div class="project-card">
           <FabIcon name={p.icon} class="project-icon" />
           <h3 class="project-title" data-i18n={`work.projects.${p.key}.title`}>{p.title}</h3>
           <p class="project-description" data-i18n={`work.projects.${p.key}.description`}>{p.desc}</p>
-        </a>
+          <div class="project-card__links">
+            <a href={p.href} target={p.external === false ? undefined : "_blank"} rel={p.external === false ? undefined : "noopener noreferrer"} class="project-pill">Website</a>
+            {p.demo && <a href={p.demo} target="_blank" rel="noopener noreferrer" class="project-pill project-pill--demo">Live Demo</a>}
+            {p.docs && <a href={p.docs} target={p.docs.startsWith("/") ? undefined : "_blank"} rel={p.docs.startsWith("/") ? undefined : "noopener noreferrer"} class="project-pill">Docs</a>}
+          </div>
+        </div>
       ))}
     </div>
   </section>

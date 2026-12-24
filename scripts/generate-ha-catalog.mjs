@@ -12,6 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { FLAGSHIP_PROJECTS, TOOL_PROJECTS, HA_DEMO_LINKS } from "../src/data/ecosystem-projects.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -290,6 +291,7 @@ async function fetchAddons(token) {
     const key = dir.name.toLowerCase();
     const category = ADDON_CATEGORY_MAP[key] || ADDON_CATEGORY_MAP[slug.toLowerCase()] || "Tools & Utilities";
 
+    const demoMeta = HA_DEMO_LINKS[slug] || {};
     items.push({
       id: `addon:${dir.name}`,
       kind: "addon",
@@ -304,7 +306,9 @@ async function fetchAddons(token) {
       stage: String(cfg.stage || "stable"),
       ingress: Boolean(cfg.ingress),
       repoUrl: `https://github.com/${ADDONS_REPO}/tree/${branch}/${dir.name}`,
-      docsUrl: `https://github.com/${ADDONS_REPO}/blob/${branch}/${dir.name}/DOCS.md`,
+      websiteUrl: demoMeta.websiteUrl || `https://faserf.github.io/hassio-addons/docs/addons/${slug}/`,
+      demoUrl: "https://faserf.github.io/hassio-addons/demo/",
+      docsUrl: `https://faserf.github.io/hassio-addons/docs/addons/${slug}/`,
       iconUrl: `https://raw.githubusercontent.com/${ADDONS_REPO}/${branch}/${dir.name}/icon.png`,
       logoUrl: `https://raw.githubusercontent.com/${ADDONS_REPO}/${branch}/${dir.name}/logo.png`,
       installUrl: `https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2F${encodeURIComponent(ADDONS_REPO)}`,
@@ -331,8 +335,19 @@ async function main() {
       fetchAddons(token),
     ]);
 
+    const enrichedIntegrations = integrations.map((i) => ({
+      ...i,
+      ...(HA_DEMO_LINKS[i.slug] || {}),
+      websiteUrl: HA_DEMO_LINKS[i.slug]?.websiteUrl || i.docsUrl || i.repoUrl,
+    }));
+
     const categories = [
-      ...new Set([...integrations.map((i) => i.category), ...addons.map((a) => a.category)]),
+      ...new Set([
+        ...FLAGSHIP_PROJECTS.map((p) => p.category),
+        ...enrichedIntegrations.map((i) => i.category),
+        ...addons.map((a) => a.category),
+        ...TOOL_PROJECTS.map((t) => t.category),
+      ]),
     ].sort((a, b) => a.localeCompare(b, "en"));
 
     const payload = {
@@ -340,14 +355,18 @@ async function main() {
       addonsRepoUrl: `https://github.com/${ADDONS_REPO}`,
       addonsInstallUrl: `https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2F${encodeURIComponent(ADDONS_REPO)}`,
       stats: {
-        total: integrations.length + addons.length,
-        integrations: integrations.length,
+        total: FLAGSHIP_PROJECTS.length + enrichedIntegrations.length + addons.length + TOOL_PROJECTS.length,
+        flagships: FLAGSHIP_PROJECTS.length,
+        integrations: enrichedIntegrations.length,
         addons: addons.length,
+        tools: TOOL_PROJECTS.length,
         categories: categories.length,
       },
       categories,
-      integrations,
+      flagships: FLAGSHIP_PROJECTS,
+      integrations: enrichedIntegrations,
       addons,
+      tools: TOOL_PROJECTS,
     };
 
     fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });

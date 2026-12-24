@@ -3,10 +3,12 @@
   "addonsRepoUrl": "https://github.com/FaserF/hassio-addons",
   "addonsInstallUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
   "stats": {
-    "total": 66,
+    "total": 81,
+    "flagships": 8,
     "integrations": 35,
     "addons": 31,
-    "categories": 19
+    "tools": 7,
+    "categories": 20
   },
   "categories": [
     "AI & Automation",
@@ -25,9 +27,128 @@
     "Productivity",
     "Security & Network",
     "Shopping & Food",
+    "Smart Home & Media",
     "Smart Home & Services",
     "Tools & Utilities",
     "Web Servers"
+  ],
+  "flagships": [
+    {
+      "id": "flagship:smarthome-launcher",
+      "kind": "flagship",
+      "name": "Smart Home Launcher",
+      "slug": "smarthome-launcher",
+      "repo": "FaserF/smarthome-launcher",
+      "description": "Open-source Google TV-style launcher for Android TV, phones & Windows with Core-6 virtual apps, media hubs, and HA MQTT.",
+      "category": "Smart Home & Media",
+      "websiteUrl": "https://faserf.github.io/smarthome-launcher/",
+      "demoUrl": "https://faserf.github.io/smarthome-launcher/demo/",
+      "docsUrl": "https://faserf.github.io/smarthome-launcher/docs/",
+      "repoUrl": "https://github.com/FaserF/smarthome-launcher",
+      "installUrl": "https://github.com/FaserF/smarthome-launcher/releases",
+      "icon": "tv"
+    },
+    {
+      "id": "flagship:aegisbot",
+      "kind": "flagship",
+      "name": "AegisBot",
+      "slug": "aegisbot",
+      "repo": "FaserF/AegisBot",
+      "description": "Telegram moderation bot with AI/RAG FAQ, federation, 1-click MissRose migration, web dashboard, and Home Assistant integration.",
+      "category": "AI & Automation",
+      "websiteUrl": "https://get.aegisbot.fabiseitz.de",
+      "demoUrl": "https://get.aegisbot.fabiseitz.de/demo/",
+      "docsUrl": "https://get.aegisbot.fabiseitz.de/docs/",
+      "repoUrl": "https://github.com/FaserF/AegisBot",
+      "installUrl": "https://get.aegisbot.fabiseitz.de",
+      "stage": "WIP",
+      "icon": "bot"
+    },
+    {
+      "id": "flagship:hassio-addons",
+      "kind": "flagship",
+      "name": "Home Assistant App Store",
+      "slug": "hassio-addons",
+      "repo": "FaserF/hassio-addons",
+      "description": "Curated multi-arch Home Assistant apps / Supervisor add-ons collection with interactive YAML configurator and live Ingress previews.",
+      "category": "Smart Home & Services",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/",
+      "repoUrl": "https://github.com/FaserF/hassio-addons",
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "icon": "cube"
+    },
+    {
+      "id": "flagship:switchcraft",
+      "kind": "flagship",
+      "name": "SwitchCraft",
+      "slug": "switchcraft",
+      "repo": "FaserF/SwitchCraft",
+      "description": "Cross-platform application packaging assistant for IT professionals automating installers, silent flags, and Intune workflows.",
+      "category": "Developer Tools",
+      "websiteUrl": "https://switchcraft.fabiseitz.de",
+      "docsUrl": "https://switchcraft.fabiseitz.de",
+      "repoUrl": "https://github.com/FaserF/SwitchCraft",
+      "installUrl": "https://github.com/FaserF/SwitchCraft/releases",
+      "icon": "cog"
+    },
+    {
+      "id": "flagship:solumati",
+      "kind": "flagship",
+      "name": "Solumati",
+      "slug": "solumati",
+      "repo": "FaserF/Solumati",
+      "description": "Self-hosted platform and custom community automation solution built by FaserF.",
+      "category": "Productivity",
+      "websiteUrl": "https://solumati.fabiseitz.de",
+      "docsUrl": "https://solumati.fabiseitz.de",
+      "repoUrl": "https://github.com/FaserF/Solumati",
+      "installUrl": "https://solumati.fabiseitz.de",
+      "icon": "code"
+    },
+    {
+      "id": "flagship:fanex-id",
+      "kind": "flagship",
+      "name": "faneX-ID",
+      "slug": "fanex-id",
+      "repo": "faneX-ID/faneX-ID",
+      "description": "Identity Management architecture connecting enterprise HR data (SAP) with Active Directory and Microsoft Entra ID.",
+      "category": "Security & Network",
+      "websiteUrl": "https://fanex-id.fabiseitz.de",
+      "docsUrl": "https://fanex-id.github.io/",
+      "repoUrl": "https://github.com/faneX-ID/faneX-ID",
+      "installUrl": "https://fanex-id.github.io/",
+      "icon": "shield-check"
+    },
+    {
+      "id": "flagship:shielddns",
+      "kind": "flagship",
+      "name": "ShieldDNS",
+      "slug": "shielddns",
+      "repo": "FaserF/ShieldDNS",
+      "description": "Lightweight, privacy-focused DNS-over-HTTPS (DoH) and DNS-over-TLS (DoT) proxy and filtering service.",
+      "category": "Security & Network",
+      "websiteUrl": "https://faserf.github.io/ShieldDNS/",
+      "docsUrl": "https://faserf.github.io/ShieldDNS/",
+      "repoUrl": "https://github.com/FaserF/ShieldDNS",
+      "installUrl": "https://github.com/FaserF/ShieldDNS/releases",
+      "icon": "shield"
+    },
+    {
+      "id": "flagship:tcl-hub",
+      "kind": "flagship",
+      "name": "TCL Firmware & Community Hub",
+      "slug": "tcl-discussion-telegram",
+      "repo": "FaserF/TCL-Discussion-Telegram",
+      "description": "Automated TCL Android TV / Google TV firmware tracker & documentation hub (45,000+ channel, 17,000+ group members).",
+      "category": "Media & Entertainment",
+      "websiteUrl": "https://faserf.github.io/TCL-Discussion-Telegram/",
+      "docsUrl": "https://faserf.github.io/TCL-Discussion-Telegram/",
+      "repoUrl": "https://github.com/FaserF/TCL-Discussion-Telegram",
+      "installUrl": "https://t.me/tclupdates",
+      "icon": "telegram"
+    }
   ],
   "integrations": [
     {
@@ -57,7 +178,8 @@
         "home-assistant",
         "moderation",
         "telegram"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-aegisbot/"
     },
     {
       "id": "int:ha-agy-headless",
@@ -85,7 +207,8 @@
         "custom-integration",
         "hacs",
         "home-assistant"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-agy-headless/"
     },
     {
       "id": "int:ha-boulderwelt",
@@ -114,7 +237,8 @@
         "fitness",
         "hacs",
         "home-assistant"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-boulderwelt/"
     },
     {
       "id": "int:ha-chefkoch",
@@ -143,7 +267,8 @@
         "hacs",
         "home-assistant",
         "recipes"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-chefkoch/"
     },
     {
       "id": "int:ha-cloudflare",
@@ -172,7 +297,8 @@
         "hacs",
         "home-assistant",
         "networking"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-cloudflare/"
     },
     {
       "id": "int:ha-crunchyroll",
@@ -201,7 +327,8 @@
         "hacs",
         "home-assistant",
         "media"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-crunchyroll/"
     },
     {
       "id": "int:ha-db_infoscreen",
@@ -217,7 +344,7 @@
       "stars": 100,
       "updatedAt": "2026-12-23T08:28:50Z",
       "repoUrl": "https://github.com/FaserF/ha-db_infoscreen",
-      "docsUrl": "https://faserf.github.io/ha-db_infoscreen/",
+      "docsUrl": "https://faserf.github.io/ha-db_infoscreen/docs/",
       "faqUrl": "",
       "hasPages": true,
       "installUrl": "https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-db_infoscreen&category=integration",
@@ -230,7 +357,9 @@
         "home-assistant",
         "public-transit",
         "train"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-db_infoscreen/",
+      "demoUrl": "https://faserf.github.io/ha-db_infoscreen/demo/"
     },
     {
       "id": "int:ha-dieliga",
@@ -259,7 +388,8 @@
         "home-assistant",
         "rankings",
         "sports"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-dieliga/"
     },
     {
       "id": "int:ha-drillisch",
@@ -290,7 +420,8 @@
         "mobile",
         "simde",
         "winsim"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-drillisch/"
     },
     {
       "id": "int:ha-eversports",
@@ -319,7 +450,8 @@
         "fitness",
         "hacs",
         "home-assistant"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-eversports/"
     },
     {
       "id": "int:ha-finance-hub",
@@ -352,7 +484,8 @@
         "psd2",
         "traderepublic",
         "trading212"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-finance-hub/"
     },
     {
       "id": "int:ha-foodsharing",
@@ -381,7 +514,8 @@
         "hacs",
         "home-assistant",
         "sustainability"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-foodsharing/"
     },
     {
       "id": "int:ha-gamesfree",
@@ -412,7 +546,8 @@
         "hacs",
         "home-assistant",
         "steam"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-gamesfree/"
     },
     {
       "id": "int:ha-googlehome",
@@ -441,7 +576,8 @@
         "home-assistant",
         "nest",
         "smart-speaker"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-googlehome/"
     },
     {
       "id": "int:ha-grocery-deals",
@@ -474,7 +610,8 @@
         "lidl",
         "norma",
         "rewe"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-grocery-deals/"
     },
     {
       "id": "int:ha-sentinel",
@@ -504,7 +641,8 @@
         "home-assistant",
         "logging",
         "security"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-sentinel/"
     },
     {
       "id": "int:ha-headscale",
@@ -534,7 +672,8 @@
         "networking",
         "tailscale",
         "vpn"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-headscale/"
     },
     {
       "id": "int:ha-hermes-agent",
@@ -562,7 +701,8 @@
         "hacs",
         "hermes-agent",
         "home-assistant"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-hermes-agent/"
     },
     {
       "id": "int:ha-kadermanager",
@@ -591,7 +731,8 @@
         "home-assistant",
         "kadermanager",
         "sports"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-kadermanager/"
     },
     {
       "id": "int:ha-keyforsteam",
@@ -620,7 +761,8 @@
         "home-assistant",
         "keyforsteam",
         "price-tracker"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-keyforsteam/"
     },
     {
       "id": "int:ha-mcphub",
@@ -649,7 +791,8 @@
         "home-assistant",
         "mcp",
         "mcphub"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-mcphub/"
     },
     {
       "id": "int:ha-omniroute",
@@ -678,7 +821,8 @@
         "home-assistant",
         "llm",
         "omniroute"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-omniroute/"
     },
     {
       "id": "int:ha-openwrt",
@@ -694,7 +838,7 @@
       "stars": 150,
       "updatedAt": "2026-12-23T10:08:06Z",
       "repoUrl": "https://github.com/FaserF/ha-openwrt",
-      "docsUrl": "https://faserf.github.io/ha-openwrt/",
+      "docsUrl": "https://faserf.github.io/ha-openwrt/docs/",
       "faqUrl": "",
       "hasPages": true,
       "installUrl": "https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-openwrt&category=integration",
@@ -707,7 +851,9 @@
         "networking",
         "openwrt",
         "router"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-openwrt/",
+      "demoUrl": "https://faserf.github.io/ha-openwrt/demo/"
     },
     {
       "id": "int:ha-oraclecloud",
@@ -736,7 +882,8 @@
         "home-assistant",
         "oci",
         "oracle-cloud"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-oraclecloud/"
     },
     {
       "id": "int:ha-paseo",
@@ -765,7 +912,8 @@
         "hacs",
         "home-assistant",
         "paseo"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-paseo/"
     },
     {
       "id": "int:ha-pepper",
@@ -795,7 +943,8 @@
         "hotukdeals",
         "mydealz",
         "pepper"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-pepper/"
     },
     {
       "id": "int:ha-phoenixbad",
@@ -824,7 +973,8 @@
         "phoenixbad",
         "sensor",
         "swimming"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-phoenixbad/"
     },
     {
       "id": "int:ha-rclone-backup",
@@ -853,7 +1003,8 @@
         "home-assistant",
         "rclone",
         "webdav"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-rclone-backup/"
     },
     {
       "id": "int:ha-revera",
@@ -881,7 +1032,8 @@
         "home-assistant",
         "media",
         "revera"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-revera/"
     },
     {
       "id": "int:ha-shielddns",
@@ -910,7 +1062,8 @@
         "hacs",
         "home-assistant",
         "shielddns"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-shielddns/"
     },
     {
       "id": "int:ha-tado_aa",
@@ -939,7 +1092,8 @@
         "hacs",
         "home-assistant",
         "tado"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-tado_aa/"
     },
     {
       "id": "int:ha-tasmota-update",
@@ -968,7 +1122,8 @@
         "home-assistant",
         "ota",
         "tasmota"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-tasmota-update/"
     },
     {
       "id": "int:ha-speedport",
@@ -997,7 +1152,8 @@
         "router",
         "speedport",
         "telekom"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-speedport/"
     },
     {
       "id": "int:ha-webserver",
@@ -1026,7 +1182,8 @@
         "home-assistant",
         "nginx",
         "webserver"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-webserver/"
     },
     {
       "id": "int:ha-whatsapp",
@@ -1042,7 +1199,7 @@
       "stars": 62,
       "updatedAt": "2026-12-23T09:20:15Z",
       "repoUrl": "https://github.com/FaserF/ha-whatsapp",
-      "docsUrl": "https://faserf.github.io/ha-whatsapp/",
+      "docsUrl": "https://faserf.github.io/ha-whatsapp/docs/",
       "faqUrl": "",
       "hasPages": true,
       "installUrl": "https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-whatsapp&category=integration",
@@ -1055,7 +1212,9 @@
         "home-assistant",
         "messaging",
         "whatsapp"
-      ]
+      ],
+      "websiteUrl": "https://faserf.github.io/ha-whatsapp/",
+      "demoUrl": "https://faserf.github.io/ha-whatsapp/demo/"
     }
   ],
   "addons": [
@@ -1076,10 +1235,12 @@
       "stage": "experimental",
       "ingress": true,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/AegisBot",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/AegisBot/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/aegisbot/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/AegisBot/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/AegisBot/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/aegisbot/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:antigravity-headless",
@@ -1098,10 +1259,12 @@
       "stage": "stable",
       "ingress": false,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/antigravity-headless",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/antigravity-headless/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/antigravity-headless/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/antigravity-headless/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/antigravity-headless/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/antigravity-headless/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:apache2",
@@ -1120,10 +1283,12 @@
       "stage": "stable",
       "ingress": true,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/apache2",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/apache2/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/apache2/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/apache2/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/apache2/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/apache2/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:apache2-minimal",
@@ -1142,10 +1307,12 @@
       "stage": "stable",
       "ingress": true,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/apache2-minimal",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/apache2-minimal/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/apache2-minimal/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/apache2-minimal/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/apache2-minimal/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/apache2-minimal/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:apache2-minimal-mariadb",
@@ -1164,10 +1331,12 @@
       "stage": "stable",
       "ingress": true,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/apache2-minimal-mariadb",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/apache2-minimal-mariadb/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/apache2-minimal-mariadb/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/apache2-minimal-mariadb/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/apache2-minimal-mariadb/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/apache2-minimal-mariadb/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:bash_script_executer",
@@ -1186,10 +1355,12 @@
       "stage": "stable",
       "ingress": false,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/bash_script_executer",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/bash_script_executer/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/bashscriptexecuter/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/bash_script_executer/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/bash_script_executer/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/bashscriptexecuter/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:bentopdf",
@@ -1208,10 +1379,12 @@
       "stage": "stable",
       "ingress": true,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/bentopdf",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/bentopdf/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/bentopdf/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/bentopdf/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/bentopdf/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/bentopdf/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:dbf",
@@ -1230,10 +1403,12 @@
       "stage": "stable",
       "ingress": true,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/dbf",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/dbf/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/dbf/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/dbf/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/dbf/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/dbf/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:EntraMirror",
@@ -1252,10 +1427,12 @@
       "stage": "experimental",
       "ingress": true,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/EntraMirror",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/EntraMirror/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/entramirror/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/EntraMirror/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/EntraMirror/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/entramirror/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:er-dashboard",
@@ -1274,10 +1451,12 @@
       "stage": "stable",
       "ingress": true,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/er-dashboard",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/er-dashboard/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/er-dashboard/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/er-dashboard/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/er-dashboard/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/er-dashboard/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:homeassistant-test-instance",
@@ -1296,10 +1475,12 @@
       "stage": "stable",
       "ingress": true,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/homeassistant-test-instance",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/homeassistant-test-instance/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/ha_test_instance/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/homeassistant-test-instance/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/homeassistant-test-instance/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/ha_test_instance/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:imapsync",
@@ -1318,10 +1499,12 @@
       "stage": "experimental",
       "ingress": false,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/imapsync",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/imapsync/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/imapsync/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/imapsync/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/imapsync/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/imapsync/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:komodo",
@@ -1339,10 +1522,12 @@
       "stage": "experimental",
       "ingress": true,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/komodo",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/komodo/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/komodo/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/komodo/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/komodo/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/komodo/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:netboot-xyz",
@@ -1361,10 +1546,12 @@
       "stage": "stable",
       "ingress": true,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/netboot-xyz",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/netboot-xyz/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/netboot-xyz/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/netboot-xyz/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/netboot-xyz/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/netboot-xyz/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:nginx",
@@ -1383,10 +1570,12 @@
       "stage": "experimental",
       "ingress": true,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/nginx",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/nginx/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/nginx/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/nginx/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/nginx/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/nginx/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:openssl",
@@ -1405,10 +1594,12 @@
       "stage": "stable",
       "ingress": false,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/openssl",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/openssl/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/openssl/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/openssl/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/openssl/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/openssl/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:paseo",
@@ -1427,10 +1618,12 @@
       "stage": "experimental",
       "ingress": true,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/paseo",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/paseo/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/paseo/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/paseo/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/paseo/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/paseo/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:planka",
@@ -1449,10 +1642,12 @@
       "stage": "stable",
       "ingress": true,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/planka",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/planka/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/planka/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/planka/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/planka/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/planka/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:pterodactyl-panel",
@@ -1471,10 +1666,12 @@
       "stage": "stable",
       "ingress": true,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/pterodactyl-panel",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/pterodactyl-panel/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/pterodactyl_panel/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/pterodactyl-panel/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/pterodactyl-panel/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/pterodactyl_panel/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:pterodactyl-wings",
@@ -1493,10 +1690,12 @@
       "stage": "stable",
       "ingress": true,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/pterodactyl-wings",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/pterodactyl-wings/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/pterodactyl_wings/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/pterodactyl-wings/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/pterodactyl-wings/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/pterodactyl_wings/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:media-hub",
@@ -1515,10 +1714,12 @@
       "stage": "stable",
       "ingress": true,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/media-hub",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/media-hub/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/media-hub/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/media-hub/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/media-hub/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/media-hub/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:ShieldDNS",
@@ -1537,10 +1738,12 @@
       "stage": "stable",
       "ingress": true,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/ShieldDNS",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/ShieldDNS/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/shielddns/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/ShieldDNS/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/ShieldDNS/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/shielddns/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:ShieldFile",
@@ -1559,10 +1762,12 @@
       "stage": "stable",
       "ingress": true,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/ShieldFile",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/ShieldFile/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/shieldfile/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/ShieldFile/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/ShieldFile/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/shieldfile/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:switch_lan_play",
@@ -1580,10 +1785,12 @@
       "stage": "stable",
       "ingress": false,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/switch_lan_play",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/switch_lan_play/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/switch-lan-play/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/switch_lan_play/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/switch_lan_play/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/switch-lan-play/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:switch_lan_play_server",
@@ -1601,10 +1808,12 @@
       "stage": "stable",
       "ingress": false,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/switch_lan_play_server",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/switch_lan_play_server/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/switch-lan-play-server/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/switch_lan_play_server/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/switch_lan_play_server/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/switch-lan-play-server/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:tado_aa",
@@ -1623,10 +1832,12 @@
       "stage": "stable",
       "ingress": false,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/tado_aa",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/tado_aa/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/tado_aa/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/tado_aa/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/tado_aa/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/tado_aa/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:tt-rss",
@@ -1645,10 +1856,12 @@
       "stage": "stable",
       "ingress": true,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/tt-rss",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/tt-rss/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/tt-rss/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/tt-rss/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/tt-rss/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/tt-rss/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:traderepublic",
@@ -1667,10 +1880,12 @@
       "stage": "stable",
       "ingress": true,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/traderepublic",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/traderepublic/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/traderepublic/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/traderepublic/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/traderepublic/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/traderepublic/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:whatsapp",
@@ -1689,10 +1904,12 @@
       "stage": "stable",
       "ingress": true,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/whatsapp",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/whatsapp/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/whatsapp/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/whatsapp/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/whatsapp/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/whatsapp/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:wiki.js",
@@ -1710,10 +1927,12 @@
       "stage": "stable",
       "ingress": true,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/wiki.js",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/wiki.js/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/wiki.js/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/wiki.js/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/wiki.js/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/wiki.js/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {
       "id": "addon:wordpress",
@@ -1732,10 +1951,112 @@
       "stage": "experimental",
       "ingress": true,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/wordpress",
-      "docsUrl": "https://github.com/FaserF/hassio-addons/blob/master/wordpress/DOCS.md",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/wordpress/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/wordpress/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/wordpress/logo.png",
-      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons"
+      "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/wordpress/",
+      "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool:nexscore",
+      "kind": "tool",
+      "name": "NexScore",
+      "slug": "nexscore",
+      "repo": "FaserF/NexScore",
+      "description": "Cross-platform score tracker for card games, board games, and tabletop sessions.",
+      "category": "Tools & Utilities",
+      "websiteUrl": "https://faserf.github.io/NexScore/",
+      "docsUrl": "https://faserf.github.io/NexScore/",
+      "repoUrl": "https://github.com/FaserF/NexScore",
+      "installUrl": "https://faserf.github.io/NexScore/",
+      "icon": "gamepad"
+    },
+    {
+      "id": "tool:repo-template",
+      "kind": "tool",
+      "name": "repo-template & @faserf/astro-ui",
+      "slug": "repo-template",
+      "repo": "FaserF/repo-template",
+      "description": "Universal template repository powering reusable CI/CD workflows, Astro UI design system, website-template, and demo runtime.",
+      "category": "Developer Tools",
+      "websiteUrl": "https://faserf.github.io/repo-template/",
+      "docsUrl": "https://faserf.github.io/repo-template/",
+      "repoUrl": "https://github.com/FaserF/repo-template",
+      "installUrl": "https://github.com/FaserF/repo-template",
+      "icon": "code"
+    },
+    {
+      "id": "tool:jellyfin-streamhub",
+      "kind": "tool",
+      "name": "Jellyfin StreamHub",
+      "slug": "jellyfin-streamhub",
+      "repo": "FaserF/jellyfin-streamhub",
+      "description": "Multi-platform streaming and download hub plugin for Jellyfin.",
+      "category": "Media & Entertainment",
+      "websiteUrl": "https://faserf.github.io/jellyfin-streamhub/",
+      "docsUrl": "https://faserf.github.io/jellyfin-streamhub/",
+      "repoUrl": "https://github.com/FaserF/jellyfin-streamhub",
+      "installUrl": "https://github.com/FaserF/jellyfin-streamhub/releases",
+      "icon": "tv"
+    },
+    {
+      "id": "tool:youtube-jellyfin",
+      "kind": "tool",
+      "name": "YouTube for Jellyfin",
+      "slug": "youtube-jellyfin",
+      "repo": "FaserF/youtube-jellyfin",
+      "description": "Jellyfin plugin for YouTube and YouTube Music with OAuth and sponsor/subtitle support.",
+      "category": "Media & Entertainment",
+      "websiteUrl": "https://faserf.github.io/youtube-jellyfin/",
+      "docsUrl": "https://faserf.github.io/youtube-jellyfin/",
+      "repoUrl": "https://github.com/FaserF/youtube-jellyfin",
+      "installUrl": "https://github.com/FaserF/youtube-jellyfin/releases",
+      "icon": "tv"
+    },
+    {
+      "id": "tool:emby-jellyfin",
+      "kind": "tool",
+      "name": "Emby Federation for Jellyfin",
+      "slug": "emby-jellyfin",
+      "repo": "FaserF/emby-jellyfin",
+      "description": "Jellyfin plugin for Emby Server federation and metadata mirroring.",
+      "category": "Media & Entertainment",
+      "websiteUrl": "https://faserf.github.io/emby-jellyfin/",
+      "docsUrl": "https://faserf.github.io/emby-jellyfin/",
+      "repoUrl": "https://github.com/FaserF/emby-jellyfin",
+      "installUrl": "https://github.com/FaserF/emby-jellyfin/releases",
+      "icon": "plug"
+    },
+    {
+      "id": "tool:jellyfin-issue-reporter",
+      "kind": "tool",
+      "name": "Jellyfin Issue Reporter",
+      "slug": "jellyfin-plugin-issue-reporter",
+      "repo": "FaserF/jellyfin-plugin-issue-reporter",
+      "description": "Jellyfin plugin for log monitoring and 4-layer secret redaction.",
+      "category": "Developer Tools",
+      "websiteUrl": "https://faserf.github.io/jellyfin-plugin-issue-reporter/",
+      "docsUrl": "https://faserf.github.io/jellyfin-plugin-issue-reporter/",
+      "repoUrl": "https://github.com/FaserF/jellyfin-plugin-issue-reporter",
+      "installUrl": "https://github.com/FaserF/jellyfin-plugin-issue-reporter/releases",
+      "icon": "shield"
+    },
+    {
+      "id": "tool:switch-assistant",
+      "kind": "tool",
+      "name": "Switch Assistant",
+      "slug": "switch-assistant",
+      "repo": "FaserF/switch-assistant",
+      "description": "Connects Nintendo Switch consoles with Home Assistant.",
+      "category": "Gaming",
+      "websiteUrl": "https://hb-app.store/switch/SwitchAssistant",
+      "docsUrl": "https://github.com/FaserF/switch-assistant#readme",
+      "repoUrl": "https://github.com/FaserF/switch-assistant",
+      "installUrl": "https://hb-app.store/switch/SwitchAssistant",
+      "icon": "gamepad"
     }
   ]
 }

@@ -39,8 +39,13 @@
   margin: 0 auto 1.5rem;
 }
 
+.ha-stats--5 {
+  grid-template-columns: repeat(5, minmax(96px, 1fr));
+  max-width: 720px;
+}
+
 @media (max-width: 640px) {
-  .ha-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ha-stats, .ha-stats--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .ha-stat {
@@ -203,6 +208,9 @@
   font-size: 0.7rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 999px;
   background: var(--faserf-surface-3); border: 1px solid var(--faserf-glass-border);
 }
+.ha-badge--flagship { background: rgba(139, 92, 246, 0.16); border-color: rgba(139, 92, 246, 0.42); color: light-dark(#6d28d9, #c4b5fd); }
+.ha-badge--tool { background: rgba(20, 184, 166, 0.15); border-color: rgba(20, 184, 166, 0.4); color: light-dark(#0f766e, #5eead4); }
+.ha-badge--demo { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.42); color: light-dark(#047857, #34d399); }
 .ha-badge--integration { background: var(--faserf-accent-soft); border-color: color-mix(in srgb, var(--faserf-accent) 40%, transparent); color: var(--faserf-accent-text, var(--faserf-accent)); }
 .ha-badge--addon { background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.38); color: #38bdf8; }
 .ha-badge--version { background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.35); color: #22c55e; }
