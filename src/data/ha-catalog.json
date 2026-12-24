@@ -949,10 +949,10 @@
     {
       "id": "int:ha-phoenixbad",
       "kind": "integration",
-      "name": "Phönix-Bad Ottobrunn",
+      "name": "Ph\u00f6nix-Bad Ottobrunn",
       "slug": "phoenix_bad",
       "repo": "FaserF/ha-phoenixbad",
-      "description": "Track live occupancy at Phönix Bad Ottobrunn in Home Assistant.",
+      "description": "Track live occupancy at Ph\u00f6nix Bad Ottobrunn in Home Assistant.",
       "version": "1.3.4-dev0",
       "category": "Smart Home & Services",
       "iotClass": "cloud_polling",
@@ -1225,7 +1225,7 @@
       "slug": "aegisbot",
       "dirName": "AegisBot",
       "repo": "FaserF/hassio-addons",
-      "description": "Professional Telegram Group Defender — Advanced Security, Automated Moderation, and Community Management.",
+      "description": "Professional Telegram Group Defender \u2014 Advanced Security, Automated Moderation, and Community Management.",
       "version": "0.8.1",
       "category": "AI & Automation",
       "arch": [
@@ -1927,11 +1927,11 @@
       "stage": "stable",
       "ingress": true,
       "repoUrl": "https://github.com/FaserF/hassio-addons/tree/master/wiki.js",
-      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/wiki.js/",
+      "docsUrl": "https://faserf.github.io/hassio-addons/docs/addons/wikijs/",
       "iconUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/wiki.js/icon.png",
       "logoUrl": "https://raw.githubusercontent.com/FaserF/hassio-addons/master/wiki.js/logo.png",
       "installUrl": "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FFaserF%2Fhassio-addons",
-      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/wiki.js/",
+      "websiteUrl": "https://faserf.github.io/hassio-addons/docs/addons/wikijs/",
       "demoUrl": "https://faserf.github.io/hassio-addons/demo/"
     },
     {

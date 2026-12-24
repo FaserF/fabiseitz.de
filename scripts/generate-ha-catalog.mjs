@@ -292,6 +292,7 @@ async function fetchAddons(token) {
     const category = ADDON_CATEGORY_MAP[key] || ADDON_CATEGORY_MAP[slug.toLowerCase()] || "Tools & Utilities";
 
     const demoMeta = HA_DEMO_LINKS[slug] || {};
+    const docSlug = slug.toLowerCase().replace(/[^a-z0-9_-]/g, "");
     items.push({
       id: `addon:${dir.name}`,
       kind: "addon",
@@ -306,9 +307,9 @@ async function fetchAddons(token) {
       stage: String(cfg.stage || "stable"),
       ingress: Boolean(cfg.ingress),
       repoUrl: `https://github.com/${ADDONS_REPO}/tree/${branch}/${dir.name}`,
-      websiteUrl: demoMeta.websiteUrl || `https://faserf.github.io/hassio-addons/docs/addons/${slug}/`,
+      websiteUrl: demoMeta.websiteUrl || `https://faserf.github.io/hassio-addons/docs/addons/${docSlug}/`,
       demoUrl: "https://faserf.github.io/hassio-addons/demo/",
-      docsUrl: `https://faserf.github.io/hassio-addons/docs/addons/${slug}/`,
+      docsUrl: `https://faserf.github.io/hassio-addons/docs/addons/${docSlug}/`,
       iconUrl: `https://raw.githubusercontent.com/${ADDONS_REPO}/${branch}/${dir.name}/icon.png`,
       logoUrl: `https://raw.githubusercontent.com/${ADDONS_REPO}/${branch}/${dir.name}/logo.png`,
       installUrl: `https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2F${encodeURIComponent(ADDONS_REPO)}`,
