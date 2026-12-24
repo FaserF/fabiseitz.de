@@ -227,7 +227,7 @@ class GitHubActivity {
     renderLoading(containerEl) {
         containerEl.innerHTML = `
             <div class="github-activity__loading">
-                <i class='bx bx-loader-alt bx-spin'></i>
+                ${window.fabIcon ? window.fabIcon("bx-loader-alt", "bx-spin") : ""}
                 <p data-i18n="github.activity.loading">${this.t('github.activity.loading', 'Loading activities...')}</p>
             </div>
         `;
@@ -238,7 +238,7 @@ class GitHubActivity {
         const message = error?.message || this.t('github.activity.error', 'Error loading activities.');
         containerEl.innerHTML = `
             <div class="github-activity__error">
-                <i class='bx bx-error-circle'></i>
+                ${window.fabIcon ? window.fabIcon("bx-error-circle", "") : ""}
                 <p>${this.escapeHtml(message)}</p>
             </div>
         `;
@@ -251,7 +251,7 @@ class GitHubActivity {
         if (!hasContent) {
             containerEl.innerHTML = `
                 <div class="github-activity__empty">
-                    <i class='bx bx-info-circle'></i>
+                    ${window.fabIcon ? window.fabIcon("bx-info-circle", "") : ""}
                     <p data-i18n="github.activity.empty">${this.t('github.activity.empty', 'No current activities')}</p>
                 </div>
             `;
@@ -317,7 +317,7 @@ class GitHubActivity {
         return `
             <div class="github-activity__section" data-section="${type}">
                 <h3 class="github-activity__section-title">
-                    <i class='bx ${sectionConfig.icon}'></i>
+                    ${window.fabIcon ? window.fabIcon(sectionConfig.icon) : ""}
                     <span data-i18n="${sectionConfig.title}">${this.t(sectionConfig.title, sectionConfig.titleFallback)}</span>
                 </h3>
                 ${sectionConfig.description ? `
@@ -353,7 +353,7 @@ class GitHubActivity {
             <div class="github-activity-card github-activity-card--release ${isPrerelease ? 'github-activity-card--prerelease' : ''}">
                 <div class="github-activity-card__header">
                     <a href="${release.html_url}" target="_blank" rel="noopener noreferrer" class="github-activity-card__title">
-                        <i class='bx bx-gift'></i>
+                        ${window.fabIcon ? window.fabIcon("bx-gift", "") : ""}
                         ${this.escapeHtml(release.repo)} ${this.escapeHtml(release.tag_name)}
                     </a>
                     <span class="github-activity-card__badge ${isPrerelease ? 'github-activity-card__badge--prerelease' : ''}">
@@ -363,11 +363,11 @@ class GitHubActivity {
                 <p class="github-activity-card__description">${description}</p>
                 <div class="github-activity-card__meta">
                     <span class="github-activity-card__date">
-                        <i class='bx bx-calendar'></i>
+                        ${window.fabIcon ? window.fabIcon("bx-calendar", "") : ""}
                         ${date}
                     </span>
                     <a href="${release.repoUrl}" target="_blank" rel="noopener noreferrer" class="github-activity-card__link">
-                        <i class='bx bx-link-external'></i>
+                        ${window.fabIcon ? window.fabIcon("bx-link-external", "") : ""}
                         ${this.t('github.activity.viewRepo', 'Repository')}
                     </a>
                 </div>
@@ -391,7 +391,7 @@ class GitHubActivity {
             <div class="github-activity-card github-activity-card--pr">
                 <div class="github-activity-card__header">
                     <a href="${pr.url}" target="_blank" rel="noopener noreferrer" class="github-activity-card__title">
-                        <i class='bx bx-git-pull-request'></i>
+                        ${window.fabIcon ? window.fabIcon("bx-git-pull-request", "") : ""}
                         ${this.escapeHtml(pr.repoOwner)}/${this.escapeHtml(pr.repoName)} #${pr.number}
                     </a>
                     <span class="github-activity-card__badge github-activity-card__badge--${pr.state}">
@@ -402,11 +402,11 @@ class GitHubActivity {
                 ${description ? `<p class="github-activity-card__description">${description}</p>` : ''}
                 <div class="github-activity-card__meta">
                     <span class="github-activity-card__date">
-                        <i class='bx bx-calendar'></i>
+                        ${window.fabIcon ? window.fabIcon("bx-calendar", "") : ""}
                         ${date}
                     </span>
                     <a href="${pr.repoUrl}" target="_blank" rel="noopener noreferrer" class="github-activity-card__link">
-                        <i class='bx bx-link-external'></i>
+                        ${window.fabIcon ? window.fabIcon("bx-link-external", "") : ""}
                         ${this.t('github.activity.viewRepo', 'Repository')}
                     </a>
                 </div>
@@ -432,7 +432,7 @@ class GitHubActivity {
             <div class="github-activity-card github-activity-card--active">
                 <div class="github-activity-card__header">
                     <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="github-activity-card__title">
-                        <i class='bx bx-code-alt'></i>
+                        ${window.fabIcon ? window.fabIcon("bx-code-alt", "") : ""}
                         ${this.escapeHtml(project.repo)}
                     </a>
                     ${potentialRelease}
@@ -440,23 +440,23 @@ class GitHubActivity {
                 <p class="github-activity-card__description">${this.escapeHtml(project.repoDescription || '')}</p>
                 <div class="github-activity-card__meta">
                     <span class="github-activity-card__stats">
-                        <i class='bx bx-git-commit'></i>
+                        ${window.fabIcon ? window.fabIcon("bx-git-commit", "") : ""}
                         ${project.commitCount} ${this.t('github.activity.commits', 'commits')} (${this.config.activityDays} ${this.t('github.activity.days', 'days')})
                     </span>
                     <span class="github-activity-card__date">
-                        <i class='bx bx-time-five'></i>
+                        ${window.fabIcon ? window.fabIcon("bx-time-five", "") : ""}
                         ${date}
                     </span>
                 </div>
                 ${project.language ? `
                     <div class="github-activity-card__footer">
                         <span class="github-activity-card__language">
-                            <i class='bx bx-code-curly'></i>
+                            ${window.fabIcon ? window.fabIcon("bx-code-curly", "") : ""}
                             ${this.escapeHtml(project.language)}
                         </span>
                         ${project.stars > 0 ? `
                             <span class="github-activity-card__stats-small">
-                                <i class='bx bx-star'></i> ${project.stars}
+                                ${window.fabIcon ? window.fabIcon("bx-star", "") : ""} ${project.stars}
                             </span>
                         ` : ''}
                     </div>

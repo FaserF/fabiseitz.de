@@ -1,0 +1,46 @@
+---
+import FabIcon from "../FabIcon.astro";
+
+const platforms = [
+  { key: "macos", label: "macOS (expert experience)" },
+  { key: "windows", label: "Windows (expert experience)" },
+  { key: "linux", label: "Linux (good experience)" },
+  { key: "ios", label: "iOS (expert experience)" },
+  { key: "ipados", label: "iPadOS (expert experience)" },
+  { key: "android", label: "Android (expert experience)" },
+];
+
+const cards = [
+  { key: "experience", icon: "clock", title: "10+ Years Experience", text: "Over a decade of practical IT experience with complex projects and systems." },
+  { key: "complex", icon: "code", title: "Complex IT Projects", text: "Daily hands-on experience with demanding enterprise IT environments." },
+  { key: "approach", icon: "heart", title: "Calm & Helpful Approach", text: "Patient, structured teaching adapted to your individual learning pace." },
+  { key: "solving", icon: "users", title: "Solving Together", text: "Clear explanations so you understand both the solution and why it works." },
+];
+---
+
+<div class="vhs__why-me" id="why-me">
+  <h2 class="vhs__why-me-title" data-i18n="vhs.whyMe.title">My Qualifications</h2>
+  <div class="vhs__why-me-grid">
+    {cards.map((c) => (
+      <div class="vhs__why-me-card">
+        <FabIcon name={c.icon} class="vhs__why-me-icon" />
+        <h3 class="vhs__why-me-card-title" data-i18n={`vhs.whyMe.${c.key}.title`}>{c.title}</h3>
+        <p class="vhs__why-me-card-text" data-i18n={`vhs.whyMe.${c.key}.text`}>{c.text}</p>
+      </div>
+    ))}
+    <div class="vhs__why-me-card">
+      <FabIcon name="devices" class="vhs__why-me-icon" />
+      <h3 class="vhs__why-me-card-title" data-i18n="vhs.whyMe.platforms.title">Cross-Platform Experience</h3>
+      <p class="vhs__why-me-card-text" data-i18n="vhs.whyMe.platforms.text">
+        Hands-on support for macOS, Windows, Linux, iOS, iPadOS, and Android.
+      </p>
+      <div class="vhs__platforms-list">
+        <ul class="vhs__platforms-items">
+          {platforms.map((p) => (
+            <li><FabIcon name="check" /> <span data-i18n={`vhs.whyMe.platforms.${p.key}`}>{p.label}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

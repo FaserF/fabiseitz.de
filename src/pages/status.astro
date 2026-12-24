@@ -1,13 +1,51 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-const content = "<!--===== STATUS SECTION =====-->\n        <section class=\"status section\" id=\"status\" style=\"padding-top: calc(var(--header-height) + var(--space-2xl));\">\n            <div class=\"status__container bd-grid\">\n                <div class=\"status__header\">\n                    <h1 class=\"section-title\" data-i18n=\"status.title\">Systemerreichbarkeit</h1>\n                    <p class=\"section-description\" data-i18n=\"status.description\">\n                        Live-Status der Server und Dienste. Die Erreichbarkeit wird regelmäßig überprüft.\n                    </p>\n                    <p class=\"status__last-update\" data-i18n=\"status.lastUpdate\">Letzte Aktualisierung: <span\n                            id=\"status-last-update\">--</span></p>\n                </div>\n\n                <!-- Status Grid -->\n                <div class=\"status__grid\" id=\"status-grid\">\n                    <!-- Status items will be dynamically generated -->\n                </div>\n\n                <!-- Legend -->\n                <div class=\"status__legend\">\n                    <h3 class=\"status__legend-title\" data-i18n=\"status.legend.title\">Legende</h3>\n                    <div class=\"status__legend-items\">\n                        <div class=\"status__legend-item\">\n                            <span class=\"status__indicator status__indicator--online\"></span>\n                            <span data-i18n=\"status.legend.online\">Online</span>\n                        </div>\n                        <div class=\"status__legend-item\">\n                            <span class=\"status__indicator status__indicator--offline\"></span>\n                            <span data-i18n=\"status.legend.offline\">Offline</span>\n                        </div>\n                        <div class=\"status__legend-item\">\n                            <span class=\"status__indicator status__indicator--protected\"></span>\n                            <span data-i18n=\"status.legend.protected\">Geschützt</span>\n                        </div>\n                        <div class=\"status__legend-item\">\n                            <span class=\"status__indicator status__indicator--checking\"></span>\n                            <span data-i18n=\"status.legend.checking\">Wird überprüft...</span>\n                        </div>\n                        <div class=\"status__legend-item\">\n                            <span class=\"status__indicator status__indicator--unknown\"></span>\n                            <span data-i18n=\"status.legend.unknown\">Unbekannt</span>\n                        </div>\n                    </div>\n                </div>\n\n                <div class=\"status__back\">\n                    <a href=\"systems.html\" class=\"button\" data-i18n=\"status.backButton\">Zurück zu Systemen</a>\n                    <a href=\"index.html\" class=\"button button--ghost\" data-i18n=\"status.homeButton\">Zur Startseite</a>\n                </div>\n            </div>\n        </section>\n\n        <!--===== FOOTER =====-->\n        ";
+
+const legendItems = [
+  { key: "online", label: "Online" },
+  { key: "offline", label: "Offline" },
+  { key: "protected", label: "Protected" },
+  { key: "checking", label: "Checking..." },
+  { key: "unknown", label: "Unknown" },
+];
 ---
 
 <SiteLayout
-  title="Fabian Seitz - FaserF"
-  description="System Availability — live status of servers and services operated by Fabian Seitz"
+  title="Fabian Seitz - FaserF — Status"
+  description="Live availability status of servers and services operated by Fabian Seitz (FaserF)."
+  canonical="https://fabiseitz.de/status"
   scripts={["/assets/js/status.js"]}
-  loadTurnstile={false}
 >
-  <Fragment set:html={content} />
+  <section class="status section" id="status">
+    <div class="status__container bd-grid">
+      <div class="status__header">
+        <h1 class="section-title" data-i18n="status.title">System Availability</h1>
+        <p class="section-description" data-i18n="status.description">
+          Live status of servers and services, checked periodically.
+        </p>
+        <p class="status__last-update" style="text-align:center;color:var(--faserf-text-muted);margin-bottom:1.5rem;">
+          <span data-i18n="status.lastUpdate">Last update:</span> <span id="status-last-update">--</span>
+        </p>
+      </div>
+
+      <div class="status__grid" id="status-grid"></div>
+
+      <div class="status__legend">
+        <h3 class="status__legend-title" data-i18n="status.legend.title">Legend</h3>
+        <div class="status__legend-items">
+          {legendItems.map((item) => (
+            <div class="status__legend-item">
+              <span class={`status__indicator status__indicator--${item.key}`}></span>
+              <span data-i18n={`status.legend.${item.key}`}>{item.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="status__back">
+        <a href="/systems" class="button" data-i18n="status.backButton">Back to Systems</a>
+        <a href="/" class="button button--ghost" data-i18n="status.homeButton">Back to Homepage</a>
+      </div>
+    </div>
+  </section>
 </SiteLayout>

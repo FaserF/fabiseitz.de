@@ -1,0 +1,94 @@
+---
+import FabIcon from "../FabIcon.astro";
+
+export interface Props {
+  item: {
+    kind: string;
+    name: string;
+    slug: string;
+    description?: string;
+    category?: string;
+    version?: string;
+    iotClass?: string;
+    stage?: string;
+    arch?: string[];
+    iconUrl?: string;
+    installUrl: string;
+    docsUrl: string;
+    faqUrl?: string;
+    hasPages?: boolean;
+    repoUrl: string;
+  };
+}
+
+const { item } = Astro.props;
+const isIntegration = item.kind === "integration";
+const searchBlob = `${item.name} ${item.slug} ${item.description || ""} ${item.category || ""} ${item.kind}`.toLowerCase();
+---
+
+<article
+  class="ha-card"
+  data-kind={item.kind}
+  data-category={item.category || ""}
+  data-search={searchBlob}
+>
+  <div class="ha-card__header">
+    <div class="ha-card__icon">
+      <img
+        src={item.iconUrl}
+        alt={item.name}
+        loading="lazy"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <span class="ha-card__icon-fallback" style="display: none;">
+        <FabIcon name={isIntegration ? "plug" : "cube"} />
+      </span>
+    </div>
+    <div class="ha-card__title-wrap">
+      <h2 class="ha-card__title">{item.name}</h2>
+      <div class="ha-card__badges">
+        <span class={`ha-badge ha-badge--${item.kind}`}>
+          {isIntegration ? "Integration" : "Add-on"}
+        </span>
+        {item.version && <span class="ha-badge ha-badge--version">v{item.version}</span>}
+        {item.category && <span class="ha-badge">{item.category}</span>}
+        {isIntegration && item.iotClass && <span class="ha-badge ha-badge--muted">{item.iotClass}</span>}
+        {!isIntegration && item.stage && item.stage !== "stable" && (
+          <span class="ha-badge ha-badge--stage">{item.stage}</span>
+        )}
+      </div>
+    </div>
+  </div>
+
+  <p class="ha-card__desc">{item.description || "Home Assistant project by FaserF."}</p>
+
+  {!isIntegration && Array.isArray(item.arch) && item.arch.length > 0 && (
+    <div class="ha-card__arch">
+      {item.arch.map((a) => (
+        <span class="ha-arch-tag">{a}</span>
+      ))}
+    </div>
+  )}
+
+  <div class="ha-card__actions">
+    <a href={item.installUrl} target="_blank" rel="noopener noreferrer" class="ha-btn ha-btn--primary">
+      <FabIcon name="download" />
+      <span data-i18n={isIntegration ? "haPage.installIntegration" : "haPage.installAddon"}>
+        {isIntegration ? "Add in HACS" : "Add Repo"}
+      </span>
+    </a>
+    <a href={item.docsUrl} target="_blank" rel="noopener noreferrer" class="ha-btn">
+      <FabIcon name="book" />
+      <span data-i18n="haPage.docsBtn">Docs</span>
+    </a>
+    {isIntegration && item.hasPages && item.faqUrl && (
+      <a href={item.faqUrl} target="_blank" rel="noopener noreferrer" class="ha-btn">
+        <FabIcon name="help" />
+        <span>FAQ</span>
+      </a>
+    )}
+    <a href={item.repoUrl} target="_blank" rel="noopener noreferrer" class="ha-btn ha-btn--icon" aria-label="GitHub Repository">
+      <FabIcon name="github" />
+    </a>
+  </div>
+</article>

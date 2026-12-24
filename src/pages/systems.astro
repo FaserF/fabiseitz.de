@@ -1,13 +1,95 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-const content = "<!--===== SYSTEMS SECTION =====-->\n        <section class=\"systems section\" id=\"systems\">\n            <div class=\"systems__container bd-grid\">\n                <div class=\"systems__header\">\n                    <h1 class=\"section-title\" data-i18n=\"systems.title\">Systemstatus</h1>\n                    <p class=\"section-description\" data-i18n=\"systems.description\">\n                        Übersicht über die Server und Dienste, die ich betreibe und nutze.\n                    </p>\n                </div>\n\n                <!-- Third-Party Services -->\n                <div class=\"systems__category\">\n                    <h2 class=\"systems__category-title\" data-i18n=\"systems.category.thirdParty\">Externe Dienste</h2>\n                    <div class=\"systems__grid\">\n                        <!-- Home Assistant -->\n                        <div class=\"systems__card\">\n                            <div class=\"systems__card-header\">\n                                <i class='bx bx-home-smile systems__icon'></i>\n                                <h3 class=\"systems__card-title\">Home Assistant</h3>\n                            </div>\n                            <p class=\"systems__card-description\" data-i18n=\"systems.homeassistant.description\">SmartHome\n                            </p>\n                            <div class=\"systems__card-links\">\n                                <a href=\"https://github.com/home-assistant/core\" target=\"_blank\"\n                                    rel=\"noopener noreferrer\" class=\"systems__link\">\n                                    <i class='bx bx-code-alt'></i>\n                                    <span data-i18n=\"systems.viewGitHub\">GitHub</span>\n                                </a>\n                            </div>\n                        </div>\n\n                        <!-- Bitwarden -->\n                        <div class=\"systems__card\">\n                            <div class=\"systems__card-header\">\n                                <i class='bx bx-lock-alt systems__icon'></i>\n                                <h3 class=\"systems__card-title\">Bitwarden</h3>\n                            </div>\n                            <p class=\"systems__card-description\" data-i18n=\"systems.bitwarden.description\">Abgesicherter\n                                Passwortmanager</p>\n                            <div class=\"systems__card-links\">\n                                <a href=\"https://github.com/bitwarden/server\" target=\"_blank\" rel=\"noopener noreferrer\"\n                                    class=\"systems__link\">\n                                    <i class='bx bx-code-alt'></i>\n                                    <span data-i18n=\"systems.viewGitHub\">GitHub</span>\n                                </a>\n                            </div>\n                        </div>\n\n                        <!-- Paperless NGX -->\n                        <div class=\"systems__card\">\n                            <div class=\"systems__card-header\">\n                                <i class='bx bx-file-blank systems__icon'></i>\n                                <h3 class=\"systems__card-title\">Paperless NGX</h3>\n                            </div>\n                            <p class=\"systems__card-description\" data-i18n=\"systems.paperless.description\">DMS System\n                            </p>\n                            <div class=\"systems__card-links\">\n                                <a href=\"https://github.com/paperless-ngx/paperless-ngx\" target=\"_blank\"\n                                    rel=\"noopener noreferrer\" class=\"systems__link\">\n                                    <i class='bx bx-code-alt'></i>\n                                    <span data-i18n=\"systems.viewGitHub\">GitHub</span>\n                                </a>\n                            </div>\n                        </div>\n\n                        <!-- Wiki.JS -->\n                        <div class=\"systems__card\">\n                            <div class=\"systems__card-header\">\n                                <i class='bx bx-book systems__icon'></i>\n                                <h3 class=\"systems__card-title\">Wiki.JS</h3>\n                            </div>\n                            <p class=\"systems__card-description\" data-i18n=\"systems.wiki.description\">Wiki</p>\n                            <div class=\"systems__card-links\">\n                                <a href=\"https://wiki.fabiseitz.de\" target=\"_blank\" rel=\"noopener noreferrer\"\n                                    class=\"systems__link\">\n                                    <i class='bx bx-link-external'></i>\n                                    <span>wiki.fabiseitz.de</span>\n                                </a>\n                                <a href=\"https://github.com/requarks/wiki\" target=\"_blank\" rel=\"noopener noreferrer\"\n                                    class=\"systems__link\">\n                                    <i class='bx bx-code-alt'></i>\n                                    <span data-i18n=\"systems.viewGitHub\">GitHub</span>\n                                </a>\n                            </div>\n                        </div>\n                    </div>\n                </div>\n\n                <!-- My Projects -->\n                <div class=\"systems__category\">\n                    <h2 class=\"systems__category-title\" data-i18n=\"systems.category.myProjects\">Meine Projekte</h2>\n                    <div class=\"systems__grid\">\n                        <!-- Solumati -->\n                        <div class=\"systems__card systems__card--mine\">\n                            <div class=\"systems__card-header\">\n                                <i class='bx bx-code-alt systems__icon'></i>\n                                <h3 class=\"systems__card-title\">Solumati</h3>\n                                <span class=\"systems__badge\" data-i18n=\"systems.badge.madeByMe\">Made by me</span>\n                            </div>\n                            <p class=\"systems__card-description\" data-i18n=\"systems.solumati.description\">Custom\n                                Solution</p>\n                            <div class=\"systems__card-links\">\n                                <a href=\"https://solumati.fabiseitz.de\" target=\"_blank\" rel=\"noopener noreferrer\"\n                                    class=\"systems__link\">\n                                    <i class='bx bx-link-external'></i>\n                                    <span>solumati.fabiseitz.de</span>\n                                </a>\n                                <a href=\"https://github.com/FaserF/Solumati\" target=\"_blank\" rel=\"noopener noreferrer\"\n                                    class=\"systems__link\">\n                                    <i class='bx bx-code-alt'></i>\n                                    <span data-i18n=\"systems.viewGitHub\">GitHub</span>\n                                </a>\n                            </div>\n                        </div>\n\n                        <!-- faneX-ID -->\n                        <div class=\"systems__card systems__card--mine\">\n                            <div class=\"systems__card-header\">\n                                <i class='bx bx-id-card systems__icon'></i>\n                                <h3 class=\"systems__card-title\">faneX-ID</h3>\n                                <span class=\"systems__badge\" data-i18n=\"systems.badge.madeByMe\">Made by me</span>\n                            </div>\n                            <p class=\"systems__card-description\" data-i18n=\"systems.fanexid.description\">Identity\n                                Management System</p>\n                            <div class=\"systems__card-links\">\n                                <a href=\"https://fanex-id.fabiseitz.de\" target=\"_blank\" rel=\"noopener noreferrer\"\n                                    class=\"systems__link\">\n                                    <i class='bx bx-link-external'></i>\n                                    <span>fanex-id.fabiseitz.de</span>\n                                </a>\n                                <a href=\"https://fanex-id.github.io/\" target=\"_blank\" rel=\"noopener noreferrer\"\n                                    class=\"systems__link\">\n                                    <i class='bx bx-code-alt'></i>\n                                    <span data-i18n=\"systems.viewGitHub\">GitHub</span>\n                                </a>\n                            </div>\n                        </div>\n\n                        <!-- ShieldDNS -->\n                        <div class=\"systems__card systems__card--mine\">\n                            <div class=\"systems__card-header\">\n                                <i class='bx bx-shield-alt-2 systems__icon'></i>\n                                <h3 class=\"systems__card-title\">Private DNS Proxy</h3>\n                                <span class=\"systems__badge\" data-i18n=\"systems.badge.madeByMe\">Made by me</span>\n                            </div>\n                            <p class=\"systems__card-description\" data-i18n=\"systems.shielddns.description\">DNS Proxy &\n                                Filter</p>\n                            <div class=\"systems__card-links\">\n                                <a href=\"https://github.com/FaserF/ShieldDNS\" target=\"_blank\" rel=\"noopener noreferrer\"\n                                    class=\"systems__link\">\n                                    <i class='bx bx-code-alt'></i>\n                                    <span data-i18n=\"systems.viewGitHub\">GitHub</span>\n                                </a>\n                            </div>\n                        </div>\n\n                        <!-- AegisBot -->\n                        <div class=\"systems__card systems__card--mine\">\n                            <div class=\"systems__card-header\">\n                                <i class='bx bx-bot systems__icon'></i>\n                                <h3 class=\"systems__card-title\">Aegis Telegram Bot Manager</h3>\n                                <span class=\"systems__badge\" data-i18n=\"systems.badge.madeByMe\">Made by me</span>\n                            </div>\n                            <p class=\"systems__card-description\" data-i18n=\"systems.aegis.description\">Telegram Bot\n                                Management</p>\n                            <div class=\"systems__card-links\">\n                                <a href=\"https://aegis.fabiseitz.de\" target=\"_blank\" rel=\"noopener noreferrer\"\n                                    class=\"systems__link\">\n                                    <i class='bx bx-link-external'></i>\n                                    <span>aegis.fabiseitz.de</span>\n                                </a>\n                                <a href=\"https://github.com/FaserF/aegisbot\" target=\"_blank\" rel=\"noopener noreferrer\"\n                                    class=\"systems__link\">\n                                    <i class='bx bx-code-alt'></i>\n                                    <span data-i18n=\"systems.viewGitHub\">GitHub</span>\n                                </a>\n                            </div>\n                        </div>\n                    </div>\n                </div>\n\n                <div class=\"systems__back\">\n                    <a href=\"status.html\" class=\"button\" data-i18n=\"systems.statusButton\">Systemerreichbarkeit</a>\n                    <a href=\"index.html\" class=\"button button--ghost\" data-i18n=\"systems.backButton\">Zurück zur\n                        Startseite</a>\n                </div>\n            </div>\n        </section>\n\n        <!--===== FOOTER =====-->\n        ";
+import FabIcon from "../components/FabIcon.astro";
+
+const thirdParty = [
+  { name: "Home Assistant", icon: "home", key: "homeassistant", desc: "Smart Home", github: "https://github.com/home-assistant/core" },
+  { name: "Bitwarden", icon: "lock", key: "bitwarden", desc: "Password Manager", github: "https://github.com/bitwarden/server" },
+  { name: "Paperless-ngx", icon: "file", key: "paperless", desc: "Document Management", github: "https://github.com/paperless-ngx/paperless-ngx" },
+  { name: "Wiki.js", icon: "book", key: "wiki", desc: "Knowledge Base", url: "https://wiki.fabiseitz.de", urlLabel: "wiki.fabiseitz.de", github: "https://github.com/requarks/wiki" },
+];
+
+const myProjects = [
+  { name: "Solumati", icon: "code", key: "solumati", desc: "Custom Solution", url: "https://solumati.fabiseitz.de", urlLabel: "solumati.fabiseitz.de", github: "https://github.com/FaserF/Solumati" },
+  { name: "faneX-ID", icon: "id-card", key: "fanexid", desc: "Identity Management System", url: "https://fanex-id.fabiseitz.de", urlLabel: "fanex-id.fabiseitz.de", github: "https://fanex-id.github.io/" },
+  { name: "ShieldDNS", icon: "shield", key: "shielddns", desc: "DNS Proxy & Filter", github: "https://github.com/FaserF/ShieldDNS" },
+  { name: "AegisBot Manager", icon: "bot", key: "aegis", desc: "Telegram Bot Management", url: "https://aegis.fabiseitz.de", urlLabel: "aegis.fabiseitz.de", github: "https://github.com/FaserF/AegisBot" },
+];
 ---
 
 <SiteLayout
-  title="Fabian Seitz - FaserF"
-  description="Systems Overview — servers and services operated by Fabian Seitz"
-  scripts={[]}
-  loadTurnstile={false}
+  title="Fabian Seitz - FaserF — Systems"
+  description="Overview of self-hosted services and open-source platforms operated by Fabian Seitz (FaserF)."
+  canonical="https://fabiseitz.de/systems"
 >
-  <Fragment set:html={content} />
+  <section class="systems section" id="systems">
+    <div class="systems__container bd-grid">
+      <div class="systems__header">
+        <h1 class="section-title" data-i18n="systems.title">Systems</h1>
+        <p class="section-description" data-i18n="systems.description">
+          Overview of the servers and services I operate and use.
+        </p>
+      </div>
+
+      <div class="systems__category">
+        <h2 class="systems__category-title" data-i18n="systems.category.thirdParty">External Services</h2>
+        <div class="systems__grid">
+          {thirdParty.map((svc) => (
+            <div class="systems__card">
+              <div class="systems__card-header">
+                <FabIcon name={svc.icon} class="systems__icon" />
+                <h3 class="systems__card-title">{svc.name}</h3>
+              </div>
+              <p class="systems__card-description" data-i18n={`systems.${svc.key}.description`}>{svc.desc}</p>
+              <div class="systems__card-links">
+                {svc.url && (
+                  <a href={svc.url} target="_blank" rel="noopener noreferrer" class="systems__link">
+                    <FabIcon name="link" />
+                    <span>{svc.urlLabel}</span>
+                  </a>
+                )}
+                <a href={svc.github} target="_blank" rel="noopener noreferrer" class="systems__link">
+                  <FabIcon name="code" />
+                  <span data-i18n="systems.viewGitHub">GitHub</span>
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="systems__category" style="margin-top:2rem;">
+        <h2 class="systems__category-title" data-i18n="systems.category.myProjects">My Projects</h2>
+        <div class="systems__grid">
+          {myProjects.map((svc) => (
+            <div class="systems__card systems__card--mine">
+              <div class="systems__card-header">
+                <FabIcon name={svc.icon} class="systems__icon" />
+                <h3 class="systems__card-title">{svc.name}</h3>
+                <span class="systems__badge" data-i18n="systems.badge.madeByMe">Made by me</span>
+              </div>
+              <p class="systems__card-description" data-i18n={`systems.${svc.key}.description`}>{svc.desc}</p>
+              <div class="systems__card-links">
+                {svc.url && (
+                  <a href={svc.url} target="_blank" rel="noopener noreferrer" class="systems__link">
+                    <FabIcon name="link" />
+                    <span>{svc.urlLabel}</span>
+                  </a>
+                )}
+                <a href={svc.github} target="_blank" rel="noopener noreferrer" class="systems__link">
+                  <FabIcon name="code" />
+                  <span data-i18n="systems.viewGitHub">GitHub</span>
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="systems__back">
+        <a href="/status" class="button" data-i18n="systems.statusButton">System Availability</a>
+        <a href="/" class="button button--ghost" data-i18n="systems.backButton">Back to Homepage</a>
+      </div>
+    </div>
+  </section>
 </SiteLayout>

@@ -1,0 +1,25 @@
+---
+import FabIcon from "../FabIcon.astro";
+
+const faqs = [
+  { key: "price", icon: "euro", q: "How much does a lesson cost?", a: "One lesson costs €40 and lasts 45 minutes." },
+  { key: "duration", icon: "clock", q: "Why does a lesson last 45 minutes?", a: "45 minutes is the adult education standard at Volkshochschulen." },
+  { key: "billing", icon: "card", q: "How does billing work?", a: "Billing is handled directly by the VHS after each signed session." },
+  { key: "iban", icon: "bank", q: "Where do I provide my IBAN?", a: "Directly with the VHS administration office for SEPA debit." },
+  { key: "offer", icon: "book", q: "Which 1-on-1 lessons do I offer?", a: "IT topics across Windows, macOS, Linux, smartphones, smart home, and security." },
+];
+---
+
+<div class="vhs__content" id="faq">
+  {faqs.map((faq) => (
+    <div class="vhs__faq-item">
+      <div class="vhs__faq-header">
+        <FabIcon name={faq.icon} class="vhs__faq-icon" />
+        <h3 class="vhs__faq-question" data-i18n={`vhs.faq.${faq.key}.question`}>{faq.q}</h3>
+      </div>
+      <div class="vhs__faq-answer">
+        <p data-i18n={`vhs.faq.${faq.key}.answer`}>{faq.a}</p>
+      </div>
+    </div>
+  ))}
+</div>

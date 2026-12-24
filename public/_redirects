@@ -3,8 +3,8 @@
 # Note: Cloudflare Pages serves clean URLs (/impressum -> impressum.html)
 # natively; do NOT add /page -> /page.html 200 rules (causes 308 loop).
 # ----------------------------------------------------
-/go/tr                  https://refnocode.trade.re/bcnklq6w                 302
-/go/traderepublic       https://refnocode.trade.re/bcnklq6w                 302
+/go/tr                  https://traderepublic.com                           302
+/go/traderepublic       https://traderepublic.com                           302
 /go/finanzfluss         https://www.finanzfluss.de/copilot/                 302
 /go/ledger              https://shop.ledger.com                             302
 /go/audible             https://www.amazon.de/hz/audible/mlp                302

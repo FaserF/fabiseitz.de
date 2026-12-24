@@ -290,15 +290,15 @@ class GitHubCV {
             card.innerHTML = `
                 <div class="github-cv__year-header">
                     <h4 class="github-cv__year-title">${year.year}</h4>
-                    <i class='bx bx-link-external github-cv__link-icon'></i>
+                    ${window.fabIcon ? window.fabIcon("bx-link-external", "github-cv__link-icon") : ""}
                 </div>
                 <div class="github-cv__year-stats">
                     <div class="github-cv__year-stat">
-                        <i class='bx bx-folder'></i>
+                        ${window.fabIcon ? window.fabIcon("bx-folder", "") : ""}
                         <span>${year.newRepos} ${this.getTranslation('githubCv.yearly.newRepos', 'neue Repos')}</span>
                     </div>
                     <div class="github-cv__year-stat">
-                        <i class='bx bx-code-alt'></i>
+                        ${window.fabIcon ? window.fabIcon("bx-code-alt", "") : ""}
                         <span>${year.activeRepos} ${this.getTranslation('githubCv.yearly.activeRepos', 'aktive Repos')}</span>
                     </div>
                 </div>
@@ -331,11 +331,11 @@ class GitHubCV {
             item.innerHTML = `
                 <div class="github-cv__focus-year">${change.year}</div>
                 <div class="github-cv__focus-content">
-                    <i class='bx bx-transfer'></i>
+                    ${window.fabIcon ? window.fabIcon("bx-transfer", "") : ""}
                     <span>${this.getTranslation('githubCv.focus.shift', 'Fokuswechsel')}: <strong>${change.from}</strong> → <strong>${change.to}</strong></span>
                     <span class="github-cv__focus-repos">(${change.repos} ${this.getTranslation('githubCv.focus.repos', 'Repos')})</span>
                 </div>
-                <i class='bx bx-link-external github-cv__link-icon'></i>
+                ${window.fabIcon ? window.fabIcon("bx-link-external", "github-cv__link-icon") : ""}
             `;
             container.appendChild(item);
         });
@@ -349,7 +349,7 @@ class GitHubCV {
             const card = document.createElement('div');
             card.className = 'github-cv__achievement-card';
             card.innerHTML = `
-                <i class='bx ${achievement.icon} github-cv__achievement-icon'></i>
+                ${window.fabIcon ? window.fabIcon(achievement.icon, "github-cv__achievement-icon") : ""}
                 <div class="github-cv__achievement-content">
                     <h4 class="github-cv__achievement-title">${achievement.title}</h4>
                     <p class="github-cv__achievement-description">${achievement.description}</p>
@@ -376,10 +376,10 @@ class GitHubCV {
                     <div class="github-cv__project-meta">
                         ${project.stars > 0 ? `
                             <span class="github-cv__project-stars">
-                                <i class='bx bx-star'></i> ${project.stars}
+                                ${window.fabIcon ? window.fabIcon("bx-star", "") : ""} ${project.stars}
                             </span>
                         ` : ''}
-                        <i class='bx bx-link-external github-cv__link-icon'></i>
+                        ${window.fabIcon ? window.fabIcon("bx-link-external", "github-cv__link-icon") : ""}
                     </div>
                 </div>
                 <p class="github-cv__project-description">${this.escapeHtml(project.description)}</p>

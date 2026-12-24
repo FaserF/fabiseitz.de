@@ -1,0 +1,114 @@
+---
+const roles = [
+  {
+    key: "current",
+    title: "Microsoft & Security Administrator",
+    period: "05/2025 – present",
+    description: "Primary system responsibility for Microsoft Cloud systems and IT security in a mid-sized IT company.",
+    points: [
+      "Administration of Microsoft Cloud systems (Intune, Autopilot, Autopatch, Exchange, Teams, Azure, Azure Virtual Desktop)",
+      "Password manager administration",
+      "Client Design (Windows 11)",
+      "Development of interfaces & automations",
+      "IT Security: Antivirus systems, Microsoft Defender for Cloud, Microsoft Purview, Microsoft Autopatch",
+      "Introduction of new security policies and tools",
+      "SAP Administration",
+      "Project management & participation in IT projects",
+      "Trainer for IT specialists and IT management assistants",
+    ],
+  },
+  {
+    key: "previous1",
+    title: "IT System Specialist & SAP Basis",
+    period: "07/2019 – 04/2025",
+    description: "Primary system responsibility for IT systems and SAP Basis administration in a mid-sized IT company.",
+    points: [
+      "Software distribution (Heat DSM & Microsoft Intune)",
+      "Telephony & video conferencing (OnPrem and Microsoft Teams)",
+      "Microsoft Cloud systems (Autopilot, Autopatch, Exchange, Teams, Azure Virtual Desktop, Azure)",
+      "IT security in Microsoft & SAP environments",
+      "SAP Basis: user/role management, transports, updates, security notes, system sizing, SAP S/4HANA migration",
+      "SAP HR: supporting updates, departmental contact",
+      "SAP FI/CO BW/BI: temporary departmental contact",
+      "Rollout & provisioning of new FIORI apps",
+      "Project management & participation in IT projects",
+      "Trainer for IT specialists and IT management assistants",
+    ],
+  },
+  {
+    key: "previous2",
+    title: "2nd Level Support Specialist",
+    period: "07/2018 – 06/2019",
+    description: "Support and system administration in a mid-sized IT company.",
+    points: [
+      "1st & 2nd Level Support",
+      "Software management",
+      "User & permission management",
+      "Participation in IT projects",
+      "Primary contact for antivirus server, telephony, fax & video conferencing",
+      "IT production support",
+      "Trainer support",
+    ],
+  },
+];
+
+const certs = [
+  "Cisco CCNA Part 1",
+  "Trainer Aptitude Exam (AEVO IHK)",
+  "Microsoft MCS70-697",
+  "PowerShell for Admins",
+  "Kent School of English B2",
+  "Lateral Leadership",
+];
+---
+
+<div class="cv__section">
+  <h3 class="cv__section-title" data-i18n="cv.experience.title">Professional Experience</h3>
+  <div class="cv__timeline">
+    {roles.map((role) => (
+      <div class="cv__timeline-item">
+        <div class="cv__timeline-marker"></div>
+        <div class="cv__timeline-content">
+          <h4 class="cv__timeline-title" data-i18n={`cv.experience.${role.key}.title`}>{role.title}</h4>
+          <p class="cv__timeline-period" data-i18n={`cv.experience.${role.key}.period`}>{role.period}</p>
+          <p class="cv__timeline-description" data-i18n={`cv.experience.${role.key}.description`}>{role.description}</p>
+          <ul class="cv__timeline-list">
+            {role.points.map((pt, idx) => (
+              <li data-i18n={`cv.experience.${role.key}.point${idx + 1}`}>{pt}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<div class="cv__section">
+  <h3 class="cv__section-title" data-i18n="cv.education.title">Education &amp; Training</h3>
+  <div class="cv__timeline">
+    <div class="cv__timeline-item">
+      <div class="cv__timeline-marker"></div>
+      <div class="cv__timeline-content">
+        <h4 class="cv__timeline-title" data-i18n="cv.education.apprenticeship.title">IT Specialist Apprenticeship</h4>
+        <p class="cv__timeline-period" data-i18n="cv.education.apprenticeship.period">09/2015 – 06/2018</p>
+        <p class="cv__timeline-description" data-i18n="cv.education.apprenticeship.description">
+          Degree: IT Specialist for System Integration
+        </p>
+      </div>
+    </div>
+    <div class="cv__timeline-item">
+      <div class="cv__timeline-marker"></div>
+      <div class="cv__timeline-content">
+        <h4 class="cv__timeline-title" data-i18n="cv.education.continuous.title">Continuous Education</h4>
+        <p class="cv__timeline-description" data-i18n="cv.education.continuous.description">
+          Ongoing learning in new technologies and AI workflows.
+        </p>
+        <ul class="cv__timeline-list">
+          {certs.map((cert, idx) => (
+            <li data-i18n={`cv.education.continuous.cert${idx + 1}`}>{cert}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

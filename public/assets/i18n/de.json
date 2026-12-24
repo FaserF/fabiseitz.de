@@ -84,6 +84,10 @@
         "title": "Home Assistant",
         "description": "Verschiedene Custom Integrations und Add-ons für Home Assistant"
       },
+      "smarthomelauncher": {
+        "title": "Smart Home Launcher",
+        "description": "Open-Source Google-TV-Launcher für Android TV, Smartphone & Windows mit Medien-Hubs und HA-MQTT"
+      },
       "switchcraft": {
         "title": "SwitchCraft",
         "description": "Umfassender Packaging-Assistent für IT-Profis - optimiert den gesamten Anwendungs-Packaging-Workflow"
@@ -638,12 +642,12 @@
       "title": "Impressum - Fabian Seitz"
     },
     "title": "Impressum",
-    "subtitle": "Angaben gemäß § 5 TMG",
+    "subtitle": "Angaben gemäß § 5 DDG",
     "backButton": "Zurück zur Startseite",
     "contact": {
       "title": "Kontakt",
       "name": "Fabian Seitz",
-      "address": "[Ihre Adresse]\n[PLZ Ort]",
+      "address": "Auf Anfrage per E-Mail (zum Schutz vor automatisiertem Auslesen).",
       "email": {
         "label": "E-Mail:",
         "value": "kontakt@fabiseitz.de"
@@ -651,13 +655,13 @@
     },
     "responsible": {
       "title": "Verantwortlich für den Inhalt",
-      "text": "Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV:"
+      "text": "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:"
     },
     "disclaimer": {
       "title": "Haftungsausschluss",
       "content": {
         "title": "Haftung für Inhalte",
-        "text": "Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich."
+        "text": "Die Inhalte dieser Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Für eigene Inhalte auf diesen Seiten sind wir nach den allgemeinen Gesetzen verantwortlich."
       },
       "links": {
         "title": "Haftung für Links",
@@ -670,30 +674,30 @@
       "title": "Datenschutzerklärung - Fabian Seitz"
     },
     "title": "Datenschutzerklärung",
-    "subtitle": "Informationen zum Datenschutz gemäß DSGVO",
+    "subtitle": "Informationen zum Datenschutz gemäß DSGVO & § 25 TDDDG",
     "backButton": "Zurück zur Startseite",
     "general": {
       "title": "Allgemeine Hinweise",
-      "text": "Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können."
+      "text": "Die folgenden Hinweise geben einen kompakten Überblick darüber, wie personenbezogene Daten beim Besuch dieser Website gemäß DSGVO (Art. 13 DSGVO) und § 25 TDDDG verarbeitet werden."
     },
     "dataCollection": {
       "title": "Datenerfassung auf dieser Website",
       "server": {
-        "title": "Server-Log-Dateien",
-        "text": "Der Provider der Seiten erhebt und speichert automatisch Informationen in sogenannten Server-Log-Dateien, die Ihr Browser automatisch an uns übermittelt. Dies sind: Browsertyp und Browserversion, verwendetes Betriebssystem, Referrer URL, Hostname des zugreifenden Rechners, Uhrzeit der Serveranfrage und IP-Adresse. Eine Zusammenführung dieser Daten mit anderen Datenquellen wird nicht vorgenommen."
+        "title": "Hosting & Server-Log-Dateien (Cloudflare Pages)",
+        "text": "Diese Website wird über Cloudflare Pages bereitgestellt (EU-US Data Privacy Framework). Der Hosting-Anbieter verarbeitet technisch erforderliche Anfragedaten (Browsertyp, Betriebssystem, Referrer-URL, Uhrzeit, IP-Adresse) ausschließlich für die sichere Auslieferung, DDoS-Schutz und Stabilität (Art. 6 Abs. 1 lit. f DSGVO)."
       },
       "cookies": {
-        "title": "Cookies",
-        "text": "Diese Website verwendet keine Cookies. Es werden keine personenbezogenen Daten durch Cookies erfasst oder gespeichert."
+        "title": "Cookies & Local Storage (§ 25 Abs. 2 Nr. 2 TDDDG)",
+        "text": "Diese Website setzt keine Tracking-Cookies und lädt keine externen Schrift- oder Icon-CDNs. Technisch notwendige localStorage-Einträge speichern ausschließlich die gewählte Farb- und Spracheinstellung."
       }
     },
     "contact": {
-      "title": "Kontaktformular",
-      "text": "Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus dem Anfrageformular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter."
+      "title": "Kontaktformular, Turnstile & externe APIs",
+      "text": "Anfragen über das Kontaktformular werden über contacttomail.fabiseitz.de verarbeitet und mit Cloudflare Turnstile vor automatisiertem Missbrauch geschützt (Art. 6 Abs. 1 lit. f / lit. b DSGVO). Auf /github und /github-cv werden öffentliche Repository-Daten optional direkt im Browser von der GitHub-API geladen."
     },
     "rights": {
       "title": "Ihre Rechte",
-      "text": "Sie haben jederzeit das Recht, Auskunft über Ihre bei uns gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger und den Zweck der Datenverarbeitung zu erhalten. Außerdem haben Sie ein Recht auf Berichtigung, Sperrung oder Löschung dieser Daten. Hierzu sowie zu weiteren Fragen zum Thema Datenschutz können Sie sich jederzeit unter der im Impressum angegebenen Adresse an uns wenden."
+      "text": "Sie haben jederzeit das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Beschwerde bei einer Aufsichtsbehörde (Art. 15–21, 77 DSGVO). Für Datenschutzanfragen wenden Sie sich bitte an die im Impressum angegebene E-Mail-Adresse."
     }
   },
   "systems": {

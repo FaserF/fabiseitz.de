@@ -94,7 +94,7 @@
         if (descriptionEl) {
             descriptionEl.innerHTML = `
                 <div class="vhs-calendar-warning" style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.5); border-radius: var(--border-radius-md); padding: var(--space-md); margin-bottom: var(--space-md);">
-                    <i class='bx bx-error-circle' style="color: #f59e0b; margin-right: var(--space-xs);"></i>
+                    <span style="color: #f59e0b; margin-right: var(--space-xs);">${window.fabIcon ? window.fabIcon("bx-error-circle", "") : ""}</span>
                     <span>${getTranslation('vhs.calendar.fallbackWarning', 'Live-Kalenderdaten nicht verfügbar. Angezeigte Termine sind eventuell nicht aktuell – ich bestätige die Verfügbarkeit nach Ihrer Anfrage.')}</span>
                 </div>
             `;
@@ -159,7 +159,7 @@
         if (widgetContainer) {
             widgetContainer.innerHTML = `
                 <div style="text-align: center; padding: 4rem; color: var(--color-text-secondary);">
-                    <i class='bx bx-loader-alt bx-spin' style="font-size: 3rem; color: var(--color-primary); margin-bottom: 1rem;"></i>
+                    <span style="font-size: 3rem; color: var(--color-primary); margin-bottom: 1rem;">${window.fabIcon ? window.fabIcon("bx-loader-alt", "bx-spin") : ""}</span>
                     <p>${window.i18n?.t('vhs.calendar.loading', 'Lade Kalenderdaten...')}</p>
                     <small style="opacity: 0.7; display: block; margin-top: 0.5rem;" id="vhs-loading-status"></small>
                 </div>
@@ -806,7 +806,7 @@
             const message = customMessage || (window.i18n?.t('vhs.calendar.errorConnection') || 'Keine Verbindung zum Kalender. Bitte stellen Sie eine manuelle Anfrage.');
             widgetContainer.innerHTML = `
                 <div class="vhs-calendar-error">
-                    <i class='bx bx-error-circle'></i>
+                    ${window.fabIcon ? window.fabIcon("bx-error-circle", "") : ""}
                     <p>${customMessage ? message : '<span data-i18n="vhs.calendar.errorConnection">Keine Verbindung zum Kalender. Bitte stellen Sie eine manuelle Anfrage.</span>'}</p>
                 </div>
             `;

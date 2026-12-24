@@ -13,8 +13,8 @@
     "lint": "astro build && node tests/lint-test.js"
   },
   "dependencies": {
-    "@faserf/astro-ui": "^8.0.0",
-    "@faserf/tokens": "^8.0.0",
+    "@faserf/astro-ui": "^8.10.0",
+    "@faserf/tokens": "^8.9.0",
     "astro": "^7.5.2"
   },
   "engines": {

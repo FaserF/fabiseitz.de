@@ -1,13 +1,72 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-const content = "<!--===== GITHUB PROJECTS =====-->\n        <section class=\"github-projects section\" id=\"github-projects\">\n            <h2 class=\"section-title\" data-i18n=\"github.title\">Alle GitHub Projekte</h2>\n            <p class=\"section-description\" data-i18n=\"github.description\">\n                Eine vollständige Übersicht aller meiner öffentlichen GitHub-Projekte, live und dynamisch geladen.\n            </p>\n\n            <div class=\"github-projects__container\">\n                <div class=\"github-projects__filter\">\n                    <input type=\"text\" id=\"github-search\" class=\"github-projects__search\"\n                        placeholder=\"Projekte durchsuchen...\" data-i18n-placeholder=\"github.searchPlaceholder\">\n                    <div class=\"github-projects__filter-buttons\">\n                        <button class=\"github-filter-btn active\" data-filter=\"all\"\n                            data-i18n=\"github.filterAll\">Alle</button>\n                        <button class=\"github-filter-btn\" data-filter=\"language\"\n                            data-i18n=\"github.filterLanguage\">Sprache</button>\n                        <button class=\"github-filter-btn\" data-filter=\"updated\"\n                            data-i18n=\"github.filterUpdated\">Aktualisiert</button>\n                    </div>\n                </div>\n\n                <div class=\"github-projects__loading\" id=\"github-loading\">\n                    <i class='bx bx-loader-alt bx-spin'></i>\n                    <span data-i18n=\"github.loading\">Lade Projekte...</span>\n                </div>\n\n                <div class=\"github-projects__grid\" id=\"github-projects-grid\">\n                    <!-- Projects will be loaded here dynamically -->\n                </div>\n\n                <div class=\"github-projects__error\" id=\"github-error\" style=\"display: none;\">\n                    <i class='bx bx-error-circle'></i>\n                    <p data-i18n=\"github.error\">Fehler beim Laden der Projekte. Bitte versuche es später erneut.\n                    </p>\n                </div>\n            </div>\n        </section>\n\n        <!--===== GITHUB ACTIVITY =====-->\n        <section class=\"github-activity section\" id=\"github-activity-section\">\n            <h2 class=\"section-title\" data-i18n=\"github.activity.title\">GitHub Aktivitäten</h2>\n            <p class=\"section-description\" data-i18n=\"github.activity.description\">\n                Neue Releases und aktive Projekte mit viel Entwicklungsaktivität.\n            </p>\n            <div id=\"github-activity\">\n                <!-- Activity will be loaded here dynamically -->\n            </div>\n        </section>\n\n        <!--===== GITHUB CV =====-->\n        <section class=\"github-cv section\" id=\"github-cv\">\n            <h2 class=\"section-title\" data-i18n=\"github.cv.title\">GitHub Lebenslauf</h2>\n            <p class=\"section-description\" data-i18n=\"github.cv.description\">\n                Meine GitHub-Statistiken, Achievements und Projektgeschichte.\n            </p>\n            <div class=\"github-cv__link-container\">\n                <a href=\"github-cv.html\" class=\"button\">\n                    <i class='bx bx-stats'></i>\n                    <span data-i18n=\"github.cv.viewButton\">GitHub Lebenslauf ansehen</span>\n                </a>\n            </div>\n        </section>\n\n        <div class=\"github__back\">\n            <a href=\"index.html\" class=\"button button--ghost\" data-i18n=\"githubPage.backButton\">Zurück zur\n                Startseite</a>\n        </div>\n\n        <!--===== FOOTER =====-->\n        ";
+import FabIcon from "../components/FabIcon.astro";
 ---
 
 <SiteLayout
-  title="Fabian Seitz - FaserF"
-  description="GitHub projects and activity by Fabian Seitz — public repositories, releases, and development statistics"
-  scripts={["/assets/js/github-api-service.js","/assets/js/github-widget.js","/assets/js/github-activity.js"]}
-  loadTurnstile={false}
+  title="Fabian Seitz - FaserF — GitHub"
+  description="Public GitHub repositories, releases, and active open-source development by Fabian Seitz (FaserF)."
+  canonical="https://fabiseitz.de/github"
+  scripts={["/assets/js/github-api-service.js", "/assets/js/github-widget.js", "/assets/js/github-activity.js"]}
 >
-  <Fragment set:html={content} />
+  <section class="github-projects section" id="github-projects">
+    <h1 class="section-title" data-i18n="github.title">All GitHub Projects</h1>
+    <p class="section-description" data-i18n="github.description">
+      A complete overview of my public GitHub repositories, loaded dynamically from the GitHub API.
+    </p>
+
+    <div class="github-projects__container bd-grid">
+      <div class="github-projects__filter">
+        <input
+          type="text"
+          id="github-search"
+          class="github-projects__search"
+          placeholder="Search projects..."
+          data-i18n-placeholder="github.searchPlaceholder"
+        />
+        <div class="github-projects__filter-buttons">
+          <button class="github-filter-btn active" data-filter="all" data-i18n="github.filterAll">All</button>
+          <button class="github-filter-btn" data-filter="language" data-i18n="github.filterLanguage">Language</button>
+          <button class="github-filter-btn" data-filter="updated" data-i18n="github.filterUpdated">Updated</button>
+        </div>
+      </div>
+
+      <div class="github-projects__loading" id="github-loading">
+        <FabIcon name="loader" spin={true} />
+        <span data-i18n="github.loading">Loading projects...</span>
+      </div>
+
+      <div class="github-projects__grid" id="github-projects-grid"></div>
+
+      <div class="github-projects__error" id="github-error" style="display: none;">
+        <FabIcon name="error" />
+        <p data-i18n="github.error">Failed to load projects. Please try again later.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="github-activity section" id="github-activity-section">
+    <h2 class="section-title" data-i18n="github.activity.title">GitHub Activity</h2>
+    <p class="section-description" data-i18n="github.activity.description">
+      Recent releases and actively maintained open-source repositories.
+    </p>
+    <div id="github-activity" class="bd-grid"></div>
+  </section>
+
+  <section class="github-cv section" id="github-cv">
+    <h2 class="section-title" data-i18n="github.cv.title">GitHub CV</h2>
+    <p class="section-description" data-i18n="github.cv.description">
+      Statistics, achievements, and project history on GitHub.
+    </p>
+    <div class="github-cv__link-container" style="text-align:center;">
+      <a href="/github-cv" class="button">
+        <FabIcon name="stats" />
+        <span data-i18n="github.cv.viewButton">View GitHub CV</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="github__back">
+    <a href="/" class="button button--ghost" data-i18n="githubPage.backButton">Back to Homepage</a>
+  </div>
 </SiteLayout>

@@ -1,13 +1,43 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-const content = "<!--===== FASERF SECTION =====-->\n        <section class=\"faserf section\" id=\"faserf\">\n            <div class=\"faserf__container bd-grid\">\n                <div class=\"faserf__header\">\n                    <h1 class=\"section-title\" data-i18n=\"faserf.title\">Die Geschichte hinter FaserF</h1>\n                </div>\n\n                <div class=\"faserf__content\">\n                    <div class=\"faserf__logo-section\">\n                        <img src=\"https://avatars.githubusercontent.com/u/12374134?v=4\" alt=\"FaserF GitHub Avatar\"\n                            class=\"faserf__logo\">\n                        <div class=\"faserf__name\">FaserF</div>\n                    </div>\n\n                    <div class=\"faserf__background-section\">\n                        <img src=\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQt6Ex0Kdjf4NpMcbB94C_OA_jERVRZ1XaFLQ&s\"\n                            alt=\"FaserF Background\" class=\"faserf__background-image\">\n                        <p class=\"faserf__background-note\" data-i18n=\"faserf.backgroundNote\">\n                            Dieses Bild war früher mein Hintergrund und wurde seitdem als Erinnerung erhalten, auch wenn\n                            es veraltet ist.\n                        </p>\n                    </div>\n\n                    <div class=\"faserf__explanation-box\">\n                        <p class=\"faserf__text\" data-i18n=\"faserf.text1\">\n                            Als Kind wurde ich von meinen Freunden \"Faser\" genannt - ein witziger und lustiger\n                            Spitzname, der mir gegeben wurde.\n                        </p>\n                        <p class=\"faserf__text\" data-i18n=\"faserf.text2\">\n                            Das hintere \"F\" steht für meinen Vornamen <strong>Fabian</strong>, wodurch der Name\n                            <strong>FaserF</strong> entstand.\n                        </p>\n                        <p class=\"faserf__text\" data-i18n=\"faserf.text3\">\n                            Der Name hat sich anschließend primär in der Gaming-Szene gehalten und ist dadurch zu einem\n                            festen Bestandteil meines Usertags im Internet geworden. Heute verwende ich ihn auf GitHub,\n                            in Projekten und in der Entwickler-Community.\n                        </p>\n                    </div>\n                </div>\n\n                <div class=\"faserf__back\">\n                    <a href=\"index.html\" class=\"button\" data-i18n=\"faserf.backButton\">Zurück zur Startseite</a>\n                </div>\n            </div>\n        </section>";
 ---
 
 <SiteLayout
-  title="Fabian Seitz - FaserF"
-  description="The story behind the FaserF handle — a childhood nickname turned developer identity"
-  scripts={[]}
-  loadTurnstile={false}
+  title="Fabian Seitz - FaserF — Origin"
+  description="The story behind the handle FaserF — Fabian Seitz's nickname on GitHub and in open-source communities."
+  canonical="https://fabiseitz.de/faserf"
 >
-  <Fragment set:html={content} />
+  <section class="faserf section" id="faserf">
+    <div class="faserf__container bd-grid">
+      <div class="faserf__header">
+        <h1 class="section-title" data-i18n="faserf.title">The Story Behind FaserF</h1>
+      </div>
+
+      <div class="faserf__content">
+        <div class="faserf__logo-section">
+          <img src="/assets/img/faserf-avatar.png" alt="FaserF GitHub Avatar" class="faserf__logo" />
+          <div class="faserf__name">FaserF</div>
+        </div>
+
+        <div class="faserf__explanation-box">
+          <p class="faserf__text" data-i18n="faserf.text1">
+            As a kid, my friends nicknamed me "Faser" — a fun nickname that stuck over the years.
+          </p>
+          <p class="faserf__text" data-i18n="faserf.text2">
+            The trailing "F" stands for my first name <strong>Fabian</strong>, forming <strong>FaserF</strong>.
+          </p>
+          <p class="faserf__text" data-i18n="faserf.text3">
+            The name stayed with me through gaming and open-source communities, and today I use it across GitHub, projects, and developer tools.
+          </p>
+          <p class="faserf__background-note" data-i18n="faserf.backgroundNote" style="color:var(--faserf-text-muted);font-size:0.88rem;margin-top:1rem;">
+            Legacy external background artwork was replaced with a local avatar copy for privacy and zero third-party requests.
+          </p>
+        </div>
+      </div>
+
+      <div class="faserf__back">
+        <a href="/" class="button" data-i18n="faserf.backButton">Back to Homepage</a>
+      </div>
+    </div>
+  </section>
 </SiteLayout>

@@ -116,7 +116,7 @@ class GitHubWidget {
         if (this.filteredRepos.length === 0) {
             gridEl.innerHTML = `
                 <div class="github-project__empty">
-                    <i class='bx bx-search-alt-2'></i>
+                    ${window.fabIcon ? window.fabIcon("bx-search-alt-2", "") : ""}
                     <p data-i18n="github.noResults">Keine Projekte gefunden</p>
                 </div>
             `;
@@ -181,7 +181,7 @@ class GitHubWidget {
             <div class="github-project-card">
                 <div class="github-project-card__header">
                     <a href="${repo.html_url}" target="_blank" class="github-project-card__title">
-                        <i class='bx bx-code-alt'></i>
+                        ${window.fabIcon ? window.fabIcon("bx-code-alt", "") : ""}
                         ${this.escapeHtml(repo.name)}
                     </a>
                     ${repo.private ? '<span class="github-project-card__private">Private</span>' : ''}
@@ -193,17 +193,17 @@ class GitHubWidget {
                         ${this.escapeHtml(language)}
                     </span>
                     <span class="github-project-card__stats">
-                        <i class='bx bx-star'></i> ${stars}
-                        <i class='bx bx-git-branch'></i> ${forks}
+                        ${window.fabIcon ? window.fabIcon("bx-star", "") : ""} ${stars}
+                        ${window.fabIcon ? window.fabIcon("bx-git-branch", "") : ""} ${forks}
                     </span>
                 </div>
                 <div class="github-project-card__footer">
                     <span class="github-project-card__updated">
-                        <i class='bx bx-time-five'></i>
+                        ${window.fabIcon ? window.fabIcon("bx-time-five", "") : ""}
                         ${updatedLabel} ${updatedDate}
                     </span>
                     <a href="${repo.html_url}" target="_blank" class="github-project-card__link">
-                        <i class='bx bx-link-external'></i>
+                        ${window.fabIcon ? window.fabIcon("bx-link-external", "") : ""}
                     </a>
                 </div>
             </div>

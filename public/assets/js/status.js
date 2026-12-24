@@ -262,13 +262,13 @@ class SystemStatus {
         if (system.isPrivate) {
             // Private system - show text but no clickable link
             urlHtml = `<span class="status__private-note">
-                <i class='bx bx-lock-alt'></i>
+                ${window.fabIcon ? window.fabIcon("bx-lock-alt", "") : ""}
                 <span data-i18n="status.privateSystem">${this.t('status.privateSystem', 'Not intended for public access')}</span>
             </span>`;
         } else if (system.url) {
             // Public system with URL
             urlHtml = `<a href="${system.url}" target="_blank" rel="noopener noreferrer" class="status__link">
-                <i class='bx bx-link-external'></i>
+                ${window.fabIcon ? window.fabIcon("bx-link-external", "") : ""}
                 <span>${this.escapeHtml(system.url.replace('https://', ''))}</span>
             </a>`;
         } else {
@@ -278,7 +278,7 @@ class SystemStatus {
 
         const githubHtml = system.github
             ? `<a href="${system.github}" target="_blank" rel="noopener noreferrer" class="status__link">
-                <i class='bx bx-code-alt'></i>
+                ${window.fabIcon ? window.fabIcon("bx-code-alt", "") : ""}
                 <span data-i18n="status.viewGitHub">GitHub</span>
             </a>`
             : '';
@@ -291,7 +291,7 @@ class SystemStatus {
                 </div>
                 <div class="status__card-body">
                     <div class="status__status-text">
-                        <i class='bx ${statusIcon}'></i>
+                        ${window.fabIcon ? window.fabIcon(statusIcon) : ""}
                         <span>${statusText}</span>
                         ${responseTimeHtml}
                     </div>

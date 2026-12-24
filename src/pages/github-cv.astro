@@ -1,13 +1,79 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-const content = "<section class=\"github-cv section\" id=\"github-cv\">\n            <div class=\"github-cv__container bd-grid\">\n                <div class=\"github-cv__header\">\n                    <h2 class=\"section-title\" data-i18n=\"github.cv.title\">GitHub Lebenslauf</h2>\n                    <p class=\"section-subtitle\" data-i18n=\"githubCv.subtitle\">\n                        Meine Entwicklungsstatistiken, Projekte und Achievements auf GitHub\n                    </p>\n                </div>\n\n                <!-- Loading State -->\n                <div id=\"github-cv-loading\" class=\"github-cv__loading\">\n                    <i class='bx bx-loader-alt bx-spin'></i>\n                    <p data-i18n=\"githubCv.loading\">Lade GitHub-Daten...</p>\n                </div>\n\n                <!-- Error State -->\n                <div id=\"github-cv-error\" class=\"github-cv__error\" style=\"display: none;\">\n                    <i class='bx bx-error-circle'></i>\n                    <p data-i18n=\"githubCv.error\">Fehler beim Laden der GitHub-Daten.</p>\n                </div>\n\n                <!-- Content -->\n                <div id=\"github-cv-content\" class=\"github-cv__content\" style=\"display: none;\">\n                    <!-- Overview Stats -->\n                    <div class=\"github-cv__overview\">\n                        <div class=\"github-cv__stat-card\">\n                            <i class='bx bx-code-alt github-cv__stat-icon'></i>\n                            <div class=\"github-cv__stat-content\">\n                                <h3 class=\"github-cv__stat-value\" id=\"total-commits\">-</h3>\n                                <p class=\"github-cv__stat-label\" data-i18n=\"githubCv.stats.totalCommits\">Gesamt Commits\n                                </p>\n                            </div>\n                        </div>\n                        <div class=\"github-cv__stat-card\">\n                            <i class='bx bx-folder github-cv__stat-icon'></i>\n                            <div class=\"github-cv__stat-content\">\n                                <h3 class=\"github-cv__stat-value\" id=\"total-repos\">-</h3>\n                                <p class=\"github-cv__stat-label\" data-i18n=\"githubCv.stats.totalRepos\">Repositories</p>\n                            </div>\n                        </div>\n                        <div class=\"github-cv__stat-card\">\n                            <i class='bx bx-star github-cv__stat-icon'></i>\n                            <div class=\"github-cv__stat-content\">\n                                <h3 class=\"github-cv__stat-value\" id=\"total-stars\">-</h3>\n                                <p class=\"github-cv__stat-label\" data-i18n=\"githubCv.stats.totalStars\">Sterne erhalten\n                                </p>\n                            </div>\n                        </div>\n                        <div class=\"github-cv__stat-card\">\n                            <i class='bx bx-git-branch github-cv__stat-icon'></i>\n                            <div class=\"github-cv__stat-content\">\n                                <h3 class=\"github-cv__stat-value\" id=\"total-contributions\">-</h3>\n                                <p class=\"github-cv__stat-label\" data-i18n=\"githubCv.stats.contributions\">Beiträge</p>\n                            </div>\n                        </div>\n                    </div>\n\n                    <!-- Yearly Breakdown -->\n                    <div class=\"github-cv__section\">\n                        <h3 class=\"github-cv__section-title\" data-i18n=\"githubCv.yearly.title\">Jährliche Übersicht</h3>\n                        <div id=\"yearly-breakdown\" class=\"github-cv__yearly-grid\"></div>\n                    </div>\n\n                    <!-- Project Focus Changes -->\n                    <div class=\"github-cv__section\">\n                        <h3 class=\"github-cv__section-title\" data-i18n=\"githubCv.focus.title\">Projektfokus &\n                            Entwicklungen</h3>\n                        <div id=\"focus-changes\" class=\"github-cv__focus-list\"></div>\n                    </div>\n\n                    <!-- Achievements -->\n                    <div class=\"github-cv__section\">\n                        <h3 class=\"github-cv__section-title\" data-i18n=\"githubCv.achievements.title\">Achievements</h3>\n                        <div id=\"achievements\" class=\"github-cv__achievements-grid\"></div>\n                    </div>\n\n                    <!-- Recent Projects -->\n                    <div class=\"github-cv__section\">\n                        <h3 class=\"github-cv__section-title\" data-i18n=\"githubCv.recentProjects.title\">Neueste Projekte\n                        </h3>\n                        <div id=\"recent-projects\" class=\"github-cv__projects-grid\"></div>\n                    </div>\n                </div>\n\n                <div class=\"github-cv__back\">\n                    <a href=\"github.html\" class=\"button button--ghost\" data-i18n=\"github.cv.backToGitHub\">Zurück zu\n                        GitHub Projekten</a>\n                    <a href=\"cv.html\" class=\"button button--ghost\" data-i18n=\"github.cv.backToCv\">Zurück zum\n                        Lebenslauf</a>\n                    <a href=\"index.html\" class=\"button button--ghost\" data-i18n=\"github.cv.backHome\">Zurück zur\n                        Startseite</a>\n                </div>\n            </div>\n        </section>\n\n        <!--===== FOOTER =====-->\n        ";
+import FabIcon from "../components/FabIcon.astro";
+
+const stats = [
+  { id: "total-commits", icon: "code", key: "totalCommits", label: "Total Commits" },
+  { id: "total-repos", icon: "folder", key: "totalRepos", label: "Repositories" },
+  { id: "total-stars", icon: "star", key: "totalStars", label: "Stars Earned" },
+  { id: "total-contributions", icon: "git-branch", key: "contributions", label: "Contributions" },
+];
 ---
 
 <SiteLayout
-  title="Fabian Seitz - FaserF"
-  description="GitHub Resume of Fabian Seitz — development statistics, commits, projects, and achievements"
-  scripts={["/assets/js/github-api-service.js","/assets/js/github-cv.js"]}
-  loadTurnstile={false}
+  title="Fabian Seitz - FaserF — GitHub CV"
+  description="GitHub development statistics, yearly breakdown, achievements, and recent repositories for Fabian Seitz (FaserF)."
+  canonical="https://fabiseitz.de/github-cv"
+  scripts={["/assets/js/github-api-service.js", "/assets/js/github-cv.js"]}
 >
-  <Fragment set:html={content} />
+  <section class="github-cv section" id="github-cv">
+    <div class="github-cv__container bd-grid">
+      <div class="github-cv__header">
+        <h1 class="section-title" data-i18n="github.cv.title">GitHub CV</h1>
+        <p class="section-description" data-i18n="githubCv.subtitle">
+          Development statistics, projects, and achievements on GitHub.
+        </p>
+      </div>
+
+      <div id="github-cv-loading" class="github-cv__loading">
+        <FabIcon name="loader" spin={true} />
+        <p data-i18n="githubCv.loading">Loading GitHub data...</p>
+      </div>
+
+      <div id="github-cv-error" class="github-cv__error" style="display: none;">
+        <FabIcon name="error" />
+        <p data-i18n="githubCv.error">Failed to load GitHub data.</p>
+      </div>
+
+      <div id="github-cv-content" class="github-cv__content" style="display: none;">
+        <div class="github-cv__overview">
+          {stats.map((s) => (
+            <div class="github-cv__stat-card">
+              <FabIcon name={s.icon} class="github-cv__stat-icon" />
+              <div class="github-cv__stat-content">
+                <h3 class="github-cv__stat-value" id={s.id}>-</h3>
+                <p class="github-cv__stat-label" data-i18n={`githubCv.stats.${s.key}`}>{s.label}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="github-cv__section">
+          <h3 class="github-cv__section-title" data-i18n="githubCv.yearly.title">Yearly Overview</h3>
+          <div id="yearly-breakdown" class="github-cv__yearly-grid"></div>
+        </div>
+
+        <div class="github-cv__section">
+          <h3 class="github-cv__section-title" data-i18n="githubCv.focus.title">Project Focus &amp; Evolution</h3>
+          <div id="focus-changes" class="github-cv__focus-list"></div>
+        </div>
+
+        <div class="github-cv__section">
+          <h3 class="github-cv__section-title" data-i18n="githubCv.achievements.title">Achievements</h3>
+          <div id="achievements" class="github-cv__achievements-grid"></div>
+        </div>
+
+        <div class="github-cv__section">
+          <h3 class="github-cv__section-title" data-i18n="githubCv.recentProjects.title">Recent Projects</h3>
+          <div id="recent-projects" class="github-cv__projects-grid"></div>
+        </div>
+      </div>
+
+      <div class="github-cv__back">
+        <a href="/github" class="button button--ghost" data-i18n="github.cv.backToGitHub">Back to GitHub Projects</a>
+        <a href="/cv" class="button button--ghost" data-i18n="github.cv.backToCv">Back to CV</a>
+        <a href="/" class="button button--ghost" data-i18n="github.cv.backHome">Back to Homepage</a>
+      </div>
+    </div>
+  </section>
 </SiteLayout>

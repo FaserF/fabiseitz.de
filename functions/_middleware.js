@@ -2,8 +2,8 @@
 // Handles high-speed edge redirects for both go.fabiseitz.de/* and fabiseitz.de/go/*
 
 const SHORTLINKS = {
-  'tr': 'https://refnocode.trade.re/bcnklq6w',
-  'traderepublic': 'https://refnocode.trade.re/bcnklq6w',
+  'tr': 'https://traderepublic.com',
+  'traderepublic': 'https://traderepublic.com',
   'finanzfluss': 'https://www.finanzfluss.de/copilot/',
   'ledger': 'https://shop.ledger.com',
   'audible': 'https://www.amazon.de/hz/audible/mlp',

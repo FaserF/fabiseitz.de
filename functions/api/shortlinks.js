@@ -6,10 +6,10 @@ const SHORTLINKS = [
     slug: 'tr',
     aliases: ['traderepublic'],
     title: 'Trade Republic',
-    description: 'Kostenlose ETF-Sparpläne & Zinsen auf Cash-Guthaben',
+    description: 'Offizielle Website von Trade Republic (neutraler Link ohne Partnerprogramm).',
     category: 'Finanzen',
     icon: 'bx-trending-up',
-    target: 'https://refnocode.trade.re/bcnklq6w',
+    target: 'https://traderepublic.com',
   },
   {
     slug: 'finanzfluss',

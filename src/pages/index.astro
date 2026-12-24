@@ -1,342 +1,201 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-import SkillMeter from "@faserf/astro-ui/components/SkillMeter.astro";
-import CommunityCard from "@faserf/astro-ui/components/CommunityCard.astro";
+import FabIcon from "../components/FabIcon.astro";
+import SkillBar from "../components/SkillBar.astro";
 import ContactFormCard from "@faserf/astro-ui/components/ContactFormCard.astro";
+
+const projects = [
+  { href: "https://github.com/FaserF/smarthome-launcher", icon: "tv", key: "smarthomelauncher", title: "Smart Home Launcher", desc: "Open-source Google TV-style launcher for Android TV, phones & Windows with native media hubs and HA MQTT" },
+  { href: "https://get.aegisbot.fabiseitz.de", icon: "bot", key: "aegisbot", title: "AegisBot", desc: "Telegram moderation bot with AI/RAG FAQ, federation, and Home Assistant integration" },
+  { href: "/ha", icon: "home", key: "homeassistant", title: "Home Assistant", desc: "Custom integrations and Supervisor add-ons for Home Assistant", external: false },
+  { href: "https://github.com/faneX-ID/faneX-ID", icon: "shield-check", key: "fanexid", title: "faneX-ID", desc: "Identity Management System connecting HR data (SAP) with IT infrastructure (AD, Entra ID)" },
+  { href: "https://github.com/FaserF/ShieldDNS", icon: "shield", key: "shielddns", title: "ShieldDNS", desc: "Lightweight, privacy-focused DNS-over-TLS (DoT) proxy" },
+  { href: "https://github.com/FaserF", icon: "github", key: "more", title: "More Projects", desc: "Explore more open-source repositories on GitHub" },
+];
+
+const skills = [
+  { label: "Microsoft Administration", value: 95, key: "microsoft", icon: "shield" },
+  { label: "SAP Basis", value: 90, key: "sap", icon: "stats" },
+  { label: "PowerShell", value: 80, key: "powershell", icon: "code" },
+  { label: "Home Assistant", value: 80, key: "homeassistant", icon: "home" },
+  { label: "Docker & DevOps", value: 70, key: "docker", icon: "cube" },
+  { label: "Python", value: 40, key: "python", icon: "code" },
+  { label: "Cloudflare", value: 40, key: "cloudflare", icon: "shield-check" },
+];
 ---
 
 <SiteLayout
   title="Fabian Seitz - FaserF"
-  description="Fabian Seitz - IT-Administrator, Entwickler & Automatisierungsexperte. Spezialisiert auf Identity Management, Home Automation und Systemintegration. Entwickler von faneX-ID und weiteren innovativen Projekten."
+  description="Fabian Seitz — IT Administrator, Developer & Automation Expert. Specialized in Identity Management, Home Automation, and System Integration."
+  canonical="https://fabiseitz.de/"
   loadTurnstile={true}
   enableScrollSpy={true}
 >
-  <!--===== HOME =====-->
   <section class="home bd-grid" id="home">
     <div class="home__container">
       <div class="home__data" data-reveal>
+        <div class="home__eyebrow">IT · Automation · Open Source</div>
         <h1 class="home__title">
-          <span data-i18n="home.greeting">Hallo,</span><br />
-          <span data-i18n="home.name">Ich bin</span>{" "}
+          <span data-i18n="home.greeting">Hi,</span><br />
+          <span data-i18n="home.name">I am</span>{" "}
           <span class="home__title-color" data-i18n="home.nameHighlight">Fabian</span>
         </h1>
-        <p class="home__subtitle" data-i18n="home.subtitle">
-          IT-Administrator, Entwickler &amp; Automatisierungsexperte
-        </p>
+        <p class="home__subtitle" data-i18n="home.subtitle">IT Administrator, Developer &amp; Automation Expert</p>
         <p class="home__description" data-i18n="home.description">
-          Leidenschaftlicher Entwickler mit Fokus auf Identity Management, Home Automation und Systemintegration.
-          Ich entwickle innovative Lösungen, die HR-Daten mit IT-Infrastruktur verbinden und Prozesse automatisieren.
+          Passionate developer focused on Identity Management, Home Automation, and system integration — turning complex workflows into clean, reliable software.
         </p>
-        <a href="#contact" class="button" data-i18n="home.contactButton">Kontakt aufnehmen</a>
+        <div class="home__actions">
+          <a href="#contact" class="button" data-i18n="home.contactButton">Get in touch</a>
+          <a href="/ha" class="button button--ghost">Home Assistant</a>
+        </div>
         <div class="home__links">
-          <p class="home__faserf-link">
-            <a href="/faserf" data-i18n="home.faserfLink">Warum FaserF?</a>
-          </p>
-          <p class="home__profiles-link">
-            <a href="/profiles" data-i18n="home.profilesLink">Profile</a>
-          </p>
-          <p class="home__status-link">
-            <a href="/systems" data-i18n="home.statusLink">Systemübersicht</a>
-          </p>
+          <p><a href="/faserf" data-i18n="home.faserfLink">Why FaserF?</a></p>
+          <p><a href="/profiles" data-i18n="home.profilesLink">Profiles</a></p>
+          <p><a href="/systems" data-i18n="home.statusLink">Systems Overview</a></p>
         </div>
         <div class="home__social">
-          <a href="https://www.linkedin.com/in/fabiseitz/" aria-label="LinkedIn" rel="noopener noreferrer" target="_blank" class="home__social-icon">
-            <i class="bx bxl-linkedin" aria-hidden="true"></i>
-          </a>
-          <a href="https://github.com/FaserF" aria-label="GitHub" rel="noopener noreferrer" target="_blank" class="home__social-icon">
-            <i class="bx bxl-github" aria-hidden="true"></i>
-          </a>
-          <a href="https://community.home-assistant.io/u/faserf/summary" aria-label="Home Assistant Community" rel="noopener noreferrer" target="_blank" class="home__social-icon">
-            <i class="bx bx-home-smile" aria-hidden="true"></i>
-          </a>
+          <a href="https://www.linkedin.com/in/fabiseitz/" aria-label="LinkedIn" rel="noopener noreferrer" target="_blank" class="home__social-icon"><FabIcon name="linkedin" /></a>
+          <a href="https://github.com/FaserF" aria-label="GitHub" rel="noopener noreferrer" target="_blank" class="home__social-icon"><FabIcon name="github" /></a>
+          <a href="https://community.home-assistant.io/u/faserf/summary" aria-label="Home Assistant Community" rel="noopener noreferrer" target="_blank" class="home__social-icon"><FabIcon name="home" /></a>
         </div>
       </div>
-
-      <div class="home__img" data-reveal style="--reveal-delay:120ms;">
-        <div class="home__profile-container">
-          <div class="home__profile-frame">
-            <img src="/assets/img/perfil.png" alt="Fabian Seitz" class="home__profile-img" />
-          </div>
+      <div class="home__img" data-reveal style="--reveal-delay:100ms;">
+        <div class="home__profile-frame">
+          <img src="/assets/img/perfil.png" alt="Fabian Seitz" class="home__profile-img" />
         </div>
       </div>
     </div>
   </section>
 
-  <!--===== ABOUT =====-->
   <section class="about section" id="about">
-    <h2 class="section-title" data-i18n="about.title" data-reveal>Über mich</h2>
+    <h2 class="section-title" data-i18n="about.title" data-reveal>About Me</h2>
     <div class="about__container bd-grid" data-reveal>
       <div class="about__img">
-        <img src="/assets/img/perfil.png" alt="Fabian Seitz Profilbild" />
+        <img src="/assets/img/perfil.png" alt="Fabian Seitz Portrait" />
       </div>
       <div>
-        <h2 class="about__subtitle" data-i18n="about.subtitle">Ich bin Fabian Seitz</h2>
+        <h2 class="about__subtitle" data-i18n="about.subtitle">I am Fabian Seitz</h2>
         <p class="about__vhs-note" data-i18n-html="about.vhsNote">
-          Zusätzlich bin ich <a href="/vhs" style="color: var(--first-color); text-decoration: underline;">IT-Dozent an der VHS</a>.
+          Additionally, I teach as an <a href="/vhs" style="color: var(--first-color); text-decoration: underline;">IT Instructor at the VHS</a>.
         </p>
-        <p class="about__text" data-i18n="about.text1">
-          Als IT-Administrator und Entwickler mit umfassender Erfahrung in Microsoft-Administration, SAP Basis und Automatisierung entwickle ich innovative Lösungen für komplexe IT-Herausforderungen.
-        </p>
-        <p class="about__text" data-i18n="about.text2">
-          Meine Expertise umfasst die Entwicklung von Identity-Management-Systemen, die HR-Daten aus Enterprise-Systemen nahtlos mit IT-Infrastruktur (Active Directory, Microsoft Entra ID) verbinden. Mit meinem Projekt faneX-ID habe ich die Idee, Architektur und das Projektkonzept für eine zentrale Plattform entwickelt, die den gesamten Employee Lifecycle automatisiert verwaltet.
-        </p>
-        <p class="about__text" data-i18n="about.text3">
-          Neben meiner professionellen Tätigkeit entwickle ich leidenschaftlich Home Assistant Integrationen und Add-ons, die Smart-Home-Systeme erweitern und automatisieren. Meine Projekte reichen von PowerShell-Automatisierungsskripten über Python-basierte Systemintegrationen bis hin zu modernen Web-Anwendungen mit React und FastAPI.
-        </p>
-        <p class="about__text" data-i18n-html="about.text4">
-          Zusätzlich engagiere ich mich als IT-Dozent an der Volkshochschule (VHS), wo ich mein Wissen in IT-Themen und Programmierung weitergebe. <a href="/vhs" style="color: var(--first-color); text-decoration: underline;">Mehr Informationen zu meinen VHS-Einzelstunden</a>.
-        </p>
-        <p class="about__text" data-i18n="about.text5a">
-          Mein Interesse an Technologie begann bereits in jungen Jahren auf XDA Developers rund um Android, Custom ROMs und System-Modifikationen.
-        </p>
-        <p class="about__text" data-i18n="about.text5">
-          Ich habe mich einige Jahre ehrenamtlich im Jugendzentrum meiner Gemeinde engagiert, wo ich junge Menschen in IT-Themen unterstützt und gefördert habe.
-        </p>
-        <p class="about__text" data-i18n="about.text6">
-          Aktuell vertiefe ich mich intensiv in die Welt der Künstlichen Intelligenz (KI) und entwickle autonome Agenten-Workflows und Open-Source-Plattformen.
-        </p>
-        <p class="about__text" data-i18n="about.text7">
-          Besonders begeistert mich die Automatisierung: repetitive Aufgaben identifizieren und durch intelligente Skripte und Systeme vereinfachen.
-        </p>
-        <p class="about__text" data-i18n="about.text9">
-          Neben meiner beruflichen Tätigkeit bin ich Gründer und Administrator der TCL Android TV Updates Community auf Telegram mit über 17.000 Mitgliedern in der Gruppe und über 45.000 Abonnenten im News-Channel.
-        </p>
+        <p class="about__text" data-i18n="about.text1">IT administrator and developer experienced in Microsoft Cloud, SAP Basis, and automation.</p>
+        <p class="about__text" data-i18n="about.text2">Creator of the architecture behind faneX-ID for automated employee lifecycle management.</p>
+        <p class="about__text" data-i18n="about.text3">Passionate builder of Home Assistant integrations, add-ons, Python tooling, and modern web apps.</p>
+        <p class="about__text" data-i18n-html="about.text4">Teaching IT and programming in 1-on-1 sessions at the VHS. <a href="/vhs" style="color: var(--first-color); text-decoration: underline;">More details</a>.</p>
+        <p class="about__text" data-i18n="about.text5a">Started out early on XDA Developers exploring Android, custom ROMs, and system tooling.</p>
+        <p class="about__text" data-i18n="about.text5">Years of volunteering at the local youth center helping young people learn IT.</p>
+        <p class="about__text" data-i18n="about.text6">Focused on practical AI-assisted workflows and open-source automation platforms.</p>
+        <p class="about__text" data-i18n="about.text7">Enthusiastic about simplifying repetitive tasks with clean scripts and reliable systems.</p>
+        <p class="about__text" data-i18n="about.text9">Founder and admin of the TCL Android TV Updates Telegram community (45,000+ channel subscribers, 17,000+ group members).</p>
       </div>
     </div>
   </section>
 
-  <!--===== SKILLS =====-->
   <section class="skills section" id="skills">
-    <h2 class="section-title" data-i18n="skills.title" data-reveal>Fähigkeiten</h2>
+    <h2 class="section-title" data-i18n="skills.title" data-reveal>Skills</h2>
     <div class="skills__container bd-grid">
       <div style="display:flex;flex-direction:column;gap:0.85rem;">
-        <h2 class="skills__subtitle" data-i18n="skills.subtitle">Professionelle Fähigkeiten</h2>
-        <p class="skills__text" data-i18n="skills.description">
-          Meine Expertise umfasst IT-Administration, Systemintegration, Automatisierung und Full-Stack-Entwicklung.
-        </p>
-        <SkillMeter label="Microsoft Administration" value={95} iconClass="bx bxl-microsoft" i18nKey="skills.skills.microsoft" />
-        <SkillMeter label="SAP Basis" value={90} iconClass="bx bxs-briefcase" i18nKey="skills.skills.sap" />
-        <SkillMeter label="Python" value={40} iconClass="bx bxl-python" iconColor="#3776ab" i18nKey="skills.skills.python" />
-        <SkillMeter label="PowerShell" value={80} iconClass="bx bxs-terminal" i18nKey="skills.skills.powershell" />
-        <SkillMeter label="Docker & DevOps" value={70} iconClass="bx bxl-docker" iconColor="#2496ed" i18nKey="skills.skills.docker" />
-        <SkillMeter label="Home Assistant" value={80} iconClass="bx bx-home-smile" i18nKey="skills.skills.homeassistant" />
-        <SkillMeter label="Cloudflare" value={40} iconClass="bx bx-cloud" iconColor="#f38020" i18nKey="skills.skills.cloudflare" />
+        <h2 class="skills__subtitle" data-i18n="skills.subtitle">Professional Skills</h2>
+        <p class="skills__text" data-i18n="skills.description">IT administration, system integration, automation, and full-stack development.</p>
+        {skills.map((s) => (
+          <SkillBar label={s.label} value={s.value} icon={s.icon} i18nKey={`skills.skills.${s.key}`} />
+        ))}
       </div>
-
-      <div data-reveal style="--reveal-delay:120ms;">
-        <div class="skills__img tech-stack-card">
-          <i class="bx bx-code-alt tech-stack-icon" aria-hidden="true"></i>
-          <h3 class="tech-stack-title" data-i18n="skills.techStack.title">Technologie-Stack</h3>
-          <p class="tech-stack-description" data-i18n="skills.techStack.description">
-            Full-Stack Entwicklung mit modernen Frameworks und bewährten Enterprise-Technologien
-          </p>
-        </div>
+      <div class="tech-stack-card" data-reveal style="--reveal-delay:100ms;">
+        <FabIcon name="code" class="tech-stack-icon" />
+        <h3 class="tech-stack-title" data-i18n="skills.techStack.title">Tech Stack</h3>
+        <p class="tech-stack-description" data-i18n="skills.techStack.description">Modern frameworks paired with proven enterprise platforms.</p>
       </div>
     </div>
   </section>
 
-  <!--===== WORK =====-->
   <section class="work section" id="work">
-    <h2 class="section-title" data-i18n="work.title" data-reveal>Projekte</h2>
-    <p class="section-description" data-i18n="work.description" data-reveal>
-      Eine Auswahl meiner wichtigsten Projekte, die meine Expertise in verschiedenen Bereichen zeigen.
-    </p>
+    <h2 class="section-title" data-i18n="work.title" data-reveal>Projects</h2>
+    <p class="section-description" data-i18n="work.description" data-reveal>Selected open-source and personal engineering projects.</p>
     <div class="work__container bd-grid">
-      <div class="work__img" data-reveal>
-        <a href="https://github.com/faneX-ID/faneX-ID" target="_blank" rel="noopener noreferrer" class="project-card project-card-1">
-          <i class="bx bx-shield-quarter project-icon" aria-hidden="true"></i>
-          <h3 class="project-title" data-i18n="work.projects.fanexid.title">faneX-ID</h3>
-          <p class="project-description" data-i18n="work.projects.fanexid.description">
-            Identity Management System - Verbindet HR-Daten (SAP) mit IT-Infrastruktur (AD, Entra ID)
-          </p>
+      {projects.map((p) => (
+        <a
+          href={p.href}
+          target={p.external === false ? undefined : "_blank"}
+          rel={p.external === false ? undefined : "noopener noreferrer"}
+          class="project-card"
+        >
+          <FabIcon name={p.icon} class="project-icon" />
+          <h3 class="project-title" data-i18n={`work.projects.${p.key}.title`}>{p.title}</h3>
+          <p class="project-description" data-i18n={`work.projects.${p.key}.description`}>{p.desc}</p>
         </a>
-      </div>
-      <div class="work__img" data-reveal style="--reveal-delay:60ms;">
-        <a href="https://github.com/FaserF/AegisBot" target="_blank" rel="noopener noreferrer" class="project-card project-card-2">
-          <i class="bx bx-bot project-icon" aria-hidden="true"></i>
-          <h3 class="project-title" data-i18n="work.projects.aegisbot.title">AegisBot</h3>
-          <p class="project-description" data-i18n="work.projects.aegisbot.description">
-            Produktionsreifer Telegram-Moderation-Bot mit KI-gestützter Spam-Erkennung
-          </p>
-        </a>
-      </div>
-      <div class="work__img" data-reveal style="--reveal-delay:120ms;">
-        <a href="/ha" class="project-card project-card-3">
-          <i class="bx bx-home-smile project-icon" aria-hidden="true"></i>
-          <h3 class="project-title" data-i18n="work.projects.homeassistant.title">Home Assistant</h3>
-          <p class="project-description" data-i18n="work.projects.homeassistant.description">
-            Verschiedene Custom Integrations und Add-ons für Home Assistant
-          </p>
-        </a>
-      </div>
-      <div class="work__img" data-reveal style="--reveal-delay:180ms;">
-        <a href="https://github.com/FaserF/ha-grocery-deals" target="_blank" rel="noopener noreferrer" class="project-card project-card-4">
-          <i class="bx bx-store-alt project-icon" aria-hidden="true"></i>
-          <h3 class="project-title" data-i18n="work.projects.groceryhub.title">Grocery Hub</h3>
-          <p class="project-description" data-i18n="work.projects.groceryhub.description">
-            Einheitlicher Home Assistant Supermarkt-Hub &amp; digitaler Blätterkatalog für REWE, EDEKA, Lidl, ALDI, Norma &amp; PENNY
-          </p>
-        </a>
-      </div>
-      <div class="work__img" data-reveal style="--reveal-delay:240ms;">
-        <a href="https://github.com/FaserF/ShieldDNS" target="_blank" rel="noopener noreferrer" class="project-card project-card-1">
-          <i class="bx bx-shield project-icon" aria-hidden="true"></i>
-          <h3 class="project-title" data-i18n="work.projects.shielddns.title">ShieldDNS</h3>
-          <p class="project-description" data-i18n="work.projects.shielddns.description">
-            Leichtgewichtiger, effizienter und datenschutzorientierter DNS-over-TLS (DoT) Proxy
-          </p>
-        </a>
-      </div>
-      <div class="work__img" data-reveal style="--reveal-delay:300ms;">
-        <a href="https://github.com/FaserF" target="_blank" rel="noopener noreferrer" class="project-card project-card-2">
-          <i class="bx bxl-github project-icon" aria-hidden="true"></i>
-          <h3 class="project-title" data-i18n="work.projects.more.title">Weitere Projekte</h3>
-          <p class="project-description" data-i18n="work.projects.more.description">
-            Mehr Projekte auf GitHub entdecken
-          </p>
-        </a>
-      </div>
+      ))}
     </div>
   </section>
 
-  <!--===== GITHUB SECTION =====-->
   <section class="github section" id="github">
-    <h2 class="section-title" data-i18n="githubPage.title" data-reveal>GitHub Projekte &amp; Aktivitäten</h2>
-    <p class="section-description" data-i18n="githubPage.description" data-reveal>
-      Entdecke alle meine öffentlichen GitHub-Projekte, aktuelle Releases und Entwicklungsaktivitäten.
-    </p>
-    <div class="github__container bd-grid" data-reveal>
-      <div class="github__data">
-        <div class="github__features">
-          <div class="github__feature">
-            <i class="bx bx-code-alt github__feature-icon" aria-hidden="true"></i>
-            <h3 class="github__feature-title" data-i18n="githubPage.feature1.title">Alle Projekte</h3>
-            <p class="github__feature-description" data-i18n="githubPage.feature1.description">
-              Vollständige Übersicht aller öffentlichen Repositories mit Filter- und Suchfunktion
-            </p>
-          </div>
-          <div class="github__feature">
-            <i class="bx bx-git-commit github__feature-icon" aria-hidden="true"></i>
-            <h3 class="github__feature-title" data-i18n="githubPage.feature2.title">Aktive Entwicklung</h3>
-            <p class="github__feature-description" data-i18n="githubPage.feature2.description">
-              Neue Releases, aktive Projekte und externe Beiträge zu Open-Source-Projekten
-            </p>
-          </div>
-          <div class="github__feature">
-            <i class="bx bx-stats github__feature-icon" aria-hidden="true"></i>
-            <h3 class="github__feature-title" data-i18n="githubPage.feature3.title">Live-Daten</h3>
-            <p class="github__feature-description" data-i18n="githubPage.feature3.description">
-              Alle Daten werden live von GitHub geladen und regelmäßig aktualisiert
-            </p>
-          </div>
-        </div>
-        <a href="/github" class="button" data-i18n="githubPage.viewButton">
-          <i class="bx bxl-github" aria-hidden="true"></i>
-          GitHub Projekte ansehen
-        </a>
+    <h2 class="section-title" data-i18n="githubPage.title" data-reveal>GitHub Projects &amp; Activity</h2>
+    <p class="section-description" data-i18n="githubPage.description" data-reveal>Explore public repositories, recent releases, and live activity.</p>
+    <div class="bd-grid" style="text-align:center;">
+      <div class="github__features">
+        <div class="github__feature"><FabIcon name="code" class="github__feature-icon" /><h3 data-i18n="githubPage.feature1.title">All Projects</h3><p data-i18n="githubPage.feature1.description">Searchable overview of public repositories.</p></div>
+        <div class="github__feature"><FabIcon name="git-commit" class="github__feature-icon" /><h3 data-i18n="githubPage.feature2.title">Active Development</h3><p data-i18n="githubPage.feature2.description">Recent releases and open-source contributions.</p></div>
+        <div class="github__feature"><FabIcon name="stats" class="github__feature-icon" /><h3 data-i18n="githubPage.feature3.title">Live Data</h3><p data-i18n="githubPage.feature3.description">Loaded dynamically from the GitHub API.</p></div>
       </div>
+      <a href="/github" class="button"><FabIcon name="github" /><span data-i18n="githubPage.viewButton">View GitHub Projects</span></a>
     </div>
   </section>
 
-  <!--===== CV =====-->
   <section class="cv section" id="cv">
-    <h2 class="section-title" data-i18n="cv.title" data-reveal>Lebenslauf</h2>
-    <p class="section-description" data-i18n="cv.descriptionShort" data-reveal>
-      Erfahre mehr über meinen beruflichen Werdegang, meine Qualifikationen und Erfahrungen.
-    </p>
-    <div class="cv__container bd-grid" data-reveal>
-      <div class="cv__data">
-        <p data-i18n="cv.descriptionLong">
-          Mein vollständiger Lebenslauf mit detaillierten Informationen zu meiner Berufserfahrung, Ausbildung, Kompetenzen und zusätzlichen Tätigkeiten.
-        </p>
-        <a href="/cv" class="button" data-i18n="cv.view">
-          <i class="bx bx-file-blank" aria-hidden="true"></i>
-          Lebenslauf ansehen
-        </a>
-      </div>
+    <h2 class="section-title" data-i18n="cv.title" data-reveal>Curriculum Vitae</h2>
+    <p class="section-description" data-i18n="cv.descriptionShort" data-reveal>Career background, qualifications, and experience.</p>
+    <div class="bd-grid" style="text-align:center;">
+      <p style="max-width:60ch;margin:0 auto 1.25rem;color:var(--faserf-text-muted);" data-i18n="cv.descriptionLong">Full curriculum vitae detailing work history, certifications, and technical skills.</p>
+      <a href="/cv" class="button"><FabIcon name="file" /><span data-i18n="cv.view">View CV</span></a>
     </div>
   </section>
 
-  <!--===== CONTACT =====-->
   <section class="contact section" id="contact">
-    <h2 class="section-title" data-i18n="contact.title" data-reveal>Kontakt</h2>
+    <h2 class="section-title" data-i18n="contact.title" data-reveal>Contact</h2>
     <div class="about__container bd-grid" data-reveal>
-      <div class="about__img contact-visual">
-        <div class="contact-card">
-          <i class="bx bx-envelope contact-icon" aria-hidden="true"></i>
-          <h3 class="contact-heading" data-i18n="contact.heading">Lass uns in Kontakt treten</h3>
-          <p class="contact-text" data-i18n="contact.description">
-            Ich freue mich über Anfragen zu Projekten, Kooperationen oder einfach über einen fachlichen Austausch.
-          </p>
-          <p class="contact-text" style="margin-top:0.75rem;">
-            <span data-i18n="contact.email">E-Mail:</span>{" "}
-            <a href="mailto:info@fabiseitz.de" style="color: inherit; text-decoration: underline; font-weight: 600;">info@fabiseitz.de</a>
-          </p>
-          <div class="contact-social">
-            <a href="https://www.linkedin.com/in/fabiseitz/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="contact-social-link">
-              <i class="bx bxl-linkedin" aria-hidden="true"></i>
-            </a>
-            <a href="https://github.com/FaserF" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="contact-social-link">
-              <i class="bx bxl-github" aria-hidden="true"></i>
-            </a>
-            <a href="https://community.home-assistant.io/u/faserf/summary" target="_blank" rel="noopener noreferrer" aria-label="Home Assistant Community" class="contact-social-link">
-              <i class="bx bx-home-smile" aria-hidden="true"></i>
-            </a>
-          </div>
+      <div class="contact-card">
+        <FabIcon name="mail" class="contact-icon" />
+        <h3 class="contact-heading" data-i18n="contact.heading">Let's get in touch</h3>
+        <p class="contact-text" data-i18n="contact.description">Happy to discuss projects, collaborations, or technical questions.</p>
+        <p class="contact-text" style="margin-top:0.75rem;">
+          <span data-i18n="contact.email">Email:</span>{" "}
+          <a href="mailto:info@fabiseitz.de" style="color:inherit;text-decoration:underline;font-weight:600;">info@fabiseitz.de</a>
+        </p>
+        <div class="contact-social">
+          <a href="https://www.linkedin.com/in/fabiseitz/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="contact-social-link"><FabIcon name="linkedin" /></a>
+          <a href="https://github.com/FaserF" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="contact-social-link"><FabIcon name="github" /></a>
+          <a href="https://community.home-assistant.io/u/faserf/summary" target="_blank" rel="noopener noreferrer" aria-label="Home Assistant Community" class="contact-social-link"><FabIcon name="home" /></a>
         </div>
       </div>
-
-      <ContactFormCard
-        action="https://contacttomail.fabiseitz.de/"
-        configEndpoint="contactForm"
-        turnstileSiteKey="0x4AAAAAAA9lks76dT58IBoF"
-      />
+      <ContactFormCard action="https://contacttomail.fabiseitz.de/" configEndpoint="contactForm" turnstileSiteKey="0x4AAAAAAA9lks76dT58IBoF" />
     </div>
   </section>
 
-  <!--===== TELEGRAM COMMUNITIES =====-->
   <section class="telegram section" id="telegram">
     <h2 class="section-title" data-i18n="telegram.title" data-reveal>Telegram Communities</h2>
-    <p class="section-description" data-i18n="telegram.description" data-reveal>
-      Gründer und Administrator von großen IT-Communities auf Telegram
-    </p>
+    <p class="section-description" data-i18n="telegram.description" data-reveal>Founder and administrator of the TCL Android TV Updates Telegram community.</p>
     <div class="telegram__container bd-grid">
-      <CommunityCard
-        title="TCL Android TV Updates"
-        titleI18n="telegram.channel.title"
-        subtitle="News Channel"
-        subtitleI18n="telegram.channel.subtitle"
-        stat="Über 45.000 Abonnenten"
-        statI18n="telegram.channel.members"
-        href="https://t.me/tclupdates"
-        ctaLabel="Channel besuchen"
-        ctaI18n="telegram.channel.visit"
-        iconClass="bx bxl-telegram"
-      />
-      <CommunityCard
-        title="TCL Android TV Discussion"
-        titleI18n="telegram.group.title"
-        subtitle="Diskussionsgruppe"
-        subtitleI18n="telegram.group.subtitle"
-        stat="Über 17.000 Mitglieder"
-        statI18n="telegram.group.members"
-        href="https://t.me/tclupdates_discussion"
-        ctaLabel="Gruppe besuchen"
-        ctaI18n="telegram.group.visit"
-        iconClass="bx bxl-telegram"
-      />
+      <a href="https://t.me/tclupdates" target="_blank" rel="noopener noreferrer" class="project-card">
+        <FabIcon name="telegram" class="project-icon" />
+        <h3 class="project-title" data-i18n="telegram.channel.title">TCL Android TV Updates</h3>
+        <p class="project-description" data-i18n="telegram.channel.subtitle">News Channel</p>
+        <p style="font-weight:700;color:var(--faserf-accent);margin:0;" data-i18n="telegram.channel.members">45,000+ subscribers</p>
+        <span class="button button--ghost" style="margin-top:auto;" data-i18n="telegram.channel.visit">Visit Channel</span>
+      </a>
+      <a href="https://t.me/tclupdates_discussion" target="_blank" rel="noopener noreferrer" class="project-card">
+        <FabIcon name="telegram" class="project-icon" />
+        <h3 class="project-title" data-i18n="telegram.group.title">TCL Android TV Discussion</h3>
+        <p class="project-description" data-i18n="telegram.group.subtitle">Discussion Group</p>
+        <p style="font-weight:700;color:var(--faserf-accent);margin:0;" data-i18n="telegram.group.members">17,000+ members</p>
+        <span class="button button--ghost" style="margin-top:auto;" data-i18n="telegram.group.visit">Visit Group</span>
+      </a>
     </div>
-
-    <div class="telegram__project" style="margin-top:1.25rem;" data-reveal>
+    <div class="bd-grid" style="margin-top:1.25rem;" data-reveal>
       <div class="telegram-project-card">
-        <i class="bx bx-bot telegram-project-icon" aria-hidden="true"></i>
+        <FabIcon name="bot" class="telegram-project-icon" />
         <h3 class="telegram-project-title" data-i18n="telegram.project.title">AegisBot</h3>
-        <p class="telegram-project-description" data-i18n="telegram.project.description">
-          Für die Verwaltung und Automatisierung meiner Telegram-Communities habe ich die Idee für das AegisBot-Projekt entwickelt und treibe es durch Testing, Debugging und kontinuierliche Weiterentwicklung voran.
-        </p>
-        <a href="https://github.com/FaserF/AegisBot" target="_blank" rel="noopener noreferrer" class="button button--ghost" data-i18n="telegram.project.view">
-          Projekt auf GitHub ansehen
-        </a>
+        <p class="telegram-project-description" data-i18n="telegram.project.description">Built to automate and moderate the TCL Android TV Updates community with AI/RAG FAQ and federation.</p>
+        <a href="https://get.aegisbot.fabiseitz.de" target="_blank" rel="noopener noreferrer" class="button button--ghost" data-i18n="telegram.project.view">View Project</a>
       </div>
     </div>
   </section>

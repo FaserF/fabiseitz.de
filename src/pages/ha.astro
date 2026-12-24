@@ -1,6 +1,9 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import FabIcon from "../components/FabIcon.astro";
+import HaCatalogCard from "../components/ha/HaCatalogCard.astro";
 import catalogData from "../data/ha-catalog.json";
+import "../styles/ha-catalog.css";
 
 const { stats, categories, integrations, addons, addonsInstallUrl, addonsRepoUrl, generatedAt } = catalogData;
 const allItems = [...integrations, ...addons];
@@ -9,20 +12,20 @@ const formattedDate = generatedAt ? new Date(generatedAt).toISOString().slice(0,
 
 <SiteLayout
   title="Home Assistant Integrations & Add-ons — Fabian Seitz (FaserF)"
-  description="Dynamic overview of all active Home Assistant custom integrations and add-ons by Fabian Seitz (FaserF), with one-click install links, Starlight docs, search, and category filters."
+  description="Dynamic overview of all active Home Assistant custom integrations and add-ons by Fabian Seitz (FaserF), with one-click install links, documentation, search, and category filters."
   canonical="https://fabiseitz.de/ha"
 >
   <section class="ha-catalog section" id="ha-catalog">
     <div class="ha-hero">
       <div class="ha-hero__badge">
-        <i class="bx bx-home-smile"></i>
+        <FabIcon name="home" />
         <span data-i18n="haPage.badge">Home Assistant Ecosystem</span>
       </div>
       <h1 class="section-title ha-hero__title" data-i18n="haPage.title">
         Home Assistant Integrations &amp; Add-ons
       </h1>
       <p class="section-description ha-hero__desc" data-i18n="haPage.description">
-        All active custom integrations and Supervisor add-ons by FaserF — with one-click installation, interactive Astro Starlight documentation, and live filtering.
+        All active custom integrations and Supervisor add-ons by FaserF — with one-click installation, documentation, and live filtering.
       </p>
 
       <div class="ha-stats">
@@ -45,22 +48,12 @@ const formattedDate = generatedAt ? new Date(generatedAt).toISOString().slice(0,
       </div>
 
       <div class="ha-hero__actions">
-        <a
-          href={addonsInstallUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="button"
-        >
-          <i class="bx bx-plus-circle"></i>
+        <a href={addonsInstallUrl} target="_blank" rel="noopener noreferrer" class="button">
+          <FabIcon name="plus" />
           <span data-i18n="haPage.addRepoBtn">Add Add-ons Repository to HA</span>
         </a>
-        <a
-          href={addonsRepoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="button button--ghost"
-        >
-          <i class="bx bxl-github"></i>
+        <a href={addonsRepoUrl} target="_blank" rel="noopener noreferrer" class="button button--ghost">
+          <FabIcon name="github" />
           <span>hassio-addons</span>
         </a>
       </div>
@@ -73,7 +66,7 @@ const formattedDate = generatedAt ? new Date(generatedAt).toISOString().slice(0,
 
     <div class="ha-controls">
       <div class="ha-search-wrap">
-        <i class="bx bx-search"></i>
+        <FabIcon name="search" />
         <input
           type="search"
           id="ha-search"
@@ -104,405 +97,20 @@ const formattedDate = generatedAt ? new Date(generatedAt).toISOString().slice(0,
     </div>
 
     <div class="ha-grid" id="ha-grid">
-      {allItems.map((item) => {
-        const isIntegration = item.kind === "integration";
-        const searchBlob = `${item.name} ${item.slug} ${item.description} ${item.category} ${item.kind}`.toLowerCase();
-        return (
-          <article
-            class="ha-card"
-            data-kind={item.kind}
-            data-category={item.category}
-            data-search={searchBlob}
-          >
-            <div class="ha-card__header">
-              <div class="ha-card__icon">
-                <img
-                  src={item.iconUrl}
-                  alt={item.name}
-                  loading="lazy"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <span class="ha-card__icon-fallback" style="display: none;">
-                  <i class={isIntegration ? "bx bx-plug" : "bx bx-cube"}></i>
-                </span>
-              </div>
-              <div class="ha-card__title-wrap">
-                <h2 class="ha-card__title">{item.name}</h2>
-                <div class="ha-card__badges">
-                  <span class={`ha-badge ha-badge--${item.kind}`}>
-                    {isIntegration ? "Integration" : "Add-on"}
-                  </span>
-                  {item.version && <span class="ha-badge ha-badge--version">v{item.version}</span>}
-                  {item.category && <span class="ha-badge">{item.category}</span>}
-                  {isIntegration && item.iotClass && <span class="ha-badge ha-badge--muted">{item.iotClass}</span>}
-                  {!isIntegration && item.stage && item.stage !== "stable" && (
-                    <span class="ha-badge ha-badge--stage">{item.stage}</span>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            <p class="ha-card__desc">{item.description || "Home Assistant project by FaserF."}</p>
-
-            {!isIntegration && Array.isArray(item.arch) && item.arch.length > 0 && (
-              <div class="ha-card__arch">
-                {item.arch.map((a) => (
-                  <span class="ha-arch-tag">{a}</span>
-                ))}
-              </div>
-            )}
-
-            <div class="ha-card__actions">
-              <a
-                href={item.installUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="ha-btn ha-btn--primary"
-              >
-                <i class="bx bx-download"></i>
-                <span data-i18n={isIntegration ? "haPage.installIntegration" : "haPage.installAddon"}>
-                  {isIntegration ? "Add in HACS" : "Add Repo"}
-                </span>
-              </a>
-              <a
-                href={item.docsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="ha-btn"
-              >
-                <i class="bx bx-book-open"></i>
-                <span data-i18n="haPage.docsBtn">Docs</span>
-              </a>
-              {isIntegration && item.hasPages && item.faqUrl && (
-                <a
-                  href={item.faqUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="ha-btn"
-                >
-                  <i class="bx bx-help-circle"></i>
-                  <span>FAQ</span>
-                </a>
-              )}
-              <a
-                href={item.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="ha-btn ha-btn--icon"
-                aria-label="GitHub Repository"
-              >
-                <i class="bx bxl-github"></i>
-              </a>
-            </div>
-          </article>
-        );
-      })}
+      {allItems.map((item) => (
+        <HaCatalogCard item={item} />
+      ))}
     </div>
 
     <div class="ha-empty" id="ha-empty" style="display: none;">
-      <i class="bx bx-search-alt"></i>
+      <FabIcon name="search" />
       <p data-i18n="haPage.noResults">No matching integrations or add-ons found.</p>
     </div>
 
-    <div class="github__back" style="margin-top: 2.5rem;">
-      <a href="/index.html" class="button button--ghost" data-i18n="githubPage.backButton">
-        Back to Homepage
-      </a>
+    <div class="github__back">
+      <a href="/" class="button button--ghost" data-i18n="githubPage.backButton">Back to Homepage</a>
     </div>
   </section>
-
-  <style>
-    .ha-catalog {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 5.5rem 1.25rem 3rem;
-    }
-    .ha-hero {
-      text-align: center;
-      margin-bottom: 2.25rem;
-    }
-    .ha-hero__badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      background: rgba(3, 169, 244, 0.14);
-      border: 1px solid rgba(3, 169, 244, 0.35);
-      color: #03a9f4;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 0.75rem;
-    }
-    .ha-hero__title {
-      margin-bottom: 0.75rem;
-    }
-    .ha-hero__desc {
-      max-width: 720px;
-      margin: 0 auto 1.5rem;
-      opacity: 0.85;
-    }
-    .ha-stats {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(110px, 1fr));
-      gap: 0.85rem;
-      max-width: 600px;
-      margin: 0 auto 1.5rem;
-    }
-    @media (max-width: 640px) {
-      .ha-stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-    .ha-stat {
-      padding: 0.85rem 1rem;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(10px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .ha-stat__num {
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--first-color, #03a9f4);
-      line-height: 1.1;
-    }
-    .ha-stat__label {
-      font-size: 0.78rem;
-      opacity: 0.8;
-      margin-top: 0.2rem;
-    }
-    .ha-hero__actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.75rem;
-    }
-    .ha-updated {
-      margin-top: 0.85rem;
-      font-size: 0.8rem;
-      opacity: 0.65;
-    }
-    .ha-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      margin-bottom: 1.75rem;
-    }
-    .ha-search-wrap {
-      position: relative;
-      max-width: 520px;
-      width: 100%;
-      margin: 0 auto;
-    }
-    .ha-search-wrap i {
-      position: absolute;
-      left: 0.9rem;
-      top: 50%;
-      transform: translateY(-50%);
-      opacity: 0.65;
-      font-size: 1.15rem;
-    }
-    .ha-search {
-      width: 100%;
-      padding: 0.7rem 1rem 0.7rem 2.6rem;
-      border-radius: 12px;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      background: rgba(15, 23, 42, 0.35);
-      color: inherit;
-      font-size: 0.95rem;
-      outline: none;
-    }
-    .ha-search:focus {
-      border-color: #03a9f4;
-      box-shadow: 0 0 0 3px rgba(3, 169, 244, 0.2);
-    }
-    .ha-tabs, .ha-categories {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.5rem;
-    }
-    .ha-tab, .ha-pill {
-      padding: 0.45rem 0.95rem;
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      background: rgba(148, 163, 184, 0.08);
-      color: inherit;
-      cursor: pointer;
-      font-size: 0.85rem;
-      transition: all 0.2s ease;
-    }
-    .ha-pill {
-      font-size: 0.78rem;
-      padding: 0.3rem 0.75rem;
-    }
-    .ha-tab.active, .ha-pill.active, .ha-tab:hover, .ha-pill:hover {
-      background: #03a9f4;
-      border-color: #03a9f4;
-      color: #fff;
-    }
-    .ha-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 1.15rem;
-    }
-    .ha-card {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-      padding: 1.2rem;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      backdrop-filter: blur(10px);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .ha-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(3, 169, 244, 0.55);
-      box-shadow: 0 10px 28px rgba(3, 169, 244, 0.12);
-    }
-    .ha-card__header {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.85rem;
-    }
-    .ha-card__icon {
-      width: 48px;
-      height: 48px;
-      min-width: 48px;
-      border-radius: 12px;
-      overflow: hidden;
-      background: rgba(3, 169, 244, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .ha-card__icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-    .ha-card__icon-fallback {
-      width: 100%;
-      height: 100%;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      color: #03a9f4;
-    }
-    .ha-card__title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin: 0 0 0.3rem;
-      line-height: 1.25;
-    }
-    .ha-card__badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-    }
-    .ha-badge {
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 0.15rem 0.5rem;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.16);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-    }
-    .ha-badge--integration {
-      background: rgba(3, 169, 244, 0.16);
-      border-color: rgba(3, 169, 244, 0.4);
-      color: #03a9f4;
-    }
-    .ha-badge--addon {
-      background: rgba(65, 189, 245, 0.16);
-      border-color: rgba(65, 189, 245, 0.4);
-      color: #38bdf8;
-    }
-    .ha-badge--version {
-      background: rgba(34, 197, 94, 0.14);
-      border-color: rgba(34, 197, 94, 0.35);
-      color: #22c55e;
-    }
-    .ha-badge--stage {
-      background: rgba(245, 158, 11, 0.15);
-      border-color: rgba(245, 158, 11, 0.4);
-      color: #f59e0b;
-    }
-    .ha-card__desc {
-      font-size: 0.88rem;
-      opacity: 0.85;
-      line-height: 1.45;
-      margin: 0;
-      flex: 1;
-    }
-    .ha-card__arch {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.3rem;
-    }
-    .ha-arch-tag {
-      font-size: 0.68rem;
-      padding: 0.1rem 0.4rem;
-      border-radius: 6px;
-      background: rgba(148, 163, 184, 0.12);
-      font-family: monospace;
-      opacity: 0.8;
-    }
-    .ha-card__actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: auto;
-    }
-    .ha-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      padding: 0.4rem 0.7rem;
-      border-radius: 9px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      background: rgba(148, 163, 184, 0.08);
-      color: inherit;
-      text-decoration: none;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-    .ha-btn:hover {
-      border-color: #03a9f4;
-      background: rgba(3, 169, 244, 0.14);
-    }
-    .ha-btn--primary {
-      background: #03a9f4;
-      border-color: #03a9f4;
-      color: #fff;
-    }
-    .ha-btn--primary:hover {
-      background: #0284c7;
-      border-color: #0284c7;
-    }
-    .ha-btn--icon {
-      padding: 0.4rem 0.55rem;
-      font-size: 1rem;
-      margin-left: auto;
-    }
-    .ha-empty {
-      text-align: center;
-      padding: 3rem 1rem;
-      opacity: 0.75;
-    }
-    .ha-empty i {
-      font-size: 2.2rem;
-      margin-bottom: 0.5rem;
-      display: block;
-    }
-  </style>
 
   <script is:inline>
     (() => {
@@ -520,10 +128,10 @@ const formattedDate = generatedAt ? new Date(generatedAt).toISOString().slice(0,
           const q = (searchEl.value || "").trim().toLowerCase();
           let visible = 0;
           for (const card of cards) {
-            const kindMatch = activeKind === "all" || card.dataset.kind === activeKind;
-            const catMatch = activeCategory === "all" || card.dataset.category === activeCategory;
-            const textMatch = !q || (card.dataset.search || "").includes(q);
-            const show = kindMatch && catMatch && textMatch;
+            const show =
+              (activeKind === "all" || card.dataset.kind === activeKind) &&
+              (activeCategory === "all" || card.dataset.category === activeCategory) &&
+              (!q || (card.dataset.search || "").includes(q));
             card.style.display = show ? "" : "none";
             if (show) visible += 1;
           }

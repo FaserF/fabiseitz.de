@@ -24,16 +24,16 @@ permissions:
 
 jobs:
   deploy:
-    uses: FaserF/repo-template/.github/workflows/reusable-cloudflare-pages.yml@v8
+    uses: FaserF/repo-template/.github/workflows/reusable-cloudflare-pages.yml@main
     with:
       project_name: "fabiseitz"
       production_branch: "main"
       dist_dir: "dist"
       build_cmd: "npm run build"
       mode: "astro"
-      live_url: "https://github.com/apps/faserf-hermes-agent"
+      live_url: "https://fabiseitz.de"
       check_redirects: "/go/sponsor=302,/go/tr=302"
-      node_version: "22"
-      template_ref: "v8"
+      node_version: "24"
+      template_ref: "main"
       purge_cache: true
     secrets: inherit

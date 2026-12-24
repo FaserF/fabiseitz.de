@@ -1,49 +1,44 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-import CommunityCard from "@faserf/astro-ui/components/CommunityCard.astro";
+import FabIcon from "../components/FabIcon.astro";
 ---
 
 <SiteLayout
   title="Fabian Seitz - FaserF — Profiles"
-  description="Fabian Seitz — profiles on Steam and Instagram"
+  description="Fabian Seitz — profiles on Steam and Instagram."
+  canonical="https://fabiseitz.de/profiles"
 >
   <section class="profiles section" id="profiles">
-    <h1 class="section-title" data-i18n="profiles.title">Profile</h1>
+    <h1 class="section-title" data-i18n="profiles.title">Profiles</h1>
     <p class="section-description" data-i18n="profiles.description">
-      Meine Profile auf verschiedenen Plattformen - Steam und Instagram.
+      My profiles across different platforms — Steam and Instagram.
     </p>
 
     <div class="profiles__container bd-grid">
-      <CommunityCard
-        title="Steam Profile"
-        titleI18n="profiles.steam.title"
-        subtitle="FaserF"
-        description="My gaming hub with games, achievements, and community activity."
-        descriptionI18n="profiles.steam.tagline"
-        href="https://steamcommunity.com/id/FaserF"
-        ctaLabel="Profil besuchen"
-        ctaI18n="profiles.steam.visit"
-        iconClass="bx bxl-steam"
-      />
-      <CommunityCard
-        title="Instagram Profile"
-        titleI18n="profiles.instagram.title"
-        subtitle="@fabiseitz"
-        description="Visit my Instagram profile for updates and glimpses into my projects."
-        descriptionI18n="profiles.instagram.description"
-        stat="Private Freizeit-Seite"
-        statI18n="profiles.instagram.tagline"
-        href="https://www.instagram.com/fabiseitz/"
-        ctaLabel="Profil besuchen"
-        ctaI18n="profiles.instagram.visit"
-        iconClass="bx bxl-instagram"
-      />
+      <a href="https://steamcommunity.com/id/FaserF" target="_blank" rel="noopener noreferrer" class="project-card">
+        <FabIcon name="gamepad" class="project-icon" />
+        <h2 class="project-title" data-i18n="profiles.steam.title">Steam Profile</h2>
+        <p class="project-description">FaserF</p>
+        <p class="project-description" data-i18n="profiles.steam.tagline">
+          My gaming hub with games, achievements, and community activity.
+        </p>
+        <span class="button button--ghost" style="margin-top:auto;" data-i18n="profiles.steam.visit">Visit Profile</span>
+      </a>
+
+      <a href="https://www.instagram.com/fabiseitz/" target="_blank" rel="noopener noreferrer" class="project-card">
+        <FabIcon name="instagram" class="project-icon" />
+        <h2 class="project-title" data-i18n="profiles.instagram.title">Instagram Profile</h2>
+        <p class="project-description">@fabiseitz</p>
+        <p class="project-description" data-i18n="profiles.instagram.description">
+          Visit my Instagram profile for updates and glimpses into my projects.
+        </p>
+        <span style="font-size:0.82rem;color:var(--faserf-text-subtle);" data-i18n="profiles.instagram.tagline">Private leisure page</span>
+        <span class="button button--ghost" style="margin-top:auto;" data-i18n="profiles.instagram.visit">Visit Profile</span>
+      </a>
     </div>
 
     <div class="profiles__back">
-      <a href="/" class="button button--secondary" data-i18n="profiles.backButton">
-        Zurück zur Startseite
-      </a>
+      <a href="/" class="button button--secondary" data-i18n="profiles.backButton">Back to Homepage</a>
     </div>
   </section>
 </SiteLayout>

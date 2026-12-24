@@ -1,0 +1,66 @@
+---
+import FabIcon from "./FabIcon.astro";
+
+export interface Props {
+  label: string;
+  value: number;
+  icon?: string;
+  i18nKey?: string;
+}
+
+const { label, value, icon = "code", i18nKey } = Astro.props;
+const clamped = Math.max(0, Math.min(100, Math.round(value)));
+---
+
+<div class="faserf-skill" data-reveal>
+  <div class="faserf-skill__row">
+    <span class="faserf-skill__name">
+      <FabIcon name={icon} />
+      <span data-i18n={i18nKey}>{label}</span>
+    </span>
+    <span class="faserf-skill__pct">{clamped}%</span>
+  </div>
+  <div
+    class="faserf-skill__track"
+    role="progressbar"
+    aria-label={label}
+    aria-valuenow={clamped}
+    aria-valuemin="0"
+    aria-valuemax="100"
+  >
+    <div class="faserf-skill__fill" style={`--skill-pct:${clamped}%;`}></div>
+  </div>
+</div>
+
+<style>
+  .faserf-skill {
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--faserf-radius-md, 14px);
+    background: var(--faserf-glass-bg);
+    border: 1px solid var(--faserf-glass-border);
+  }
+  .faserf-skill__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.45rem;
+    font-weight: 600;
+    color: var(--faserf-text);
+  }
+  .faserf-skill__name { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .faserf-skill__name :global(.fab-icon) { font-size: 1.15rem; color: var(--faserf-accent); }
+  .faserf-skill__pct { font-size: 0.84rem; color: var(--faserf-text-muted); font-variant-numeric: tabular-nums; }
+  .faserf-skill__track {
+    height: 7px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--faserf-text-muted) 20%, transparent);
+    overflow: hidden;
+  }
+  .faserf-skill__fill {
+    height: 100%;
+    width: var(--skill-pct, 0%);
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--faserf-accent), var(--faserf-accent-hover));
+  }
+</style>

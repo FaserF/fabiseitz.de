@@ -84,6 +84,10 @@
         "title": "Home Assistant",
         "description": "Various Custom Integrations and Add-ons for Home Assistant"
       },
+      "smarthomelauncher": {
+        "title": "Smart Home Launcher",
+        "description": "Open-source Google TV-style launcher for Android TV, phones & Windows with native media hubs and HA MQTT"
+      },
       "switchcraft": {
         "title": "SwitchCraft",
         "description": "Comprehensive packaging assistant for IT professionals - streamlines the entire application packaging workflow"
@@ -638,12 +642,12 @@
       "title": "Imprint - Fabian Seitz"
     },
     "title": "Imprint",
-    "subtitle": "Information according to § 5 TMG",
+    "subtitle": "Information according to § 5 DDG",
     "backButton": "Back to Homepage",
     "contact": {
       "title": "Contact",
       "name": "Fabian Seitz",
-      "address": "[Your Address]\n[ZIP City]",
+      "address": "Available on request via email (anti-scraper protected).",
       "email": {
         "label": "Email:",
         "value": "kontakt@fabiseitz.de"
@@ -651,17 +655,17 @@
     },
     "responsible": {
       "title": "Responsible for Content",
-      "text": "Responsible for content according to § 55 Abs. 2 RStV:"
+      "text": "Responsible for journalistic-editorial content according to § 18 Abs. 2 MStV:"
     },
     "disclaimer": {
       "title": "Disclaimer",
       "content": {
         "title": "Liability for Content",
-        "text": "The contents of our pages have been created with the greatest care. However, we cannot guarantee the accuracy, completeness and timeliness of the content. As a service provider, we are responsible for our own content on these pages in accordance with § 7 Abs.1 TMG under general law."
+        "text": "The contents of these pages have been created with the greatest care. However, no guarantee can be given for the accuracy, completeness, and timeliness of the content. Under general law, the operator is responsible for own content on these pages."
       },
       "links": {
         "title": "Liability for Links",
-        "text": "Our offer contains links to external websites of third parties, on whose contents we have no influence. Therefore, we cannot assume any liability for these external contents. The respective provider or operator of the pages is always responsible for the contents of the linked pages."
+        "text": "This website contains links to external third-party websites over whose contents we have no influence. Therefore, no liability can be assumed for these external contents. The respective provider or operator is always responsible for the contents of linked pages."
       }
     }
   },
@@ -670,30 +674,30 @@
       "title": "Privacy Policy - Fabian Seitz"
     },
     "title": "Privacy Policy",
-    "subtitle": "Information on data protection according to GDPR",
+    "subtitle": "Information on data protection according to GDPR & § 25 TDDDG",
     "backButton": "Back to Homepage",
     "general": {
       "title": "General Information",
-      "text": "The following information provides a simple overview of what happens to your personal data when you visit this website. Personal data is any data with which you can be personally identified."
+      "text": "The following information provides a concise overview of how personal data is processed when you visit this website in accordance with the GDPR (Art. 13 DSGVO) and § 25 TDDDG."
     },
     "dataCollection": {
       "title": "Data Collection on this Website",
       "server": {
-        "title": "Server Log Files",
-        "text": "The provider of the pages automatically collects and stores information in so-called server log files, which your browser automatically transmits to us. These are: browser type and browser version, operating system used, referrer URL, hostname of the accessing computer, time of the server request and IP address. A combination of this data with other data sources is not carried out."
+        "title": "Hosting & Server Log Files (Cloudflare Pages)",
+        "text": "This website is hosted on Cloudflare Pages (EU-US Data Privacy Framework). The hosting provider automatically processes technical request metadata (browser type, operating system, referrer URL, timestamp, IP address) solely for secure delivery, DDoS protection, and stability (Art. 6 Abs. 1 lit. f DSGVO)."
       },
       "cookies": {
-        "title": "Cookies",
-        "text": "This website does not use cookies. No personal data is collected or stored via cookies."
+        "title": "Cookies & Local Storage (§ 25 Abs. 2 Nr. 2 TDDDG)",
+        "text": "This website sets zero tracking cookies and loads zero external font or icon CDNs. Technically necessary browser localStorage entries are used exclusively for your chosen theme and language preference."
       }
     },
     "contact": {
-      "title": "Contact Form",
-      "text": "If you send us inquiries via the contact form, your details from the inquiry form, including the contact details you provided there, will be stored by us for the purpose of processing the inquiry and in case of follow-up questions. We do not pass on this data without your consent."
+      "title": "Contact Form, Turnstile & External APIs",
+      "text": "Inquiries submitted via the contact form are processed via contacttomail.fabiseitz.de and protected by Cloudflare Turnstile against automated abuse (Art. 6 Abs. 1 lit. f / lit. b DSGVO). Optional live repository widgets on /github and /github-cv fetch public data directly from the GitHub API in your browser."
     },
     "rights": {
       "title": "Your Rights",
-      "text": "You have the right at any time to receive information about your personal data stored by us, its origin and recipient and the purpose of data processing. You also have a right to correction, blocking or deletion of this data. For this purpose and for further questions on the subject of data protection, you can contact us at any time at the address given in the imprint."
+      "text": "You have the right to access, rectify, erase, or restrict processing of your personal data as well as the right to data portability and to lodge a complaint with a supervisory authority (Art. 15–21, 77 DSGVO). For privacy inquiries, please contact the email address listed in the imprint."
     }
   },
   "systems": {

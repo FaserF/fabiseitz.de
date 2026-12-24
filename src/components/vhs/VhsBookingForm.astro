@@ -1,0 +1,115 @@
+---
+import FabIcon from "../FabIcon.astro";
+---
+
+<div class="vhs__availability" id="availability">
+  <h2 class="vhs__availability-title" data-i18n="vhs.availability.title">Availability &amp; Booking Request</h2>
+  <p class="vhs__availability-description" data-i18n="vhs.availability.description">
+    Generally available for VHS sessions during the following windows:
+  </p>
+
+  <div class="vhs__availability-grid">
+    <div class="vhs__availability-card">
+      <FabIcon name="calendar" class="vhs__availability-icon" />
+      <h3 class="vhs__availability-card-title" data-i18n="vhs.availability.weekdays.title">Monday – Thursday</h3>
+      <p class="vhs__availability-card-time" data-i18n="vhs.availability.weekdays.time">18:30 – 21:00</p>
+    </div>
+    <div class="vhs__availability-card">
+      <FabIcon name="calendar" class="vhs__availability-icon" />
+      <h3 class="vhs__availability-card-title" data-i18n="vhs.availability.friday.title">Friday</h3>
+      <p class="vhs__availability-card-time" data-i18n="vhs.availability.friday.time">16:30 – 19:30</p>
+    </div>
+    <div class="vhs__availability-card">
+      <FabIcon name="check" class="vhs__availability-icon" />
+      <h3 class="vhs__availability-card-title" data-i18n="vhs.availability.weekend.title">Saturday &amp; Sunday</h3>
+      <p class="vhs__availability-card-time" data-i18n="vhs.availability.weekend.time">10:00 – 18:00</p>
+    </div>
+  </div>
+
+  <div class="vhs__availability-note">
+    <p><FabIcon name="info" /> <span data-i18n="vhs.availability.note">Important note: All times are subject to availability. Private appointments are hidden.</span></p>
+    <p class="vhs__calendar-privacy-note" style="font-size: 0.88rem; opacity: 0.85;">
+      <FabIcon name="shield-check" /> <span data-i18n="vhs.calendar.privacyNote">Privacy: Only free/busy slots are displayed — no appointment details or titles.</span>
+    </p>
+  </div>
+
+  <div class="vhs__calendar-widget">
+    <h3 class="vhs__calendar-title" data-i18n="vhs.calendar.title">Available Dates</h3>
+    <p class="vhs__calendar-description" data-i18n="vhs.calendar.description">Select a suitable date below.</p>
+    <div id="vhs-calendar-widget" class="vhs-calendar-widget-container"></div>
+  </div>
+
+  <div class="vhs__booking">
+    <h3 class="vhs__booking-title" data-i18n="vhs.booking.title">Submit Booking Request</h3>
+    <p class="vhs__booking-description" data-i18n="vhs.booking.description">Fill out the form below to request a session.</p>
+    <form class="vhs__booking-form" id="vhs-booking-form">
+      <div class="vhs__booking-field">
+        <label for="booking-name" data-i18n="vhs.booking.form.name">Name *</label>
+        <input type="text" id="booking-name" name="name" required data-i18n-placeholder="vhs.booking.form.namePlaceholder" />
+      </div>
+      <div class="vhs__booking-field">
+        <label for="booking-email" data-i18n="vhs.booking.form.email">Email *</label>
+        <input type="email" id="booking-email" name="email" required data-i18n-placeholder="vhs.booking.form.emailPlaceholder" />
+      </div>
+      <div class="vhs__booking-field">
+        <label for="booking-phone" data-i18n="vhs.booking.form.phone">Phone (optional)</label>
+        <input type="tel" id="booking-phone" name="phone" data-i18n-placeholder="vhs.booking.form.phonePlaceholder" />
+      </div>
+      <div class="vhs__booking-field">
+        <label data-i18n="vhs.booking.form.selectedDates">Selected Dates</label>
+        <div class="vhs__booking-dates-display" id="booking-dates-display">
+          <p class="vhs__booking-hint" id="booking-calendar-hint" data-i18n="vhs.booking.form.calendarHint">
+            Please select your dates in the calendar above.
+          </p>
+          <div class="vhs__selected-dates" id="booking-selected-dates" style="display: none;">
+            <div class="vhs__selected-primary">
+              <strong data-i18n="vhs.calendar.selectedPrimary">Preferred date:</strong>
+              <span id="booking-primary-display">-</span>
+            </div>
+            <div class="vhs__selected-alternatives">
+              <strong data-i18n="vhs.calendar.selectedAlternatives">Alternatives:</strong>
+              <span id="booking-alternatives-display">-</span>
+            </div>
+          </div>
+        </div>
+        <input type="hidden" id="booking-preferred-date" name="preferredDate" required />
+        <input type="hidden" id="booking-alternative-dates" name="alternativeDates" />
+      </div>
+      <div class="vhs__booking-field">
+        <label data-i18n="vhs.booking.typeLabel">Time Preference</label>
+        <div class="vhs__booking-type-toggle">
+          <label class="vhs__radio-label">
+            <input type="radio" name="timePreferenceType" value="specific" checked />
+            <span data-i18n="vhs.booking.typeSpecific">Specific time (45 min.)</span>
+          </label>
+          <label class="vhs__radio-label">
+            <input type="radio" name="timePreferenceType" value="flexible" />
+            <span data-i18n="vhs.booking.typeFlexible">Flexible (time of day)</span>
+          </label>
+        </div>
+      </div>
+      <div class="vhs__booking-field">
+        <label for="booking-preferred-time" data-i18n="vhs.booking.form.preferredTime">Preferred Time</label>
+        <select id="booking-preferred-time" name="preferredTime">
+          <option value="" data-i18n="vhs.booking.form.timeSelect">Please choose...</option>
+          <option value="morning" data-i18n="vhs.booking.form.timeMorning">Morning (10:00 – 12:00)</option>
+          <option value="afternoon" data-i18n="vhs.booking.form.timeAfternoon">Afternoon (12:00 – 18:00)</option>
+          <option value="evening" data-i18n="vhs.booking.form.timeEvening">Evening (18:00 – 21:00)</option>
+        </select>
+      </div>
+      <div class="vhs__booking-field">
+        <label for="booking-message" data-i18n="vhs.booking.form.message">Message / Topic</label>
+        <textarea id="booking-message" name="message" rows="4" data-i18n-placeholder="vhs.booking.form.messagePlaceholder"></textarea>
+      </div>
+      <button type="submit" class="button" data-i18n="vhs.booking.form.submit">Send Booking Request</button>
+    </form>
+    <div class="vhs__booking-success" id="vhs-booking-success" style="display: none;">
+      <FabIcon name="check" />
+      <p data-i18n="vhs.booking.success">Thank you! Your booking request was sent successfully.</p>
+    </div>
+    <div class="vhs__booking-error" id="vhs-booking-error" style="display: none;">
+      <FabIcon name="error" />
+      <p data-i18n="vhs.booking.error">Failed to send booking request. Please try again or email directly.</p>
+    </div>
+  </div>
+</div>

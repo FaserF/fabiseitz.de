@@ -8,12 +8,14 @@ import StatusBadge from "@faserf/astro-ui/components/StatusBadge.astro";
 import NoCookieBanner from "@faserf/astro-ui/components/NoCookieBanner.astro";
 import AppInstallBanner from "@faserf/astro-ui/components/AppInstallBanner.astro";
 import "../styles/fabiseitz.css";
+import "../styles/pages.css";
 
 export interface Props {
   title?: string;
   description?: string;
   keywords?: string;
   canonical?: string;
+  robots?: string;
   scripts?: string[];
   loadTurnstile?: boolean;
   enableScrollSpy?: boolean;
@@ -22,8 +24,9 @@ export interface Props {
 const {
   title = "Fabian Seitz - FaserF",
   description = "Fabian Seitz — IT Administrator, Developer & Automation Expert. Specialized in Identity Management, Home Automation, and System Integration.",
-  keywords = "Fabian Seitz, IT Administrator, Developer, Identity Management, Home Assistant, SAP Basis, Python, PowerShell, AegisBot",
+  keywords = "Fabian Seitz, IT Administrator, Developer, Identity Management, Home Assistant, SAP Basis, Python, PowerShell, AegisBot, Smart Home Launcher",
   canonical = `https://fabiseitz.de${Astro.url.pathname}`,
+  robots,
   scripts = [],
   loadTurnstile = false,
   enableScrollSpy = false,
@@ -78,6 +81,8 @@ const footerLinks = [
   canonical={canonical}
   lang="en"
   eco="app"
+  brandHue={252}
+  robots={robots}
   defaultTheme="auto"
   manifest="/site.webmanifest"
   pwaSwUrl="/sw.js"
@@ -85,13 +90,13 @@ const footerLinks = [
   appleTouchIcon="/assets/img/favicon/apple-touch-icon.png"
   appName="Fabi Seitz"
   ogImage="https://fabiseitz.de/assets/img/android-chrome-512x512.png"
-  enableScrollReveal={true}
+  enableScrollReveal={false}
   enableScrollSpy={enableScrollSpy}
 >
   <Fragment slot="head">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" />
     <link rel="stylesheet" href="/assets/css/styles.css" />
     <script is:inline src="/assets/js/config.js" defer></script>
+    <script is:inline src="/assets/js/icons.js" defer></script>
     {loadTurnstile && (
       <script is:inline>
         if (!["127.0.0.1", "localhost"].includes(window.location.hostname) && window.location.protocol !== "file:") {
@@ -161,7 +166,7 @@ const footerLinks = [
     showAiNotice={true}
     links={footerLinks}
     legalLinks={[
-      { label: "Imprint", href: "/impressum", i18nKey: "impressum.title" },
+      { label: "Imprint (§ 5 DDG)", href: "/impressum", i18nKey: "impressum.title" },
       { label: "Privacy Policy", href: "/datenschutzerklaerung", i18nKey: "privacy.title" },
     ]}
   >
@@ -171,7 +176,7 @@ const footerLinks = [
   <Fragment slot="banners">
     <NoCookieBanner
       variant="minimal"
-      message="No tracking cookies — local storage is used only for theme and language preferences."
+      message="No tracking cookies — local storage is used only for theme and language preferences (§ 25 Abs. 2 Nr. 2 TDDDG)."
       dismissLabel="OK"
     />
     <AppInstallBanner

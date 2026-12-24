@@ -1,13 +1,24 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-const content = "<!--===== IMPRESSUM SECTION =====-->\n        <section class=\"impressum section\" id=\"impressum\">\n            <div class=\"impressum__container bd-grid\">\n                <div class=\"impressum__header\">\n                    <h1 class=\"section-title\" data-i18n=\"impressum.title\">Impressum</h1>\n                    <p class=\"section-description\" data-i18n=\"impressum.subtitle\">\n                        Angaben gemäß § 5 TMG\n                    </p>\n                </div>\n\n                <div class=\"impressum__content\">\n                    <div class=\"impressum__section\">\n                        <h2 class=\"impressum__heading\" data-i18n=\"impressum.contact.title\">Kontakt</h2>\n                        <p class=\"impressum__text\" data-i18n=\"impressum.contact.name\">Fabian Seitz</p>\n                        <p class=\"impressum__text\" data-i18n=\"impressum.contact.address\">\n                            [Ihre Adresse]<br>\n                            [PLZ Ort]\n                        </p>\n                        <p class=\"impressum__text\">\n                            <strong data-i18n=\"impressum.contact.email.label\">E-Mail:</strong>\n                            <a href=\"mailto:kontakt@fabiseitz.de\"\n                                data-i18n=\"impressum.contact.email.value\">kontakt@fabiseitz.de</a>\n                        </p>\n                    </div>\n\n                    <div class=\"impressum__section\">\n                        <h2 class=\"impressum__heading\" data-i18n=\"impressum.responsible.title\">Verantwortlich für den\n                            Inhalt</h2>\n                        <p class=\"impressum__text\" data-i18n=\"impressum.responsible.text\">\n                            Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV:\n                        </p>\n                        <p class=\"impressum__text\" data-i18n=\"impressum.contact.name\">Fabian Seitz</p>\n                        <p class=\"impressum__text\" data-i18n=\"impressum.contact.address\">\n                            [Ihre Adresse]<br>\n                            [PLZ Ort]\n                        </p>\n                    </div>\n\n                    <div class=\"impressum__section\">\n                        <h2 class=\"impressum__heading\" data-i18n=\"impressum.disclaimer.title\">Haftungsausschluss</h2>\n                        <h3 class=\"impressum__subheading\" data-i18n=\"impressum.disclaimer.content.title\">Haftung für\n                            Inhalte</h3>\n                        <p class=\"impressum__text\" data-i18n=\"impressum.disclaimer.content.text\">\n                            Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit,\n                            Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als\n                            Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den\n                            allgemeinen Gesetzen verantwortlich.\n                        </p>\n                        <h3 class=\"impressum__subheading\" data-i18n=\"impressum.disclaimer.links.title\">Haftung für Links\n                        </h3>\n                        <p class=\"impressum__text\" data-i18n=\"impressum.disclaimer.links.text\">\n                            Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen\n                            Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen.\n                            Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der\n                            Seiten verantwortlich.\n                        </p>\n                    </div>\n                </div>\n\n                <div class=\"impressum__back\">\n                    <a href=\"index.html\" class=\"button\" data-i18n=\"impressum.backButton\">Zurück zur Startseite</a>\n                </div>\n            </div>\n        </section>\n\n        <!--===== FOOTER =====-->\n        ";
+import LegalImprint from "@faserf/astro-ui/components/LegalImprint.astro";
 ---
 
 <SiteLayout
-  title="Fabian Seitz - FaserF"
-  description="Imprint — Legal disclosure according to § 5 TMG"
-  scripts={[]}
-  loadTurnstile={false}
+  title="Impressum / Imprint — Fabian Seitz (FaserF)"
+  description="Legal notice (Impressum) according to § 5 DDG and § 18 Abs. 2 MStV."
+  canonical="https://fabiseitz.de/impressum"
+  robots="noindex, nofollow, noarchive"
 >
-  <Fragment set:html={content} />
+  <section class="section" id="impressum">
+    <div class="bd-grid">
+      <LegalImprint
+        name="Fabian Seitz"
+        email="kontakt@fabiseitz.de"
+        defaultLang="en"
+      />
+      <div class="cv__back">
+        <a href="/" class="button" data-i18n="impressum.backButton">Back to Homepage</a>
+      </div>
+    </div>
+  </section>
 </SiteLayout>

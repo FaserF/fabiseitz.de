@@ -1,10 +1,9 @@
-/* fabiseitz.de — Glassmorphic Layer on top of @faserf/tokens & @faserf/astro-ui v8 */
+/* fabiseitz.de — Flagship Glassmorphic Layer on @faserf/tokens & @faserf/astro-ui */
 
 html,
 html[data-faserf-theme="dark"],
 html[data-faserf-theme="light"],
 html[data-faserf-theme="oled"] {
-  /* Map legacy styles.css vars onto canonical @faserf/tokens v8 in ALL modes */
   --first-color: var(--faserf-accent);
   --second-color: var(--faserf-text);
   --color-primary: var(--faserf-accent);
@@ -35,11 +34,36 @@ body {
   max-width: 100%;
 }
 
-/* Override legacy container defaults cleanly inside Astro layout */
+/* Local zero-CDN SVG icon utilities */
+.fab-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.14em;
+  flex-shrink: 0;
+}
+
+.fab-icon.bx-spin {
+  animation: fab-spin 0.9s linear infinite;
+}
+
+@keyframes fab-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab-icon.bx-spin { animation: none; }
+}
+
 .bd-grid {
   max-width: var(--faserf-container-max);
   margin-inline: auto;
   padding-inline: var(--faserf-space-lg);
+}
+
+[data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 .section {
@@ -53,31 +77,32 @@ body {
   font-weight: 800;
   letter-spacing: -0.03em;
   color: var(--faserf-text);
-  margin-bottom: clamp(2rem, 4vw, 3rem);
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
 }
 
 .section-title::after {
-  position: static;
-  top: auto;
-  left: auto;
-  transform: none;
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
   content: "";
   display: block;
-  width: 64px;
+  width: 56px;
   height: 3px;
-  margin: 0.75rem auto 0;
+  margin: 0.7rem auto 0;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--faserf-accent), var(--faserf-accent-hover));
   box-shadow: 0 0 14px var(--faserf-accent-soft);
 }
 
-@media (max-width: 640px) {
-  .faserf-footer {
-    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
-  }
+.section-description {
+  max-width: 68ch;
+  margin: 0 auto 2rem;
+  text-align: center;
+  color: var(--faserf-text-muted);
+  line-height: 1.65;
 }
 
-/* Hero Polish */
+/* Hero */
 .home {
   min-height: calc(100dvh - var(--faserf-nav-height) - 2rem);
   display: flex;
@@ -99,17 +124,33 @@ body {
     text-align: center;
   }
   .home__links,
-  .home__social {
+  .home__social,
+  .home__actions {
     justify-content: center;
   }
 }
 
+.home__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.85rem;
+  margin-bottom: 1rem;
+  border-radius: 999px;
+  background: var(--faserf-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--faserf-accent) 35%, transparent);
+  color: var(--faserf-accent-text, var(--faserf-accent));
+  font-size: var(--faserf-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
 .home__title {
   font-size: var(--faserf-text-6xl);
-  line-height: 1.08;
+  line-height: 1.06;
   letter-spacing: -0.04em;
   font-weight: 800;
-  margin: 0 0 1rem;
+  margin: 0 0 0.85rem;
 }
 
 .home__title-color {
@@ -123,48 +164,52 @@ body {
   font-size: var(--faserf-text-xl);
   font-weight: 600;
   color: var(--faserf-text);
-  margin: 0 0 1rem;
+  margin: 0 0 0.85rem;
 }
 
 .home__description {
   font-size: var(--faserf-text-base);
-  color: var(--faserf-text);
+  color: var(--faserf-text-muted);
   line-height: 1.7;
   max-width: 58ch;
-  margin: 0 0 1.75rem;
+  margin: 0 0 1.5rem;
+}
+
+.home__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 .home__profile-frame {
   position: relative;
   border-radius: 28px;
-  padding: 6px;
+  padding: 5px;
   background: linear-gradient(135deg, var(--faserf-accent), var(--faserf-accent-hover), var(--faserf-accent-active));
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35), 0 0 40px var(--faserf-accent-soft);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3), 0 0 36px var(--faserf-accent-soft);
   transition: transform 420ms var(--faserf-ease-emphasized);
 }
 
 .home__profile-frame:hover {
-  transform: translate3d(0, -6px, 0) scale(1.015);
+  transform: translate3d(0, -5px, 0) scale(1.012);
 }
 
 .home__profile-img {
   display: block;
   width: 100%;
-  border-radius: 22px;
+  aspect-ratio: 1 / 1;
+  border-radius: 23px;
   object-fit: cover;
 }
 
 .home__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1.25rem;
-  margin-top: 1.25rem;
+  gap: 0.65rem 1.2rem;
+  margin-top: 1.15rem;
 }
 
-.home__links p {
-  margin: 0;
-}
-
+.home__links p { margin: 0; }
 .home__links a {
   color: var(--faserf-text-muted);
   text-decoration: none;
@@ -183,152 +228,81 @@ body {
 .home__social {
   display: flex;
   gap: 0.65rem;
-  margin-top: 1.5rem;
+  margin-top: 1.35rem;
 }
 
-.home__social-icon {
+.home__social-icon,
+.contact-social-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.65rem;
-  height: 2.65rem;
+  width: 2.6rem;
+  height: 2.6rem;
   border-radius: var(--faserf-radius-full);
   border: 1px solid var(--faserf-glass-border);
   background: var(--faserf-glass-bg);
   color: var(--faserf-text);
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   backdrop-filter: var(--faserf-glass-blur);
   text-decoration: none;
-  transition:
-    transform 220ms var(--faserf-ease-emphasized),
-    border-color 180ms ease,
-    color 180ms ease,
-    box-shadow 220ms var(--faserf-ease-emphasized);
+  transition: transform 200ms ease, border-color 180ms ease, color 180ms ease, box-shadow 200ms ease;
 }
 
-.home__social-icon:hover {
+.home__social-icon:hover,
+.contact-social-link:hover {
   transform: translate3d(0, -3px, 0);
   color: var(--faserf-accent);
   border-color: color-mix(in srgb, var(--faserf-accent) 45%, var(--faserf-glass-border));
-  box-shadow: 0 8px 24px var(--faserf-accent-soft);
+  box-shadow: 0 8px 22px var(--faserf-accent-soft);
 }
 
-/* Unified Buttons */
+/* Buttons */
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.8rem 1.65rem;
+  padding: 0.78rem 1.55rem;
   border-radius: var(--faserf-radius-full);
-  border: none;
+  border: 1px solid transparent;
   background: linear-gradient(135deg, var(--faserf-accent), var(--faserf-accent-active));
-  color: #ffffff !important;
+  color: #fff;
   font-weight: 600;
   font-size: var(--faserf-text-sm);
   text-decoration: none;
   cursor: pointer;
   box-shadow: 0 8px 22px var(--faserf-accent-soft);
-  transition:
-    transform 220ms var(--faserf-ease-emphasized),
-    box-shadow 240ms var(--faserf-ease-emphasized),
-    filter 180ms ease;
+  transition: transform 200ms ease, box-shadow 220ms ease, filter 180ms ease;
 }
 
 .button:hover {
   transform: translate3d(0, -2px, 0);
-  box-shadow: 0 12px 30px var(--faserf-accent-soft);
+  box-shadow: 0 12px 28px var(--faserf-accent-soft);
   filter: brightness(1.06);
 }
 
-/* Glass Surface Upgrade for Cards / Skills / Work / Forms / Status / CV / Telegram / VHS */
-.about__container,
-.skills__data,
-.work__card,
-.work__img,
-.status-card,
-.system-card,
-.cv-section,
-.cv__section,
-.cv__card,
-.cv__info,
-.profile-card,
-.github-card,
-.telegram__card,
-.vhs-card,
-.vhs__card,
-.vhs__qualification,
-.vhs__faq-item,
-.contact__form,
-.card {
-  border-radius: var(--faserf-radius-lg) !important;
-  background: var(--faserf-glass-bg) !important;
-  border: 1px solid var(--faserf-glass-border) !important;
-  color: var(--faserf-text) !important;
-  box-shadow: var(--faserf-glass-highlight), var(--faserf-shadow-2) !important;
-  backdrop-filter: var(--faserf-glass-blur);
-  -webkit-backdrop-filter: var(--faserf-glass-blur);
-  transition:
-    transform 260ms var(--faserf-ease-emphasized),
-    border-color 200ms ease,
-    box-shadow 260ms var(--faserf-ease-emphasized);
+.button--ghost,
+.button--secondary {
+  background: var(--faserf-glass-bg);
+  color: var(--faserf-text);
+  border: 1px solid var(--faserf-glass-border);
+  box-shadow: none;
 }
 
-/* Override any legacy light-gray inline/box backgrounds inside dark/OLED modes */
-[data-faserf-theme="dark"] .telegram__card,
-[data-faserf-theme="oled"] .telegram__card,
-[data-faserf-theme="dark"] .cv__section,
-[data-faserf-theme="oled"] .cv__section,
-[data-faserf-theme="dark"] .vhs__qualification,
-[data-faserf-theme="oled"] .vhs__qualification,
-[data-faserf-theme="dark"] .cv-container,
-[data-faserf-theme="oled"] .cv-container,
-[data-faserf-theme="dark"] [style*="background:#f"],
-[data-faserf-theme="dark"] [style*="background: #f"],
-[data-faserf-theme="dark"] [style*="background:#fff"],
-[data-faserf-theme="dark"] [style*="background: #fff"],
-[data-faserf-theme="dark"] [style*="background-color: #f"],
-[data-faserf-theme="dark"] [style*="background-color:#f"],
-[data-faserf-theme="dark"] [style*="background-color: white"],
-[data-faserf-theme="oled"] [style*="background:#f"],
-[data-faserf-theme="oled"] [style*="background: #f"],
-[data-faserf-theme="oled"] [style*="background:#fff"],
-[data-faserf-theme="oled"] [style*="background: #fff"],
-[data-faserf-theme="oled"] [style*="background-color: #f"],
-[data-faserf-theme="oled"] [style*="background-color:#f"],
-[data-faserf-theme="oled"] [style*="background-color: white"] {
-  background: var(--faserf-glass-bg) !important;
-  color: var(--faserf-text) !important;
+.button--ghost:hover,
+.button--secondary:hover {
+  border-color: color-mix(in srgb, var(--faserf-accent) 48%, var(--faserf-glass-border));
+  color: var(--faserf-accent);
 }
 
-/* Ensure footer placeholders never leave stray empty height */
-#footer-placeholder,
-main footer.footer {
-  display: none !important;
-}
-
-.about__container {
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-}
-
-.skills__data:hover,
-.work__card:hover,
-.work__img:hover,
-.status-card:hover,
-.system-card:hover,
-.profile-card:hover,
-.github-card:hover,
-.vhs-card:hover {
-  transform: translate3d(0, -4px, 0);
-  border-color: color-mix(in srgb, var(--faserf-accent) 45%, var(--faserf-glass-border)) !important;
-  box-shadow: var(--faserf-glass-highlight), var(--faserf-shadow-3), 0 0 24px var(--faserf-accent-soft) !important;
-}
-
+/* Unified form controls */
 .contact__input,
 input[type="text"],
 input[type="email"],
+input[type="tel"],
 input[type="date"],
 input[type="number"],
+input[type="search"],
 textarea,
 select {
   border-radius: var(--faserf-radius-sm);
@@ -338,11 +312,15 @@ select {
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
-.contact__input:focus,
 input:focus,
 textarea:focus,
 select:focus {
   outline: none;
   border-color: var(--faserf-accent);
   box-shadow: var(--faserf-focus-ring);
+}
+
+#footer-placeholder,
+main footer.footer {
+  display: none !important;
 }
