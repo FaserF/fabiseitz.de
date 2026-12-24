@@ -1,38 +1,33 @@
 <!-- readme:header-start -->
 <!-- ha-marketplace:exclude-start -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=ff5d01&height=200&section=header&text=fabiseitz.de&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=Personal%20website%20of%20Fabian%20Seitz%20%28FaserF%29%20%E2%80%94%20built%20with%20Astro%2C%20%40faserf/astro-ui%2C%20and%20a%20d...&descAlignY=68&descSize=18" alt="fabiseitz.de Banner" width="100%">
+  <img src="https://opengraph.githubassets.com/1/FaserF/fabiseitz.de" alt="fabiseitz.de Banner" width="100%">
 </p>
 <!-- ha-marketplace:exclude-end -->
 
 # fabiseitz.de
 
 <!-- ha-marketplace:exclude-start -->
-[![CI](https://github.com/FaserF/fabiseitz/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/fabiseitz/actions/workflows/ci.yml)
-[![GitHub Release](https://img.shields.io/github/v/release/FaserF/fabiseitz?style=flat-square)](https://github.com/FaserF/fabiseitz/releases)
-[![License](https://img.shields.io/github/license/FaserF/fabiseitz.svg?style=flat-square)](LICENSE)
-[![Hermes Agent](https://img.shields.io/badge/managed_by-Hermes_Fleet_AI-blue.svg)](https://github.com/apps/faserf-hermes-agent)
-[![Documentation](https://img.shields.io/badge/docs-Astro_Starlight-blue.svg?style=flat-square)](https://github.com/apps/faserf-hermes-agent)
+[![CI](https://img.shields.io/github/actions/workflow/status/FaserF/fabiseitz.de/ci.yml?label=CI&style=flat-square)](https://github.com/FaserF/fabiseitz.de/actions/workflows/ci.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/FaserF/fabiseitz.de?style=flat-square)](https://github.com/FaserF/fabiseitz.de/releases)
+[![License](https://img.shields.io/github/license/FaserF/fabiseitz.de.svg?style=flat-square)](LICENSE)
 <!-- ha-marketplace:exclude-end -->
 
 Personal website of Fabian Seitz (FaserF) — built with Astro, @faserf/astro-ui, and a dynamic Home Assistant Integrations & Add-ons catalog (/ha).
 
 ## 🧭 Quick Links
 
-| | | | |
-| :--- | :--- | :--- | :--- |
-| [📖 Docs](https://github.com/apps/faserf-hermes-agent) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/fabiseitz/issues) |
-| [🛡️ Security](SECURITY.md) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
+[📖 Repository](https://github.com/FaserF/fabiseitz.de) · [✨ Features](#-features) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/fabiseitz.de/issues) · [🛡️ Security](SECURITY.md) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
 <!-- readme:header-end -->
 
 <!-- readme:auto-start -->
 
 ## 🏗️ Architecture Overview
 
-Personal website of Fabian Seitz (FaserF) — built with Astro, @faserf/astro-ui, and a dynamic Home Assistant Integrations & Add-ons catalog (/ha). (`v2.2.0`)
+Personal website of Fabian Seitz (FaserF) — built with Astro, @faserf/astro-ui, and a dynamic Home Assistant Integrations & Add-ons catalog (/ha). (`v2.2.1`)
 
 - **Type:** `astro`
-- **Repository:** `https://github.com/FaserF/fabiseitz`
+- **Repository:** `https://github.com/FaserF/fabiseitz.de`
 
 ## 📋 Prerequisites
 
@@ -41,7 +36,7 @@ Personal website of Fabian Seitz (FaserF) — built with Astro, @faserf/astro-ui
 ## 🚀 Quickstart
 
 ```bash
-git clone https://github.com/FaserF/fabiseitz.git
+git clone https://github.com/FaserF/fabiseitz.de.git
 cd fabiseitz.de
 ```
 
@@ -59,7 +54,7 @@ No extra runtime configuration keys detected — uses repository defaults.
 
 - Check application / Home Assistant logs with `debug` logging enabled.
 - Verify `/api/health` returns `200 OK` (for services/add-ons with a web backend).
-- Open an issue at `https://github.com/FaserF/fabiseitz/issues` with redacted diagnostics.
+- Open an issue at `https://github.com/FaserF/fabiseitz.de/issues` with redacted diagnostics.
 
 <!-- readme:auto-end -->
 
@@ -67,7 +62,7 @@ No extra runtime configuration keys detected — uses repository defaults.
 ## 📦 Installation
 
 ```bash
-git clone https://github.com/FaserF/fabiseitz.git
+git clone https://github.com/FaserF/fabiseitz.de.git
 cd fabiseitz.de
 npm ci
 npm run build
@@ -100,7 +95,7 @@ Interact with `faserf-hermes-agent[bot]` in issues and pull requests:
 
 ## 🤝 Contributing
 
-Contributions, issues, and feature requests are welcome via the [issues page](https://github.com/FaserF/fabiseitz/issues).
+Contributions, issues, and feature requests are welcome via the [issues page](https://github.com/FaserF/fabiseitz.de/issues).
 
 ## 📄 License
 
