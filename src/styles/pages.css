@@ -197,6 +197,33 @@
   margin-bottom: 1.35rem;
 }
 
+/* Reserve vertical space for async client-rendered widgets to eliminate CLS */
+#status-grid {
+  min-height: 760px;
+}
+
+#github-projects-grid {
+  min-height: 720px;
+}
+
+#github-activity {
+  min-height: 480px;
+}
+
+#github-cv > .github-cv__container {
+  min-height: 720px;
+}
+
+#vhs-calendar-widget {
+  min-height: 220px;
+}
+
+@media (max-width: 640px) {
+  #status-grid { min-height: 1180px; }
+  #github-projects-grid { min-height: 980px; }
+  #github-cv > .github-cv__container { min-height: 920px; }
+}
+
 .systems__grid,
 .vhs__why-me-grid,
 .vhs__availability-grid,
