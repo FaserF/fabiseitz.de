@@ -10,51 +10,30 @@
 <!-- ha-marketplace:exclude-start -->
 [![CI](https://img.shields.io/github/actions/workflow/status/FaserF/fabiseitz.de/ci.yml?label=CI&style=flat-square)](https://github.com/FaserF/fabiseitz.de/actions/workflows/ci.yml)
 [![GitHub Release](https://img.shields.io/github/v/release/FaserF/fabiseitz.de?style=flat-square)](https://github.com/FaserF/fabiseitz.de/releases)
-[![License](https://img.shields.io/github/license/FaserF/fabiseitz.de.svg?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/github/license/FaserF/fabiseitz.de?style=flat-square)](LICENSE)
 <!-- ha-marketplace:exclude-end -->
 
 Personal website of Fabian Seitz (FaserF) — built with Astro, @faserf/astro-ui, and a dynamic Home Assistant Integrations & Add-ons catalog (/ha).
 
 ## 🧭 Quick Links
 
-[📖 Repository](https://github.com/FaserF/fabiseitz.de) · [✨ Features](#-features) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/fabiseitz.de/issues) · [🛡️ Security](SECURITY.md) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
+[📖 Repository](https://github.com/FaserF/fabiseitz.de) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/fabiseitz.de/issues) · [🛡️ Security](SECURITY.md) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
 <!-- readme:header-end -->
 
 <!-- readme:auto-start -->
 
-## 🏗️ Architecture Overview
+## 🏗️ Overview
 
-Personal website of Fabian Seitz (FaserF) — built with Astro, @faserf/astro-ui, and a dynamic Home Assistant Integrations & Add-ons catalog (/ha). (`v2.2.1`)
-
-- **Type:** `astro`
-- **Repository:** `https://github.com/FaserF/fabiseitz.de`
+Personal website of Fabian Seitz (FaserF) — built with Astro, @faserf/astro-ui, and a dynamic Home Assistant Integrations & Add-ons catalog (/ha).
 
 ## 📋 Prerequisites
 
 - Git
 
-## 🚀 Quickstart
-
-```bash
-git clone https://github.com/FaserF/fabiseitz.de.git
-cd fabiseitz.de
-```
-
-## ⚙️ Configuration
-
-No extra runtime configuration keys detected — uses repository defaults.
-
-## 🔗 Automatic FaserF Ecosystem Connectors
-
-| Connector | Protocol | Integration |
-| :--- | :--- | :--- |
-| **FaserF Repo Template** | `github-actions` | Standardized CI, releases, security scanning & parity checks |
-
 ## 🛠️ Troubleshooting
 
-- Check application / Home Assistant logs with `debug` logging enabled.
-- Verify `/api/health` returns `200 OK` (for services/add-ons with a web backend).
-- Open an issue at `https://github.com/FaserF/fabiseitz.de/issues` with redacted diagnostics.
+- Check application or Home Assistant logs with debug logging enabled.
+- Open an issue at `https://github.com/FaserF/fabiseitz.de/issues` with relevant log output.
 
 <!-- readme:auto-end -->
 
@@ -85,14 +64,6 @@ More sponsorship options: [https://github.com/sponsors/FaserF](https://github.co
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->
-## 🤖 Autonomous Agent Commands
-
-Interact with `faserf-hermes-agent[bot]` in issues and pull requests:
-
-- `@faserf-hermes-agent review` — Request an on-demand automated code review.
-- `@faserf-hermes-agent resolve` — Request autonomous investigation and bugfix PR generation.
-- `@faserf-hermes-agent help` — Display supported commands and capabilities.
-
 ## 🤝 Contributing
 
 Contributions, issues, and feature requests are welcome via the [issues page](https://github.com/FaserF/fabiseitz.de/issues).
