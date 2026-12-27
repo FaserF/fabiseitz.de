@@ -2,60 +2,60 @@
 
 ## Problem
 
-Google Calendar iCal-Feeds unterstützen **keine CORS-Header**, was bedeutet, dass Browser direkte JavaScript-Fetch-Requests zu Google Calendar blockieren.
+Google Calendar iCal feeds do **not** send CORS headers, which means browsers block direct JavaScript `fetch` requests to Google Calendar.
 
-### Fehlermeldung
+### Error Message
 
 ```text
 Access to fetch at 'https://calendar.google.com/calendar/ical/...' from origin 'https://fabiseitz.de'
 has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 ```
 
-## Warum passiert das?
+## Why does this happen?
 
-1. **CORS (Cross-Origin Resource Sharing)** ist eine Sicherheitsmaßnahme
-2. Google Calendar sendet keine `Access-Control-Allow-Origin` Header
-3. Browser blockieren automatisch Cross-Origin-Requests ohne CORS-Header
-4. Dies ist eine **Sicherheitsmaßnahme**, keine Fehlfunktion
+1. **CORS (Cross-Origin Resource Sharing)** is a browser security mechanism.
+2. Google Calendar does not return `Access-Control-Allow-Origin` headers.
+3. Browsers automatically block cross-origin requests that lack CORS headers.
+4. This is a **security feature**, not a bug.
 
-## Aktuelle Lösung
+## Current Solution
 
-### Implementiert: CORS-Proxy
+### Implemented: CORS Proxy
 
-- **Proxy-Service:** `api.allorigins.win`
-- **Funktionsweise:** Proxy holt den iCal-Feed und fügt CORS-Header hinzu
-- **Status:** Funktioniert, aber nicht ideal für Produktion
+- **Proxy service:** `api.allorigins.win`
+- **How it works:** The proxy fetches the iCal feed and adds CORS headers.
+- **Status:** Works, but is not ideal for production use.
 
-### Code-Implementierung
+### Code Implementation
 
 ```javascript
-// vhs-calendar.js verwendet sofort einen CORS-Proxy
+// vhs-calendar.js uses a CORS proxy directly
 const CORS_PROXY = 'https://api.allorigins.win/raw?url=';
 const proxiedUrl = CORS_PROXY + encodeURIComponent(CALENDAR_ICAL_URL);
 ```
 
-## Probleme mit öffentlichen CORS-Proxies
+## Issues with Public CORS Proxies
 
-1. **Zuverlässigkeit:** Öffentliche Proxies können ausfallen oder blockiert werden
-2. **Performance:** Zusätzliche Latenz durch Proxy
-3. **Sicherheit:** Dritte haben Zugriff auf den Request
-4. **Rate Limits:** Öffentliche Proxies haben oft Rate Limits
+1. **Reliability:** Public proxies can go offline or be blocked.
+2. **Performance:** Extra latency introduced by the proxy hop.
+3. **Security:** Third parties can inspect requests passing through the proxy.
+4. **Rate limits:** Public proxies frequently enforce strict rate limits.
 
-## Empfohlene Lösungen für Produktion
+## Recommended Solutions for Production
 
-### Option 1: Cloudflare Worker (Empfohlen) ⭐
+### Option 1: Cloudflare Worker (Recommended) ⭐
 
-**Vorteile:**
+**Advantages:**
 
-- Schnell und zuverlässig
-- Kostenlos für moderate Nutzung
-- Läuft auf Cloudflare's Edge-Netzwerk
-- Volle Kontrolle über CORS-Header
+- Fast and reliable
+- Free for moderate traffic
+- Runs on Cloudflare's edge network
+- Full control over CORS headers
 
-**Implementierung:**
+**Implementation:**
 
 ```javascript
-// Cloudflare Worker Code
+// Cloudflare Worker code
 addEventListener('fetch', event => {
   event.respondWith(handleRequest(event.request))
 })
@@ -75,21 +75,21 @@ async function handleRequest(request) {
 }
 ```
 
-**Verwendung im Frontend:**
+**Frontend usage:**
 
 ```javascript
-// In vhs-calendar.js ändern:
+// Update in vhs-calendar.js:
 const CALENDAR_PROXY_URL = 'https://your-worker.your-subdomain.workers.dev/calendar';
 ```
 
-### Option 2: Eigener Backend-Server
+### Option 2: Self-Hosted Backend Service
 
-**Vorteile:**
+**Advantages:**
 
-- Volle Kontrolle
-- Kann zusätzliche Features hinzufügen (Caching, Filterung, etc.)
+- Full control
+- Can add caching, filtering, and additional features
 
-**Beispiel (Node.js/Express):**
+**Example (Node.js/Express):**
 
 ```javascript
 app.get('/api/calendar', async (req, res) => {
@@ -103,40 +103,38 @@ app.get('/api/calendar', async (req, res) => {
 })
 ```
 
-### Option 3: Google Calendar API (Komplexer)
+### Option 3: Google Calendar API (More Complex)
 
-**Vorteile:**
+**Advantages:**
 
-- Offizielle API
-- Mehr Kontrolle über Daten
+- Official API
+- More control over calendar data
 
-**Nachteile:**
+**Disadvantages:**
 
-- Erfordert OAuth-Authentifizierung
-- Komplexere Implementierung
-- API-Quoten
+- Requires OAuth authentication
+- More complex setup
+- Subject to API quotas
 
-## Aktueller Status
+## Current Status
 
-✅ **Funktioniert:** CORS-Proxy wird verwendet
-⚠️ **Verbesserungswürdig:** Für Produktion sollte ein eigener Proxy verwendet werden
+✅ **Working:** CORS proxy is currently in use.
+⚠️ **Needs improvement:** Use a dedicated proxy for production.
 
-## Nächste Schritte
+## Next Steps
 
-1. **Kurzfristig:** Aktuelle Lösung beibehalten (funktioniert)
-2. **Mittelfristig:** Cloudflare Worker implementieren
-3. **Langfristig:** Eigener Backend-Service für erweiterte Features
+1. **Short-term:** Keep the current solution while it works.
+2. **Medium-term:** Deploy a dedicated Cloudflare Worker.
+3. **Long-term:** Move to a dedicated backend service if advanced features are needed.
 
-## Fallback-Verhalten
+## Fallback Behavior
 
-Wenn der Kalender nicht geladen werden kann:
+If the calendar cannot be loaded:
 
-- Benutzerfreundliche Fehlermeldung wird angezeigt
-- Buchungsformular funktioniert weiterhin
-- Benutzer können direkt Kontakt aufnehmen
+- A user-friendly error message is shown.
+- The booking form continues to work.
+- Users can still reach out directly.
 
-## Weitere Informationen
+## Further Information
 
 - [MDN: CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)
-- [Cloudflare Workers](https://workers.cloudflare.com/)
-- [Google Calendar API](https://developers.google.com/calendar/api)
