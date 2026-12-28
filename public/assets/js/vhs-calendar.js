@@ -270,8 +270,8 @@
         const dateStr = line.split(':')[1] || line.split(';')[0].split(':')[1];
         if (!dateStr) return null;
 
-        // Clean string (remove \r)
-        const cleanDateStr = dateStr.replace('\r', '');
+        // Clean string (remove all \r)
+        const cleanDateStr = dateStr.replaceAll('\r', '');
 
         // Handle timezone and format
         let date;

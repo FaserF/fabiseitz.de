@@ -166,7 +166,7 @@ if (typeof window.I18n === 'undefined') {
                         element.value = translation;
                     }
                 } else if (element.hasAttribute('data-i18n-html')) {
-                    element.innerHTML = translation;
+                    this.setSafeHtml(element, translation);
                 } else {
                     element.textContent = translation;
                 }
@@ -196,6 +196,78 @@ if (typeof window.I18n === 'undefined') {
                 if (translation === key) return;
                 element.title = translation;
             });
+        }
+
+        /**
+         * Safely render allowlisted inline HTML from translation strings without innerHTML sinks
+         */
+        setSafeHtml(target, html) {
+            target.textContent = '';
+            const allowedTags = new Set(['A', 'B', 'I', 'EM', 'STRONG', 'BR', 'SPAN']);
+            const allowedStyles = new Set(['color', 'text-decoration', 'font-weight', 'font-style']);
+            const doc = new DOMParser().parseFromString(String(html), 'text/html');
+
+            const isSafeHref = (href) => {
+                if (!href) return false;
+                const trimmed = href.trim();
+                if (trimmed.startsWith('/') || trimmed.startsWith('#') || trimmed.startsWith('./') || trimmed.startsWith('../')) {
+                    return !trimmed.startsWith('//');
+                }
+                if (/^[a-zA-Z0-9._-]+(\/[a-zA-Z0-9._-]+)*(\.html)?([?#].*)?$/.test(trimmed)) {
+                    return true;
+                }
+                try {
+                    const parsed = new URL(trimmed, window.location.origin);
+                    return parsed.protocol === 'https:' || parsed.protocol === 'http:' || parsed.protocol === 'mailto:';
+                } catch {
+                    return false;
+                }
+            };
+
+            const sanitizeStyle = (styleValue) => {
+                const safeParts = [];
+                for (const decl of String(styleValue).split(';')) {
+                    const colonIdx = decl.indexOf(':');
+                    if (colonIdx === -1) continue;
+                    const prop = decl.slice(0, colonIdx).trim().toLowerCase();
+                    const val = decl.slice(colonIdx + 1).trim();
+                    if (allowedStyles.has(prop) && val && !/url\s*\(|expression\s*\(|javascript:/i.test(val)) {
+                        safeParts.push(`${prop}: ${val}`);
+                    }
+                }
+                return safeParts.join('; ');
+            };
+
+            const appendCleanNodes = (sourceParent, destParent) => {
+                for (const node of Array.from(sourceParent.childNodes)) {
+                    if (node.nodeType === Node.TEXT_NODE) {
+                        destParent.appendChild(document.createTextNode(node.textContent || ''));
+                    } else if (node.nodeType === Node.ELEMENT_NODE) {
+                        if (allowedTags.has(node.tagName)) {
+                            const el = document.createElement(node.tagName.toLowerCase());
+                            if (node.tagName === 'A' && node.hasAttribute('href')) {
+                                const href = node.getAttribute('href');
+                                if (isSafeHref(href)) {
+                                    el.setAttribute('href', href.trim());
+                                }
+                            }
+                            if (node.hasAttribute('style')) {
+                                const safeStyle = sanitizeStyle(node.getAttribute('style'));
+                                if (safeStyle) el.setAttribute('style', safeStyle);
+                            }
+                            if (node.hasAttribute('class')) {
+                                el.setAttribute('class', node.getAttribute('class'));
+                            }
+                            appendCleanNodes(node, el);
+                            destParent.appendChild(el);
+                        } else {
+                            appendCleanNodes(node, destParent);
+                        }
+                    }
+                }
+            };
+
+            appendCleanNodes(doc.body, target);
         }
 
         /**
